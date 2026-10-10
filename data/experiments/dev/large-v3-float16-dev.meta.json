@@ -1,0 +1,18 @@
+{
+  "model": "openai/whisper-large-v3",
+  "condition": "large-v3",
+  "dtype": "float16",
+  "device": "mps",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_length": 448,
+    "task": "transcribe",
+    "language": "auto-detect"
+  },
+  "load_seconds_last_session": 0.7640872090123594,
+  "peak_mps_driver_bytes_last_session": 3508682752,
+  "peak_process_rss_bytes_last_session": 812843008,
+  "torch": "2.14.0",
+  "clips_in_manifest_test": 228
+}

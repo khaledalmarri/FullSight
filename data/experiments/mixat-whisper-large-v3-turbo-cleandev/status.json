@@ -1,0 +1,91 @@
+{
+  "stages": {
+    "decoder": {
+      "model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-large-v3-turbo-mixat-decoder",
+      "trainable_parameters": 171909120,
+      "train_loss": 0.5166656319280807,
+      "trainer_dev_wer_by_epoch": [
+        0.5428,
+        0.5273
+      ],
+      "dev_wer": 0.5066,
+      "dev_truncated_rate": 0.06,
+      "relative_gain": 0.3283839321224976,
+      "result": "insufficient"
+    },
+    "decoder-joined": {
+      "model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-large-v3-turbo-mixat-decoder-joined",
+      "trainable_parameters": 171909120,
+      "train_loss": 0.5517137132528174,
+      "trainer_dev_wer_by_epoch": [
+        0.5626,
+        0.5517
+      ],
+      "dev_wer": 0.5208,
+      "dev_truncated_rate": 0.03333333333333333,
+      "relative_gain": 0.3095585310884263,
+      "result": "accepted"
+    },
+    "decoder-joined-clean": {
+      "model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-large-v3-turbo-mixat-decoder-joined-clean",
+      "trainable_parameters": 171909120,
+      "train_loss": 0.5428923023783643,
+      "trainer_dev_wer_by_epoch": [
+        0.5059,
+        0.4732
+      ],
+      "dev_wer": 0.6188,
+      "dev_truncated_rate": 0.006666666666666667,
+      "relative_gain": 0.1796367493039904,
+      "result": "insufficient"
+    }
+  },
+  "pid": 55834,
+  "resumed": "2026-10-07T16:53:14.509282+00:00",
+  "base_model": "openai/whisper-large-v3-turbo",
+  "manifest": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/data/mixat/manifest.jsonl",
+  "policy": "accept when held-out WER improves >= 25% relative and <= 4% of transcripts are cut short; test sample used only for the final report",
+  "stage": "complete",
+  "updated": "2026-10-07T17:54:36.325636+00:00",
+  "state": "completed",
+  "baseline_dev": {
+    "wer": 0.7543,
+    "truncated_rate": 0.02666666666666667
+  },
+  "chosen": {
+    "stage": "decoder-joined",
+    "accepted": true,
+    "model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-large-v3-turbo-mixat-decoder-joined"
+  },
+  "comparison": {
+    "utterances": 64,
+    "chosen_stage": "decoder-joined",
+    "test": {
+      "baseline": {
+        "wer": 0.2785,
+        "mean_utterance_cer": 0.12248248470091547,
+        "truncated_rate": 0.0
+      },
+      "decoder": {
+        "wer": 0.3044,
+        "mean_utterance_cer": 0.12304113984688525,
+        "truncated_rate": 0.046875
+      },
+      "decoder-joined": {
+        "wer": 0.288,
+        "mean_utterance_cer": 0.10313020175568416,
+        "truncated_rate": 0.03125
+      },
+      "decoder-joined-clean": {
+        "wer": 0.2614,
+        "mean_utterance_cer": 0.07506482761942668,
+        "truncated_rate": 0.0
+      },
+      "small-mixat": {
+        "wer": 0.3291,
+        "mean_utterance_cer": 0.10140297421443659
+      }
+    },
+    "limitation": "64-utterance official test sample; no meeting evaluation or independent speaker audit"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "utterances": 64,
+  "baseline_wer": 0.5949,
+  "adapted_wer": 0.3291,
+  "baseline_mean_utterance_cer": 0.331053884350987,
+  "adapted_mean_utterance_cer": 0.10140297421443659,
+  "limitation": "64-utterance official test sample; no meeting evaluation or independent speaker audit"
+}

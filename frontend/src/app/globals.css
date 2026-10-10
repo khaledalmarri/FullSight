@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Full Sight design tokens. Arabic and English sit side by side throughout, so
+   the font stack carries real Arabic coverage and every bilingual container
+   sets its own direction. */
+@theme {
+  --color-ink: #192b35;
+  --color-muted: #63747f;
+  --color-line: #dfe7e9;
+  --color-panel: #ffffff;
+  --color-canvas: #f5f8f9;
+  --color-accent: #126657;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #e6f2ee;
+  --color-warn: #9a3412;
+  --color-ok: #166534;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Geeza Pro",
+    "Al Bayan", "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Arabic blocks opt in explicitly; mixed content uses dir="auto" per node. */
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Shared workspace foundations: restrained surfaces, consistent rhythm and
+   logical spacing so the same layout works in English and Arabic. */
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), select { cursor: pointer; }
+:focus-visible { outline: 3px solid #449a89; outline-offset: 3px; }
+::selection { background: #c8e8df; color: #123e35; }
+h1 { letter-spacing: -.035em; line-height: 1.2; }
+.workspace-sidebar { display: flex; flex-direction: column; gap: 32px; padding: 28px 20px; background: #fff; border-inline-end: 1px solid var(--color-line); flex-shrink: 0; }
+.brand-mark { display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 13px; background: var(--color-accent); color: white; }
+.schedule-button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 16px; border-radius: 10px; background: var(--color-accent); color: white; font-size: 14px; font-weight: 600; box-shadow: 0 3px 6px #12665714; transition: background .15s; }
+.schedule-button:hover { background: #0c5145; }
+.nav-label { margin: 0 12px 12px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); font-weight: 650; }
+.nav-link { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--color-muted); transition: background .15s; }
+.nav-link:hover { background: var(--color-canvas); color: var(--color-ink); }
+.nav-link-active, .nav-link-active:hover { background: var(--color-accent-soft); color: var(--color-accent); font-weight: 650; }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; border-radius: 8px; color: var(--color-muted); }
+.icon-button:hover { background: var(--color-canvas); color: var(--color-accent); }
+.avatar { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border: 1px solid #d0e5de; border-radius: 50%; background: #e9f3ef; color: var(--color-accent); font-size: 12px; font-weight: 650; flex-shrink: 0; }
+.workspace-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 32px; border-bottom: 1px solid var(--color-line); background: #ffffffc9; }
+.page-heading { font-size: clamp(26px, 3vw, 34px); font-weight: 650; letter-spacing: -.035em; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 650; color: var(--color-accent); }
+.surface { box-shadow: 0 2px 4px #192b3503; }
+.stat-card { display: flex; align-items: center; gap: 16px; padding: 22px; border: 1px solid var(--color-line); border-radius: 14px; background: white; }
+.stat-icon { display: flex; width: 44px; height: 44px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 12px; background: var(--color-accent-soft); color: var(--color-accent); }
+.filter-button { padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--color-muted); white-space: nowrap; }
+.filter-button[aria-pressed="true"] { background: white; color: var(--color-accent); box-shadow: 0 1px 4px #192b3512; }
+.meeting-card { display: flex; flex-direction: column; gap: 18px; padding: 22px; background: white; border: 1px solid var(--color-line); border-radius: 12px; transition: border-color .2s, box-shadow .2s; }
+.meeting-card:hover { border-color: #9cbbb3; box-shadow: 0 4px 16px #192b3508; }
+.section-jump { scroll-margin-top: 24px; }
+@media (min-width: 768px) { .mobile-nav-toggle { display: none; } .workspace-sidebar { position: sticky; top: 0; width: 244px; height: 100dvh; overflow-y: auto; } }
+@media (max-width: 767px) { .workspace-sidebar { padding: 16px 20px; gap: 20px; border-bottom: 1px solid var(--color-line); } .workspace-topbar { min-height: 56px; padding: 12px 20px; } .stat-card { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* Dark controls on the full-screen meeting room's top bar. */
+.room-select { border-radius: 6px; background: rgb(255 255 255 / 0.1); color: white; padding: 6px 10px; font-size: 14px; }
+.room-select:hover { background: rgb(255 255 255 / 0.2); }
+.room-select option { color: #192b35; background: white; }

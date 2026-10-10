@@ -1,0 +1,12 @@
+{
+  "dataset": "edinburghcstr/edacc",
+  "revision": "d9ae7bd344f0562b766ec93ee5ce8f2f9568ce66",
+  "files": "data/test-*.parquet",
+  "license": "CC-BY-SA-4.0",
+  "utterances": 94,
+  "seconds": 671.930125,
+  "groups": 25,
+  "speakers": 25,
+  "selection": "groups chosen evenly, 4 utterances of >= 4 words each; fixed before scoring",
+  "use": "English regression check only; never trained on or used for selection"
+}

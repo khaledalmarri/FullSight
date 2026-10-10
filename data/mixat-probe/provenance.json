@@ -1,0 +1,27 @@
+{
+  "dataset": "sqrk/mixat-tri",
+  "revision": "ea2f4bbb3f2cc52bfbc7dfcc50cf1a27394f2eed",
+  "license": "CC-BY-NC-SA-4.0",
+  "publisher": "https://github.com/mbzuai-nlp/mixat",
+  "updated_release_link": "https://github.com/mbzuai-nlp/PolyWER",
+  "counts": {
+    "train": 338,
+    "test": 199
+  },
+  "seconds": {
+    "train": 2847.989002267572,
+    "test": 2683.5829478458054
+  },
+  "excluded": [
+    {
+      "source": "TheDirection_11_116_698495_698501.wav",
+      "split": "train",
+      "seconds": 0.0060090702947845805,
+      "reason": "empty target or outside 0.2–30 s; never truncate paired audio"
+    }
+  ],
+  "feasibility_subset": true,
+  "targets": "transcript; square bracket delimiters removed, whitespace collapsed; no translation",
+  "split_policy": "official train/test; no dev; fixed training budget",
+  "limitation": "No utterance speaker IDs; speaker-disjointness cannot be independently audited."
+}

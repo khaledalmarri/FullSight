@@ -1,0 +1,27 @@
+{
+  "small": {
+    "model": "openai/whisper-small",
+    "ami": 0.3847,
+    "edacc": 0.3277,
+    "librispeech": 0.03
+  },
+  "small-mixat": {
+    "model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-small-mixat",
+    "ami": 0.1991,
+    "edacc": 0.3493,
+    "librispeech": 0.0327
+  },
+  "large-v3": {
+    "model": "openai/whisper-large-v3",
+    "ami": 0.2022,
+    "edacc": 0.1959,
+    "librispeech": 0.0173
+  },
+  "large-v3-mixat-decoder": {
+    "model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-large-v3-mixat-decoder",
+    "ami": 0.1698,
+    "edacc": 0.1822,
+    "librispeech": 0.0204
+  },
+  "chosen_large_stage": "decoder"
+}

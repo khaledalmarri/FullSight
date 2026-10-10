@@ -1,0 +1,68 @@
+Loading weights:   0%|          | 0/1259 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 849/1259 [00:00<00:00, 8404.01it/s]Loading weights: 100%|██████████| 1259/1259 [00:00<00:00, 8745.05it/s]
+[transformers] Passing `generation_config` together with generation-related arguments=({'begin_suppress_tokens', 'suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+1/64 WER=0.2105
+2/64 WER=0.5952
+3/64 WER=0.5088
+4/64 WER=0.4096
+5/64 WER=0.3960
+6/64 WER=0.4552
+7/64 WER=0.4650
+8/64 WER=0.4229
+9/64 WER=0.4670
+10/64 WER=0.4842
+11/64 WER=0.4746
+12/64 WER=0.4453
+13/64 WER=0.4388
+14/64 WER=0.4856
+15/64 WER=0.5058
+16/64 WER=0.4784
+17/64 WER=0.4801
+18/64 WER=0.4579
+19/64 WER=0.4382
+20/64 WER=0.4254
+21/64 WER=0.4189
+22/64 WER=0.4107
+23/64 WER=0.4127
+24/64 WER=0.4034
+25/64 WER=0.4088
+26/64 WER=0.3893
+27/64 WER=0.3799
+28/64 WER=0.3791
+29/64 WER=0.3886
+30/64 WER=0.3838
+31/64 WER=0.3763
+32/64 WER=0.3744
+33/64 WER=0.3706
+34/64 WER=0.3654
+35/64 WER=0.3706
+36/64 WER=0.3684
+37/64 WER=0.3662
+38/64 WER=0.3594
+39/64 WER=0.3548
+40/64 WER=0.3527
+41/64 WER=0.3521
+42/64 WER=0.3472
+43/64 WER=0.3604
+44/64 WER=0.3563
+45/64 WER=0.3582
+46/64 WER=0.3533
+47/64 WER=0.3613
+48/64 WER=0.3599
+49/64 WER=0.3598
+50/64 WER=0.3696
+51/64 WER=0.3652
+52/64 WER=0.3710
+53/64 WER=0.3682
+54/64 WER=0.3636
+55/64 WER=0.3625
+56/64 WER=0.3596
+57/64 WER=0.3598
+58/64 WER=0.3567
+59/64 WER=0.3514
+60/64 WER=0.3660
+61/64 WER=0.3635
+62/64 WER=0.3621
+63/64 WER=0.3710
+64/64 WER=0.3677
+{"model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-large-v3-mixat-lora-qv", "manifest": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/data/mixat/manifest.jsonl", "split": "test", "selection": "evenly spaced indices in manifest test order; fixed before training", "utterances": 64, "wer": {"wer": 0.3677, "errors": 581, "substitutions": 240, "deletions": 334, "insertions": 7, "reference_words": 1580}, "mean_utterance_cer": 0.2316628907600412, "seconds": 87.49529041600181}

@@ -1,0 +1,4 @@
+# ---- Heavier / gated extras, installed separately so a failure can't block core ----
+pyannote.audio>=3.3    # speaker diarization (Community-1 model is gated on HF)
+librosa>=0.10
+peft>=0.17             # LoRA fine-tuning of Whisper Large (full_sight.finetune --lora)

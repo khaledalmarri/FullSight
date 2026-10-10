@@ -1,0 +1,833 @@
+{
+  "note": "1584 shared official test clips; bootstrap 10000 iterations, seed 13.",
+  "runs": {
+    "original-float32": {
+      "overall": {
+        "clips": 1584,
+        "reference_words": 40987,
+        "corpus_wer": 0.704296484251104,
+        "wer_substitutions": 15558,
+        "wer_deletions": 5576,
+        "wer_insertions": 7733,
+        "corpus_cer": 0.4407804668992036,
+        "mean_utterance_cer": 0.4193942224617117,
+        "runaway_clips": 56,
+        "empty_hypotheses": 0,
+        "rtf": 0.02930704065988564,
+        "median_clip_seconds": 0.3448071875027381,
+        "p95_clip_seconds": 0.4874637356915627,
+        "audio_hours": 5.862914409722223
+      },
+      "breakdown": {
+        "dataset_label": {
+          "code_switched": {
+            "clips": 816,
+            "reference_words": 22030,
+            "corpus_wer": 0.8050385837494326,
+            "corpus_cer": 0.5544317804581166,
+            "mean_utterance_cer": 0.5426029360254073
+          },
+          "emirati": {
+            "clips": 768,
+            "reference_words": 18957,
+            "corpus_wer": 0.5872237168328323,
+            "corpus_cer": 0.30848103874690846,
+            "mean_utterance_cer": 0.2884849643002851
+          }
+        },
+        "script_composition": {
+          "arabic_heavy": {
+            "clips": 1455,
+            "reference_words": 37885,
+            "corpus_wer": 0.6777352514187673,
+            "corpus_cer": 0.4071732538451139,
+            "mean_utterance_cer": 0.3857136107116107
+          },
+          "english_heavy": {
+            "clips": 2,
+            "reference_words": 38,
+            "corpus_wer": 0.2631578947368421,
+            "corpus_cer": 0.2119205298013245,
+            "mean_utterance_cer": 0.18858225108225107
+          },
+          "mixed": {
+            "clips": 127,
+            "reference_words": 3064,
+            "corpus_wer": 1.0381853785900783,
+            "corpus_cer": 0.8603481315873522,
+            "mean_utterance_cer": 0.8088974826125457
+          }
+        },
+        "contains_number": {
+          "no": {
+            "clips": 951,
+            "reference_words": 24131,
+            "corpus_wer": 0.6929261116406282,
+            "corpus_cer": 0.4302039576901665,
+            "mean_utterance_cer": 0.4064136321164549
+          },
+          "yes": {
+            "clips": 633,
+            "reference_words": 16856,
+            "corpus_wer": 0.7205742762221168,
+            "corpus_cer": 0.45587874058982475,
+            "mean_utterance_cer": 0.43889586767235816
+          }
+        },
+        "token_recall": {
+          "arabic_tokens": 0.5150294391075302,
+          "english_tokens": 0.1018590240123935
+        }
+      },
+      "meta": {
+        "model": "openai/whisper-small",
+        "condition": "original",
+        "dtype": "float32",
+        "device": "mps",
+        "decoding": {
+          "num_beams": 1,
+          "do_sample": false,
+          "max_length": 448,
+          "task": "transcribe",
+          "language": "auto-detect"
+        },
+        "load_seconds_last_session": 0.3377421250042971,
+        "peak_mps_driver_bytes_last_session": 1560428544,
+        "peak_process_rss_bytes_last_session": 902299648,
+        "torch": "2.14.0",
+        "clips_in_manifest_test": 1584
+      },
+      "sample_consistency": {
+        "sample_clips": 64,
+        "identical_hypotheses": 64
+      }
+    },
+    "adapted-float32": {
+      "overall": {
+        "clips": 1584,
+        "reference_words": 40987,
+        "corpus_wer": 0.3414497279625247,
+        "wer_substitutions": 10913,
+        "wer_deletions": 2268,
+        "wer_insertions": 814,
+        "corpus_cer": 0.12731396054808872,
+        "mean_utterance_cer": 0.12457051180212857,
+        "runaway_clips": 1,
+        "empty_hypotheses": 0,
+        "rtf": 0.028980833081560638,
+        "median_clip_seconds": 0.38357754150638357,
+        "p95_clip_seconds": 0.5244485017567058,
+        "audio_hours": 5.862914409722223
+      },
+      "breakdown": {
+        "dataset_label": {
+          "code_switched": {
+            "clips": 816,
+            "reference_words": 22030,
+            "corpus_wer": 0.3530186109850204,
+            "corpus_cer": 0.13907270111762754,
+            "mean_utterance_cer": 0.1369681300284955
+          },
+          "emirati": {
+            "clips": 768,
+            "reference_words": 18957,
+            "corpus_wer": 0.3280054861001213,
+            "corpus_cer": 0.11362582440230833,
+            "mean_utterance_cer": 0.11139804243661366
+          }
+        },
+        "script_composition": {
+          "arabic_heavy": {
+            "clips": 1455,
+            "reference_words": 37885,
+            "corpus_wer": 0.34491223439355945,
+            "corpus_cer": 0.12840652301274086,
+            "mean_utterance_cer": 0.12563291880991595
+          },
+          "english_heavy": {
+            "clips": 2,
+            "reference_words": 38,
+            "corpus_wer": 0.05263157894736842,
+            "corpus_cer": 0.006622516556291391,
+            "mean_utterance_cer": 0.005681818181818182
+          },
+          "mixed": {
+            "clips": 127,
+            "reference_words": 3064,
+            "corpus_wer": 0.30221932114882505,
+            "corpus_cer": 0.11521877994251038,
+            "mean_utterance_cer": 0.11427110385653784
+          }
+        },
+        "contains_number": {
+          "no": {
+            "clips": 951,
+            "reference_words": 24131,
+            "corpus_wer": 0.34594504993576725,
+            "corpus_cer": 0.13223341262209626,
+            "mean_utterance_cer": 0.12926110403868488
+          },
+          "yes": {
+            "clips": 633,
+            "reference_words": 16856,
+            "corpus_wer": 0.3350142382534409,
+            "corpus_cer": 0.12029130001300446,
+            "mean_utterance_cer": 0.11752350829981408
+          }
+        },
+        "token_recall": {
+          "arabic_tokens": 0.6813862204317735,
+          "english_tokens": 0.6638264910921766
+        }
+      },
+      "meta": {
+        "model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-small-mixat",
+        "condition": "adapted",
+        "dtype": "float32",
+        "device": "mps",
+        "decoding": {
+          "num_beams": 1,
+          "do_sample": false,
+          "max_length": 448,
+          "task": "transcribe",
+          "language": "auto-detect"
+        },
+        "load_seconds_last_session": 0.41899074998218566,
+        "peak_mps_driver_bytes_last_session": 1501708288,
+        "peak_process_rss_bytes_last_session": 897351680,
+        "torch": "2.14.0",
+        "clips_in_manifest_test": 1584
+      },
+      "sample_consistency": {
+        "sample_clips": 64,
+        "identical_hypotheses": 64
+      }
+    },
+    "original-float16": {
+      "overall": {
+        "clips": 1584,
+        "reference_words": 40987,
+        "corpus_wer": 0.7042476882914095,
+        "wer_substitutions": 15551,
+        "wer_deletions": 5592,
+        "wer_insertions": 7722,
+        "corpus_cer": 0.4412090332257949,
+        "mean_utterance_cer": 0.4206664439416078,
+        "runaway_clips": 56,
+        "empty_hypotheses": 0,
+        "rtf": 0.02818729782377507,
+        "median_clip_seconds": 0.3277268749952782,
+        "p95_clip_seconds": 0.48450902061013035,
+        "audio_hours": 5.862914409722223
+      },
+      "breakdown": {
+        "dataset_label": {
+          "code_switched": {
+            "clips": 816,
+            "reference_words": 22030,
+            "corpus_wer": 0.8051747616886065,
+            "corpus_cer": 0.555206373796614,
+            "mean_utterance_cer": 0.5450979509281324
+          },
+          "emirati": {
+            "clips": 768,
+            "reference_words": 18957,
+            "corpus_wer": 0.5869599620193069,
+            "corpus_cer": 0.3085068013190437,
+            "mean_utterance_cer": 0.28845796776842536
+          }
+        },
+        "script_composition": {
+          "arabic_heavy": {
+            "clips": 1455,
+            "reference_words": 37885,
+            "corpus_wer": 0.6810083146363997,
+            "corpus_cer": 0.4100832437374056,
+            "mean_utterance_cer": 0.38924437562356795
+          },
+          "english_heavy": {
+            "clips": 2,
+            "reference_words": 38,
+            "corpus_wer": 0.2631578947368421,
+            "corpus_cer": 0.2119205298013245,
+            "mean_utterance_cer": 0.18858225108225107
+          },
+          "mixed": {
+            "clips": 127,
+            "reference_words": 3064,
+            "corpus_wer": 0.9970626631853786,
+            "corpus_cer": 0.8300063877355478,
+            "mean_utterance_cer": 0.7843143005437067
+          }
+        },
+        "contains_number": {
+          "no": {
+            "clips": 951,
+            "reference_words": 24131,
+            "corpus_wer": 0.6979404086030417,
+            "corpus_cer": 0.4344045751303204,
+            "mean_utterance_cer": 0.4111948777605463
+          },
+          "yes": {
+            "clips": 633,
+            "reference_words": 16856,
+            "corpus_wer": 0.7132771713336498,
+            "corpus_cer": 0.45092259453523487,
+            "mean_utterance_cer": 0.4348962376828234
+          }
+        },
+        "token_recall": {
+          "arabic_tokens": 0.5148486726577833,
+          "english_tokens": 0.1018590240123935
+        }
+      },
+      "meta": {
+        "model": "openai/whisper-small",
+        "condition": "original",
+        "dtype": "float16",
+        "device": "mps",
+        "decoding": {
+          "num_beams": 1,
+          "do_sample": false,
+          "max_length": 448,
+          "task": "transcribe",
+          "language": "auto-detect"
+        },
+        "load_seconds_last_session": 0.5221479579922743,
+        "peak_mps_driver_bytes_last_session": 1354907648,
+        "peak_process_rss_bytes_last_session": 1987575808,
+        "torch": "2.14.0",
+        "clips_in_manifest_test": 1584
+      },
+      "sample_consistency": null
+    },
+    "adapted-float16": {
+      "overall": {
+        "clips": 1584,
+        "reference_words": 40987,
+        "corpus_wer": 0.3414497279625247,
+        "wer_substitutions": 10912,
+        "wer_deletions": 2268,
+        "wer_insertions": 815,
+        "corpus_cer": 0.12748657754074355,
+        "mean_utterance_cer": 0.12470743425131389,
+        "runaway_clips": 1,
+        "empty_hypotheses": 0,
+        "rtf": 0.026473672518555875,
+        "median_clip_seconds": 0.3491014375031227,
+        "p95_clip_seconds": 0.47008688125642945,
+        "audio_hours": 5.862914409722223
+      },
+      "breakdown": {
+        "dataset_label": {
+          "code_switched": {
+            "clips": 816,
+            "reference_words": 22030,
+            "corpus_wer": 0.3528824330458466,
+            "corpus_cer": 0.1392386854044484,
+            "mean_utterance_cer": 0.13709060378572832
+          },
+          "emirati": {
+            "clips": 768,
+            "reference_words": 18957,
+            "corpus_wer": 0.32816373898823653,
+            "corpus_cer": 0.11380616240725475,
+            "mean_utterance_cer": 0.11155031662099855
+          }
+        },
+        "script_composition": {
+          "arabic_heavy": {
+            "clips": 1455,
+            "reference_words": 37885,
+            "corpus_wer": 0.3449386300646694,
+            "corpus_cer": 0.12857391181185499,
+            "mean_utterance_cer": 0.12576269652683697
+          },
+          "english_heavy": {
+            "clips": 2,
+            "reference_words": 38,
+            "corpus_wer": 0.05263157894736842,
+            "corpus_cer": 0.006622516556291391,
+            "mean_utterance_cer": 0.005681818181818182
+          },
+          "mixed": {
+            "clips": 127,
+            "reference_words": 3064,
+            "corpus_wer": 0.30189295039164493,
+            "corpus_cer": 0.11545832002555094,
+            "mean_utterance_cer": 0.1144920375682661
+          }
+        },
+        "contains_number": {
+          "no": {
+            "clips": 951,
+            "reference_words": 24131,
+            "corpus_wer": 0.34586216899423977,
+            "corpus_cer": 0.1324662179260084,
+            "mean_utterance_cer": 0.12943365924701217
+          },
+          "yes": {
+            "clips": 633,
+            "reference_words": 16856,
+            "corpus_wer": 0.3351328903654485,
+            "corpus_cer": 0.12037799644544626,
+            "mean_utterance_cer": 0.11760689717246868
+          }
+        },
+        "token_recall": {
+          "arabic_tokens": 0.6814378679888441,
+          "english_tokens": 0.6638264910921766
+        }
+      },
+      "meta": {
+        "model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-small-mixat",
+        "condition": "adapted",
+        "dtype": "float16",
+        "device": "mps",
+        "decoding": {
+          "num_beams": 1,
+          "do_sample": false,
+          "max_length": 448,
+          "task": "transcribe",
+          "language": "auto-detect"
+        },
+        "load_seconds_last_session": 0.35014158400008455,
+        "peak_mps_driver_bytes_last_session": 1312964608,
+        "peak_process_rss_bytes_last_session": 1997684736,
+        "torch": "2.14.0",
+        "clips_in_manifest_test": 1584
+      },
+      "sample_consistency": null
+    },
+    "whisper-large-v3-turbo-float16": {
+      "overall": {
+        "clips": 1584,
+        "reference_words": 40987,
+        "corpus_wer": 0.3349110693634567,
+        "wer_substitutions": 10018,
+        "wer_deletions": 2708,
+        "wer_insertions": 1001,
+        "corpus_cer": 0.16237306698729778,
+        "mean_utterance_cer": 0.15824246936440006,
+        "runaway_clips": 7,
+        "empty_hypotheses": 0,
+        "rtf": 0.05039561397987769,
+        "median_clip_seconds": 0.6684201874995779,
+        "p95_clip_seconds": 0.7339847017508873,
+        "audio_hours": 5.862914409722223
+      },
+      "breakdown": {
+        "dataset_label": {
+          "code_switched": {
+            "clips": 816,
+            "reference_words": 22030,
+            "corpus_wer": 0.38415796640944166,
+            "corpus_cer": 0.22285050348567,
+            "mean_utterance_cer": 0.2221359489140634
+          },
+          "emirati": {
+            "clips": 768,
+            "reference_words": 18957,
+            "corpus_wer": 0.27768106767948514,
+            "corpus_cer": 0.09197238252267106,
+            "mean_utterance_cer": 0.09035564734288276
+          }
+        },
+        "script_composition": {
+          "arabic_heavy": {
+            "clips": 1455,
+            "reference_words": 37885,
+            "corpus_wer": 0.3197043684835687,
+            "corpus_cer": 0.1450617085245965,
+            "mean_utterance_cer": 0.14037797032554594
+          },
+          "english_heavy": {
+            "clips": 2,
+            "reference_words": 38,
+            "corpus_wer": 0.2894736842105263,
+            "corpus_cer": 0.2582781456953642,
+            "mean_utterance_cer": 0.22835497835497837
+          },
+          "mixed": {
+            "clips": 127,
+            "reference_words": 3064,
+            "corpus_wer": 0.5234986945169713,
+            "corpus_cer": 0.37591823698498883,
+            "mean_utterance_cer": 0.3618064149041765
+          }
+        },
+        "contains_number": {
+          "no": {
+            "clips": 951,
+            "reference_words": 24131,
+            "corpus_wer": 0.33612365836475905,
+            "corpus_cer": 0.16204261349258567,
+            "mean_utterance_cer": 0.15645152585567396
+          },
+          "yes": {
+            "clips": 633,
+            "reference_words": 16856,
+            "corpus_wer": 0.3331751305173232,
+            "corpus_cer": 0.16284479893652376,
+            "mean_utterance_cer": 0.16093312856945305
+          }
+        },
+        "token_recall": {
+          "arabic_tokens": 0.7177202768309059,
+          "english_tokens": 0.23818745158791635
+        }
+      },
+      "meta": {
+        "model": "openai/whisper-large-v3-turbo",
+        "condition": "whisper-large-v3-turbo",
+        "dtype": "float16",
+        "device": "mps",
+        "decoding": {
+          "num_beams": 1,
+          "do_sample": false,
+          "max_length": 448,
+          "task": "transcribe",
+          "language": "auto-detect"
+        },
+        "load_seconds_last_session": 0.43624991699834936,
+        "peak_mps_driver_bytes_last_session": 2242002944,
+        "peak_process_rss_bytes_last_session": 887160832,
+        "torch": "2.14.0",
+        "clips_in_manifest_test": 1584
+      },
+      "sample_consistency": null
+    },
+    "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16": {
+      "overall": {
+        "clips": 1584,
+        "reference_words": 40987,
+        "corpus_wer": 0.2742576914631468,
+        "wer_substitutions": 9157,
+        "wer_deletions": 1075,
+        "wer_insertions": 1009,
+        "corpus_cer": 0.08486803728527041,
+        "mean_utterance_cer": 0.0841325519956752,
+        "runaway_clips": 2,
+        "empty_hypotheses": 0,
+        "rtf": 0.05059637361626197,
+        "median_clip_seconds": 0.6736829789988406,
+        "p95_clip_seconds": 0.7260747276488473,
+        "audio_hours": 5.862914409722223
+      },
+      "breakdown": {
+        "dataset_label": {
+          "code_switched": {
+            "clips": 816,
+            "reference_words": 22030,
+            "corpus_wer": 0.2961416250567408,
+            "corpus_cer": 0.09867212570543323,
+            "mean_utterance_cer": 0.09951702215857768
+          },
+          "emirati": {
+            "clips": 768,
+            "reference_words": 18957,
+            "corpus_wer": 0.24882629107981222,
+            "corpus_cer": 0.06879894888705688,
+            "mean_utterance_cer": 0.0677865524475913
+          }
+        },
+        "script_composition": {
+          "arabic_heavy": {
+            "clips": 1455,
+            "reference_words": 37885,
+            "corpus_wer": 0.27628348950772075,
+            "corpus_cer": 0.08497556767336008,
+            "mean_utterance_cer": 0.0841540548884071
+          },
+          "english_heavy": {
+            "clips": 2,
+            "reference_words": 38,
+            "corpus_wer": 0.02631578947368421,
+            "corpus_cer": 0.006622516556291391,
+            "mean_utterance_cer": 0.007936507936507936
+          },
+          "mixed": {
+            "clips": 127,
+            "reference_words": 3064,
+            "corpus_wer": 0.2522845953002611,
+            "corpus_cer": 0.08447780261897157,
+            "mean_utterance_cer": 0.08508613765861556
+          }
+        },
+        "contains_number": {
+          "no": {
+            "clips": 951,
+            "reference_words": 24131,
+            "corpus_wer": 0.2805105465998094,
+            "corpus_cer": 0.08821296624323094,
+            "mean_utterance_cer": 0.0874198338895133
+          },
+          "yes": {
+            "clips": 633,
+            "reference_words": 16856,
+            "corpus_wer": 0.2653061224489796,
+            "corpus_cer": 0.08009305417082087,
+            "mean_utterance_cer": 0.07919383938739713
+          }
+        },
+        "token_recall": {
+          "arabic_tokens": 0.7560427641772545,
+          "english_tokens": 0.6758326878388846
+        }
+      },
+      "meta": {
+        "model": "models/whisper-large-v3-turbo-mixat-decoder-joined-clean",
+        "condition": "whisper-large-v3-turbo-mixat-decoder-joined-clean",
+        "dtype": "float16",
+        "device": "mps",
+        "decoding": {
+          "num_beams": 1,
+          "do_sample": false,
+          "max_length": 448,
+          "task": "transcribe",
+          "language": "auto-detect"
+        },
+        "load_seconds_last_session": 0.48694137500206125,
+        "peak_mps_driver_bytes_last_session": 2242002944,
+        "peak_process_rss_bytes_last_session": 5415518208,
+        "torch": "2.14.0",
+        "clips_in_manifest_test": 1584
+      },
+      "sample_consistency": null
+    }
+  },
+  "comparisons": [
+    {
+      "a": "adapted-float32",
+      "b": "original-float32",
+      "purpose": "adaptation effect, float32 (as in 64-clip sample)",
+      "wer": {
+        "difference": -0.3628467562885793,
+        "ci95_clip": [
+          -0.417726099632528,
+          -0.31148144757482515
+        ],
+        "ci95_episode": [
+          -0.456599771641964,
+          -0.2663478173710903
+        ],
+        "episodes": 14
+      },
+      "cer": {
+        "difference": -0.3134665063511149,
+        "ci95_clip": [
+          -0.3593155122789443,
+          -0.269107835018436
+        ],
+        "ci95_episode": [
+          -0.40086170697452445,
+          -0.22124086092699866
+        ],
+        "episodes": 14
+      },
+      "clips_fewer_errors": 1274,
+      "clips_more_errors": 220,
+      "identical_hypotheses": 0
+    },
+    {
+      "a": "adapted-float16",
+      "b": "original-float16",
+      "purpose": "adaptation effect, float16 (deployed precision)",
+      "wer": {
+        "difference": -0.3627979603288848,
+        "ci95_clip": [
+          -0.41768913574709743,
+          -0.3119104381935084
+        ],
+        "ci95_episode": [
+          -0.4560394644955277,
+          -0.267826490266026
+        ],
+        "episodes": 14
+      },
+      "cer": {
+        "difference": -0.31372245568505136,
+        "ci95_clip": [
+          -0.3603252667871717,
+          -0.26940731412427216
+        ],
+        "ci95_episode": [
+          -0.40006093201562687,
+          -0.22310545733139706
+        ],
+        "episodes": 14
+      },
+      "clips_fewer_errors": 1272,
+      "clips_more_errors": 219,
+      "identical_hypotheses": 0
+    },
+    {
+      "a": "adapted-float16",
+      "b": "adapted-float32",
+      "purpose": "precision effect, adapted model",
+      "wer": {
+        "difference": 0.0,
+        "ci95_clip": [
+          -0.00036320865942656414,
+          0.0003446374443455142
+        ],
+        "ci95_episode": [
+          -0.0003841552444271105,
+          0.00035980521277944
+        ],
+        "episodes": 14
+      },
+      "cer": {
+        "difference": 0.00017261699265484935,
+        "ci95_clip": [
+          0.0,
+          0.0003715284990755222
+        ],
+        "ci95_episode": [
+          3.250259983016005e-05,
+          0.00030507394432601387
+        ],
+        "episodes": 14
+      },
+      "clips_fewer_errors": 18,
+      "clips_more_errors": 20,
+      "identical_hypotheses": 1525
+    },
+    {
+      "a": "original-float16",
+      "b": "original-float32",
+      "purpose": "precision effect, original model",
+      "wer": {
+        "difference": -4.8795959694537296e-05,
+        "ci95_clip": [
+          -0.0088660142526169,
+          0.008503134279053326
+        ],
+        "ci95_episode": [
+          -0.009465889273226044,
+          0.008007609260562633
+        ],
+        "episodes": 14
+      },
+      "cer": {
+        "difference": 0.0004285663265913501,
+        "ci95_clip": [
+          -0.005975220438798456,
+          0.00731429592597797
+        ],
+        "ci95_episode": [
+          -0.006222128266107598,
+          0.007297126454719436
+        ],
+        "episodes": 14
+      },
+      "clips_fewer_errors": 28,
+      "clips_more_errors": 26,
+      "identical_hypotheses": 1497
+    },
+    {
+      "a": "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16",
+      "b": "whisper-large-v3-turbo-float16",
+      "purpose": "adaptation effect, Large-v3 Turbo (decoder, joined clean clips)",
+      "wer": {
+        "difference": -0.060653377900309856,
+        "ci95_clip": [
+          -0.08131130847303492,
+          -0.034035598711727795
+        ],
+        "ci95_episode": [
+          -0.09031859632636714,
+          -0.022935407475837017
+        ],
+        "episodes": 14
+      },
+      "cer": {
+        "difference": -0.07750502970202736,
+        "ci95_clip": [
+          -0.09482891519677598,
+          -0.06047760939493446
+        ],
+        "ci95_episode": [
+          -0.1010795177870473,
+          -0.051441449765136496
+        ],
+        "episodes": 14
+      },
+      "clips_fewer_errors": 925,
+      "clips_more_errors": 429,
+      "identical_hypotheses": 2
+    },
+    {
+      "a": "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16",
+      "b": "adapted-float16",
+      "purpose": "adapted Turbo vs adapted Small",
+      "wer": {
+        "difference": -0.06719203649937786,
+        "ci95_clip": [
+          -0.08251653855826653,
+          -0.04321308906082217
+        ],
+        "ci95_episode": [
+          -0.08166368894903607,
+          -0.04458638323748023
+        ],
+        "episodes": 14
+      },
+      "cer": {
+        "difference": -0.042618540255473146,
+        "ci95_clip": [
+          -0.05276447813310697,
+          -0.030173523892414806
+        ],
+        "ci95_episode": [
+          -0.055318149563161355,
+          -0.026086766374846138
+        ],
+        "episodes": 14
+      },
+      "clips_fewer_errors": 1046,
+      "clips_more_errors": 320,
+      "identical_hypotheses": 12
+    },
+    {
+      "a": "whisper-large-v3-turbo-float16",
+      "b": "adapted-float16",
+      "purpose": "unadapted Turbo vs adapted Small",
+      "wer": {
+        "difference": -0.006538658599067997,
+        "ci95_clip": [
+          -0.02054690541779258,
+          0.008828386325243113
+        ],
+        "ci95_episode": [
+          -0.026577779785243068,
+          0.015400681693602883
+        ],
+        "episodes": 14
+      },
+      "cer": {
+        "difference": 0.03488648944655421,
+        "ci95_clip": [
+          0.019964017490404596,
+          0.051526508174905034
+        ],
+        "ci95_episode": [
+          0.02090000542540063,
+          0.052439190599846905
+        ],
+        "episodes": 14
+      },
+      "clips_fewer_errors": 798,
+      "clips_more_errors": 601,
+      "identical_hypotheses": 1
+    }
+  ],
+  "limitations": [
+    "Mixat test audio is podcast speech, not meeting audio; meeting evaluation remains separate (planner §15 step 3).",
+    "Speaker IDs are unavailable; the episode bootstrap accounts for within-episode correlation only.",
+    "dataset_label comes from the release's language field (Arabic → 'emirati'); it is not a dialect annotation. No MSA-specific or pure-English test clips exist, so no claims are made for those varieties.",
+    "contains_number uses digits and a small number-word list; names and technical terms need manual annotation.",
+    "Timing is single-stream on an otherwise idle machine; it is not live caption latency or concurrent capacity.",
+    "Peak MPS memory is the driver allocation sampled after each clip in the final session, not an exact peak."
+  ]
+}

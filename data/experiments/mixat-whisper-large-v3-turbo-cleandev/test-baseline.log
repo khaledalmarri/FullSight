@@ -1,0 +1,68 @@
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  21%|██        | 124/587 [00:00<00:00, 1142.05it/s]Loading weights:  44%|████▍     | 259/587 [00:00<00:00, 1187.07it/s]Loading weights:  65%|██████▍   | 381/587 [00:00<00:00, 1200.43it/s]Loading weights:  88%|████████▊ | 514/587 [00:00<00:00, 1209.11it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 1228.40it/s]
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+1/64 WER=0.2105
+2/64 WER=0.2619
+3/64 WER=0.2456
+4/64 WER=0.2048
+5/64 WER=0.2574
+6/64 WER=0.2761
+7/64 WER=0.2484
+8/64 WER=0.2457
+9/64 WER=0.2944
+10/64 WER=0.3213
+11/64 WER=0.3136
+12/64 WER=0.3008
+13/64 WER=0.3129
+14/64 WER=0.2971
+15/64 WER=0.3081
+16/64 WER=0.3000
+17/64 WER=0.2935
+18/64 WER=0.2944
+19/64 WER=0.2842
+20/64 WER=0.2782
+21/64 WER=0.2761
+22/64 WER=0.2781
+23/64 WER=0.2840
+24/64 WER=0.3092
+25/64 WER=0.3013
+26/64 WER=0.2931
+27/64 WER=0.2853
+28/64 WER=0.2876
+29/64 WER=0.2880
+30/64 WER=0.2895
+31/64 WER=0.2874
+32/64 WER=0.2873
+33/64 WER=0.2819
+34/64 WER=0.2811
+35/64 WER=0.2809
+36/64 WER=0.2825
+37/64 WER=0.2774
+38/64 WER=0.2738
+39/64 WER=0.2716
+40/64 WER=0.2722
+41/64 WER=0.2761
+42/64 WER=0.2756
+43/64 WER=0.2717
+44/64 WER=0.2663
+45/64 WER=0.2691
+46/64 WER=0.2703
+47/64 WER=0.2705
+48/64 WER=0.2716
+49/64 WER=0.2738
+50/64 WER=0.2731
+51/64 WER=0.2703
+52/64 WER=0.2722
+53/64 WER=0.2730
+54/64 WER=0.2713
+55/64 WER=0.2728
+56/64 WER=0.2706
+57/64 WER=0.2709
+58/64 WER=0.2708
+59/64 WER=0.2684
+60/64 WER=0.2707
+61/64 WER=0.2709
+62/64 WER=0.2739
+63/64 WER=0.2775
+64/64 WER=0.2785
+{"model": "openai/whisper-large-v3-turbo", "manifest": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/data/mixat/manifest.jsonl", "split": "test", "meetings": null, "min_words_per_second": 0, "truncated_rate": 0.0, "selection": "evenly spaced indices in manifest test order; fixed before training", "utterances": 64, "wer": {"wer": 0.2785, "errors": 440, "substitutions": 321, "deletions": 104, "insertions": 15, "reference_words": 1580}, "mean_utterance_cer": 0.12248248470091547, "seconds": 56.73154491600144}

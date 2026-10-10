@@ -1,0 +1,50 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+
+# Model checkpoints
+models/
+
+# Meeting data: recordings and uploads are consented material and must not be
+# committed. Manifests and results are the reproducible artefacts.
+data/uploads/
+data/recordings/
+data/outputs/
+data/index/
+data/eval/demo/
+data/eval/*/audio/
+!data/eval/manifest.jsonl
+!data/eval/questions.json
+!data/eval/results.json
+
+# SQLite database (meeting catalogue, accounts, teams) — local state, and it
+# holds password hashes.
+data/fullsight.db
+data/fullsight.db-wal
+data/fullsight.db-shm
+
+# Next.js frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/out/
+
+# Isolated vLLM Metal runtime
+.venv-vllm/
+
+# Any env variants (backups etc.) — keep only the example
+.env.*
+!.env.example
+
+# Dataset audio (downloaded corpora; manifests/provenance are kept)
+data/mixat/audio/
+data/mixat-probe/audio/
+data/english/*/audio/
+data/voice-test/
+
+# Scratch
+tmp/

@@ -1,0 +1,31 @@
+{
+  "utterances": 64,
+  "chosen_stage": "decoder",
+  "test": {
+    "baseline": {
+      "wer": 0.4215,
+      "mean_utterance_cer": 0.22660488250839106,
+      "truncated_rate": 0.015625
+    },
+    "lora-qv": {
+      "wer": 0.3677,
+      "mean_utterance_cer": 0.2316628907600412,
+      "truncated_rate": 0.234375
+    },
+    "lora-all": {
+      "wer": 0.4,
+      "mean_utterance_cer": 0.2595086577642634,
+      "truncated_rate": 0.265625
+    },
+    "decoder": {
+      "wer": 0.3513,
+      "mean_utterance_cer": 0.19916872354151652,
+      "truncated_rate": 0.1875
+    },
+    "small-mixat": {
+      "wer": 0.3291,
+      "mean_utterance_cer": 0.10140297421443659
+    }
+  },
+  "limitation": "64-utterance official test sample; no meeting evaluation or independent speaker audit"
+}

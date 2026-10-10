@@ -1,0 +1,4 @@
+# ---- Apple-Silicon accelerated backends (optional but recommended on M4) ----
+mlx>=0.21
+mlx-lm>=0.20
+mlx-whisper>=0.4

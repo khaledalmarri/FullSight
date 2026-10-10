@@ -1,0 +1,719 @@
+{
+  "model": "openai/whisper-large-v3",
+  "manifest": "data/english/ami/manifest.jsonl",
+  "split": "test",
+  "selection": "evenly spaced indices in manifest test order; fixed before training",
+  "utterances": 100,
+  "wer": {
+    "wer": 0.2022,
+    "errors": 256,
+    "substitutions": 102,
+    "deletions": 130,
+    "insertions": 24,
+    "reference_words": 1266
+  },
+  "mean_utterance_cer": 0.15356088806384136,
+  "seconds": 89.70639179099817,
+  "records": [
+    {
+      "id": "AMI_EN2002a_H00_MEE073_0182497_0182770",
+      "reference": "OR LIKE LIKE YOU KNOW THE CLASS PATHS ALL THAT SORT OF THING",
+      "hypothesis": " Or like the class paths, all that sort of thing,",
+      "wer": 0.23076923076923078,
+      "cer": 0.22916666666666666
+    },
+    {
+      "id": "AMI_EN2002a_H02_FEO072_0117526_0117565",
+      "reference": "WHAT DO YOU MEAN",
+      "hypothesis": " What do you mean?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_EN2002a_H02_FEO072_0152113_0152802",
+      "reference": "WELL I'M DOING COMMUNICATIONS WHICH WE HAD ONE EXERCISE AND I'VE DONE THAT LIKE TWO WEEKS AGO",
+      "hypothesis": " And I'm doing communications, which we had one exercise and I've done that like two weeks ago.",
+      "wer": 0.05263157894736842,
+      "cer": 0.05333333333333334
+    },
+    {
+      "id": "AMI_EN2002a_H02_FEO072_0160327_0160522",
+      "reference": "YOU'RE GONNA IMPLEMENT THE SEARCH",
+      "hypothesis": " You're going to implement the search.",
+      "wer": 0.3333333333333333,
+      "cer": 0.14285714285714285
+    },
+    {
+      "id": "AMI_EN2002a_H03_MEE071_0019405_0019811",
+      "reference": "AND SO IT MIGHT BE A BIT WEIRD THE FIR TO JUST START BRINGING UP STUFF AND THEN IT",
+      "hypothesis": " It would be a bit weird for it to just start bringing up stuff, wouldn't it?",
+      "wer": 0.3684210526315789,
+      "cer": 0.34375
+    },
+    {
+      "id": "AMI_EN2002a_H03_MEE071_0026807_0027289",
+      "reference": "SO WHAT DID YOU PART OF THE M THE MENU THAT COMES DOWN IT SAYS GIVE ME ALL YOUR MEETINGS OR SOMETHING",
+      "hypothesis": " So part of the menu that comes down is says, give me all your meetings or something. Yeah.",
+      "wer": 0.3181818181818182,
+      "cer": 0.2375
+    },
+    {
+      "id": "AMI_EN2002a_H03_MEE071_0036813_0037031",
+      "reference": "SO YEAH THERE YOU GO",
+      "hypothesis": " So, yeah, thank you.",
+      "wer": 0.4,
+      "cer": 0.3125
+    },
+    {
+      "id": "AMI_EN2002b_H00_FEO070_0033591_0034574",
+      "reference": "I THINK IT UM ONE THING THAT WE COULD PROBABLY SKIP UH TOTALLY IS THE REMOVING THINGS FROM THE AUDIO FILES",
+      "hypothesis": " I think one thing that we could probably skip totally is the removing things from the audio files.",
+      "wer": 0.14285714285714285,
+      "cer": 0.06976744186046512
+    },
+    {
+      "id": "AMI_EN2002b_H00_FEO070_0037281_0037580",
+      "reference": "YEAH BUT THAT'S DEFINITELY ONE THING WE COULD JUST REMOVE",
+      "hypothesis": " Yeah, but that's definitely one thing we could just remove.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_EN2002b_H01_MEE071_0113936_0114207",
+      "reference": "IT'S CALLED A NITE TEXT PANE OR SOMETHING ISN'T IT",
+      "hypothesis": " sort of night text pane of things",
+      "wer": 0.8333333333333334,
+      "cer": 0.5641025641025641
+    },
+    {
+      "id": "AMI_EN2002b_H02_FEO072_0161799_0161936",
+      "reference": "MAYBE YOU COULD SPLIT THAT UP AND",
+      "hypothesis": " Maybe you could split that up.",
+      "wer": 0.14285714285714285,
+      "cer": 0.1111111111111111
+    },
+    {
+      "id": "AMI_EN2002b_H03_MEE073_0107851_0108601",
+      "reference": "I THINK HE WAS SAYING THAT AS LONG AS WE IMPLEMENT THAT UM INTERFACE UM IT SHOULD WORK WITH ANYTHING THAT WE DO",
+      "hypothesis": " I think he was saying that as long as we implement that interface, it should work with anything that we do.",
+      "wer": 0.08695652173913043,
+      "cer": 0.0449438202247191
+    },
+    {
+      "id": "AMI_EN2002b_H03_MEE073_0119968_0120335",
+      "reference": "IT'S I THOUGHT WE WERE JUST GOING TO HAVE THAT AS WORDS",
+      "hypothesis": " I thought we were just going to have that as words,",
+      "wer": 0.15384615384615385,
+      "cer": 0.06976744186046512
+    },
+    {
+      "id": "AMI_EN2002b_H03_MEE073_0171516_0171724",
+      "reference": "OR DO YOU WANT TO OR NO",
+      "hypothesis": " Or do you want to or no?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_EN2002c_H01_FEO072_0057730_0058078",
+      "reference": "BECAUSE AT THE MOMENT IF YOU RIGHT CLICK ON A TOPIC WINDOW ON ONE OF THE TOPICS",
+      "hypothesis": " Because at the moment if you right click on the topic window on one of the topics,",
+      "wer": 0.058823529411764705,
+      "cer": 0.047619047619047616
+    },
+    {
+      "id": "AMI_EN2002c_H01_FEO072_0216811_0217577",
+      "reference": "BECAUSE WE NEED DROP DOWN MENU BUT WE WANT ALL THE INFORMATION ABOUT THE NAME THE LONGER NAME AND THE SP AND THE USERS",
+      "hypothesis": " because we need drop down menu, but we want all the information about the name, the longer name, and the users.",
+      "wer": 0.125,
+      "cer": 0.08421052631578947
+    },
+    {
+      "id": "AMI_EN2002c_H02_MEE071_0134666_0134793",
+      "reference": "OKAY WELL THAT'S ALRIGHT THEN",
+      "hypothesis": " Okay, that's all right then.",
+      "wer": 0.5,
+      "cer": 0.20833333333333334
+    },
+    {
+      "id": "AMI_EN2002c_H03_MEE073_0056609_0057022",
+      "reference": "OR JUST RETURN A NULL OR A BLANK OR A BLANK STRING OR SOMETHING YEAH",
+      "hypothesis": " Or just return a null or a blank or a blank string or something.",
+      "wer": 0.06666666666666667,
+      "cer": 0.07407407407407407
+    },
+    {
+      "id": "AMI_EN2002c_H03_MEE073_0074876_0075176",
+      "reference": "UM I HAVE A COPY YES",
+      "hypothesis": " I have a copy, yes.",
+      "wer": 0.16666666666666666,
+      "cer": 0.13333333333333333
+    },
+    {
+      "id": "AMI_EN2002c_H03_MEE073_0078938_0079543",
+      "reference": "YEAH AND JUST UM TO WIRE IN THE THE TOPICS AND UH SUMMARIES",
+      "hypothesis": " Yeah, and just to wire in the topics and the other one's summaries.",
+      "wer": 0.46153846153846156,
+      "cer": 0.3404255319148936
+    },
+    {
+      "id": "AMI_EN2002c_H03_MEE073_0193671_0193905",
+      "reference": "OR WE COULD KEEP A MORE GENERAL",
+      "hypothesis": " Or we could keep it more general.",
+      "wer": 0.14285714285714285,
+      "cer": 0.08
+    },
+    {
+      "id": "AMI_EN2002d_H01_FEO072_0110848_0111427",
+      "reference": "SO YOU JUST LIKE RIGHT I'LL TRY THIS THEN AND SEE WHAT IT GIVES ME",
+      "hypothesis": " so you just like right i'll try this and see what it gives me",
+      "wer": 0.0625,
+      "cer": 0.0784313725490196
+    },
+    {
+      "id": "AMI_EN2002d_H01_FEO072_0203575_0203798",
+      "reference": "EVERYTHING ELSE CAN JUST STAY THE SAME YOU KNOW",
+      "hypothesis": " Everything else can just stay the same, you know?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_EN2002d_H02_MEE071_0030007_0030205",
+      "reference": "BUT THEY DIDN'T CAUSE ANY PROBLEMS BUT IT JUST",
+      "hypothesis": " but that didn't cause any problems, but it just...",
+      "wer": 0.1,
+      "cer": 0.05405405405405406
+    },
+    {
+      "id": "AMI_EN2002d_H02_MEE071_0108805_0109267",
+      "reference": "IT'S A JAVA COURSE",
+      "hypothesis": " It's a job.",
+      "wer": 0.4,
+      "cer": 0.5714285714285714
+    },
+    {
+      "id": "AMI_EN2002d_H02_MEE071_0140712_0140962",
+      "reference": "IS OH RIGHT IS THAT TH IS THAT THE FRIDAY",
+      "hypothesis": " Oh, right. Is that the Friday?",
+      "wer": 0.4,
+      "cer": 0.3125
+    },
+    {
+      "id": "AMI_EN2002d_H03_MEE073_0036863_0037115",
+      "reference": "A LOT OF THIS JAVA STUFF ISN'T THOUGH",
+      "hypothesis": " A lot of this Java stuff isn't there.",
+      "wer": 0.1111111111111111,
+      "cer": 0.13793103448275862
+    },
+    {
+      "id": "AMI_EN2002d_H03_MEE073_0109808_0110031",
+      "reference": "HOW DO YOU GUYS FIND THE DOCUMENTATION FOR N. X. T. AND",
+      "hypothesis": " How do you guys find the documentation for NXT and",
+      "wer": 0.25,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004a_H01_FEE013_0025453_0025724",
+      "reference": "AND I SEE THEM AS MAJESTIC",
+      "hypothesis": " and I see them as majestic.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004a_H01_FEE013_0069167_0069939",
+      "reference": "UM THAT YOU PROGRAMME EACH OF YOUR THINGS INTO BUT THAT KEPT LOSING THE SIGNALS SO WE'D HAVE TO RE PROGRAMME IT EVERY NOW AND AGAIN",
+      "hypothesis": " that you program each of your things into, but that kept losing the signals, so we'd have to reprogram it every now and again,",
+      "wer": 0.14814814814814814,
+      "cer": 0.05714285714285714
+    },
+    {
+      "id": "AMI_ES2004a_H01_FEE013_0069939_0070270",
+      "reference": "I THINK IT WAS QUITE A CHEAPIE AS WELL SO THAT MIGHT HAVE HAD SOMETHING TO DO WITH IT",
+      "hypothesis": " I think it was quite cheapy as well. So that might have had something to do with it.",
+      "wer": 0.10526315789473684,
+      "cer": 0.04477611940298507
+    },
+    {
+      "id": "AMI_ES2004a_H01_FEE013_0103258_0103865",
+      "reference": "WHICH LOOKS A BIT SMARTER SO YEAH I GUESS THAT'S STUFF WE CAN THINK ABOUT",
+      "hypothesis": " which looks a bit smarter. So yeah, I guess that's stuff we can think about.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004a_H03_FEE016_0037680_0037894",
+      "reference": "I THINK IT'S OUTSTANDINGLY GOOD",
+      "hypothesis": " Rwy'n credu ei fod yn dda iawn.",
+      "wer": 1.3333333333333333,
+      "cer": 0.8461538461538461
+    },
+    {
+      "id": "AMI_ES2004a_H03_FEE016_0049290_0049778",
+      "reference": "UH AND SOMEWHERE THERE'S A BODY BEHIND",
+      "hypothesis": " and somewhere there's a body behind.",
+      "wer": 0.125,
+      "cer": 0.06451612903225806
+    },
+    {
+      "id": "AMI_ES2004a_H03_FEE016_0100916_0101130",
+      "reference": "SURE B Y YEAH",
+      "hypothesis": " Sure. Yeah.",
+      "wer": 0.5,
+      "cer": 0.2
+    },
+    {
+      "id": "AMI_ES2004b_H00_MEO015_0066315_0066622",
+      "reference": "LIKE VOLUME CONTROL OR CHANNEL CH CHANGING THE CHANNEL OR WHATEVER",
+      "hypothesis": " लाइक वॉल्यूम कंट्रोल और चैनल चेंजिंग द चैनल और वड़व",
+      "wer": 2.0,
+      "cer": 1.0
+    },
+    {
+      "id": "AMI_ES2004b_H00_MEO015_0131349_0131665",
+      "reference": "THE FEATURES COULD BE SAME AND THE BODY COULD LOOK SLIGHTLY DIFFERENT",
+      "hypothesis": " The features could be same and the body could look slightly different.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004b_H01_FEE013_0110444_0110888",
+      "reference": "I MEAN YOU BU WELL SOM YOU GET COM YOU GET COMBINED T. V. AND VIDEOS DON'T YOU",
+      "hypothesis": " I mean, you get combined TV and videos, don't you?",
+      "wer": 0.47368421052631576,
+      "cer": 0.3620689655172414
+    },
+    {
+      "id": "AMI_ES2004b_H01_FEE013_0145256_0146158",
+      "reference": "I THINK WE HAVE TO DESIGN ONE PRODUCT AND THEN THE COMPANY CAN TAKE IT WHEREVER THEY WANT TO UH IN THE SENSE THAT THEY CAN MAKE IT SMALLER",
+      "hypothesis": " I think we have to design one product and then the company can take it wherever they want to in the sense that they can make it smaller",
+      "wer": 0.034482758620689655,
+      "cer": 0.01818181818181818
+    },
+    {
+      "id": "AMI_ES2004b_H01_FEE013_0186346_0186957",
+      "reference": "WE NEED I'M NOT SURE IF WE NEED A DESIGN UM DECISION NOW",
+      "hypothesis": " We need, I'm not sure if we need a design decision now,",
+      "wer": 0.07142857142857142,
+      "cer": 0.046511627906976744
+    },
+    {
+      "id": "AMI_ES2004b_H02_MEE014_0188561_0188987",
+      "reference": "BUT THEY COME WITH A CHARGER I MEAN YOU COULD YOU COULD BUNDLE A CHARGER IN WITH IT BUT",
+      "hypothesis": " But they come with a charger. I mean, you could bundle a charger in with it, but...",
+      "wer": 0.10526315789473684,
+      "cer": 0.11594202898550725
+    },
+    {
+      "id": "AMI_ES2004b_H03_FEE016_0126734_0127142",
+      "reference": "YES FURTHER MARKET RESEARCH WILL BE NEEDED TO KIND OF FOCUS ON WHAT THAT IS",
+      "hypothesis": " Yes, further market research will be needed to kind of focus on what that is.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004c_H01_FEE013_0010104_0011160",
+      "reference": "THIS IS WHERE WE TALK ABOUT UM PROPERTIES MATERIALS USER INTERFACE AND TREND WATCHING",
+      "hypothesis": " This is where we talk about properties, materials, user interface, and trend watching.",
+      "wer": 0.07142857142857142,
+      "cer": 0.027777777777777776
+    },
+    {
+      "id": "AMI_ES2004c_H01_FEE013_0016897_0017210",
+      "reference": "YOU WERE GOING TO LOOK INTO THE RECHARGEABLE BATTERIES",
+      "hypothesis": " You were going to look into the rechargeable batteries.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004c_H01_FEE013_0229632_0230258",
+      "reference": "I GOT A END MEETING NOW MESSAGE ON MY MO YEAH SO",
+      "hypothesis": " I've got a end meeting now message on my phone. Yeah.",
+      "wer": 0.25,
+      "cer": 0.21621621621621623
+    },
+    {
+      "id": "AMI_ES2004c_H01_FEE013_0231436_0231523",
+      "reference": "IT'S EITHER THAT OR",
+      "hypothesis": " it's either that or",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004c_H02_MEE014_0060386_0060805",
+      "reference": "I DON'T THINK YOU'D EVER NEED TO ACTUALLY PHYSICALLY START SHAKING IT UP TO MAKE IT WORK",
+      "hypothesis": " I don't think you'd ever need to actually physically start shaking it up to make it work.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004c_H02_MEE014_0122835_0123831",
+      "reference": "BUT I THOUGHT THAT AN L. C. D. TYPE OF SCREEN 'CAUSE ONE THEY'RE INCREDIBLY THIN UM AND DON'T TAKE UP MUCH SPACE",
+      "hypothesis": " but I thought that an LCD type of screen, because one, they're incredibly thin and don't take up much space.",
+      "wer": 0.2,
+      "cer": 0.047619047619047616
+    },
+    {
+      "id": "AMI_ES2004c_H02_MEE014_0137738_0138096",
+      "reference": "YEAH THAT'S YEAH THAT THAT'S THE END OF M MY",
+      "hypothesis": " Yeah, that's the end of my...",
+      "wer": 0.4166666666666667,
+      "cer": 0.42424242424242425
+    },
+    {
+      "id": "AMI_ES2004d_H00_MEO015_0145866_0146022",
+      "reference": "WHERE'S THAT SPECIAL FORM",
+      "hypothesis": " with that special form.",
+      "wer": 0.4,
+      "cer": 0.23809523809523808
+    },
+    {
+      "id": "AMI_ES2004d_H00_MEO015_0179596_0179920",
+      "reference": "I THINK THAT WAS THE BEST PART OF THE",
+      "hypothesis": " I think that was the best part of the...",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004d_H01_FEE013_0147212_0147361",
+      "reference": "WELL THE KINETIC IS THREE",
+      "hypothesis": " Well, the kinetic is three.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_ES2004d_H02_MEE014_0117466_0117955",
+      "reference": "YEAH AND YEAH JUST A NO ONE REG V UH",
+      "hypothesis": " Yeah, and yeah, just no one reg...",
+      "wer": 0.3,
+      "cer": 0.14814814814814814
+    },
+    {
+      "id": "AMI_ES2004d_H02_MEE014_0214279_0214376",
+      "reference": "THAT'S WHAT IT IS",
+      "hypothesis": " Hasta la vez.",
+      "wer": 1.0,
+      "cer": 0.6923076923076923
+    },
+    {
+      "id": "AMI_ES2004d_H02_MEE014_0221346_0221542",
+      "reference": "YEAH THE THE S YEAH",
+      "hypothesis": " Yeah, there's, yeah.",
+      "wer": 0.4,
+      "cer": 0.13333333333333333
+    },
+    {
+      "id": "AMI_ES2004d_H03_FEE016_0158071_0158261",
+      "reference": "SORRY NOT MEANING TO DOUBT YOUR WORDS THERE",
+      "hypothesis": " Sorry, not meaning to doubt your words,",
+      "wer": 0.125,
+      "cer": 0.1388888888888889
+    },
+    {
+      "id": "AMI_IS1009a_H00_FIE088_0036725_0037272",
+      "reference": "HERE'S THE PROJECT FINANCE UH WHICH OF COURSE WE ALL HAVE TO THINK ABOUT WHEN WE DESIGN THIS THING",
+      "hypothesis": " Here's a project finance, which of course we all have to think about when we design this thing.",
+      "wer": 0.1,
+      "cer": 0.06329113924050633
+    },
+    {
+      "id": "AMI_IS1009a_H02_FIO084_0009185_0009269",
+      "reference": "UH I'M JEANNE OUI",
+      "hypothesis": " I'm Janhvi.",
+      "wer": 0.6,
+      "cer": 0.5384615384615384
+    },
+    {
+      "id": "AMI_IS1009a_H02_FIO084_0053809_0053924",
+      "reference": "YEAH OF COURSE YEAH",
+      "hypothesis": " Yeah, of course.",
+      "wer": 0.25,
+      "cer": 0.25
+    },
+    {
+      "id": "AMI_IS1009a_H02_FIO084_0066611_0066715",
+      "reference": "I I WE CAN'T DO IT",
+      "hypothesis": " We can't do anything.",
+      "wer": 0.42857142857142855,
+      "cer": 0.75
+    },
+    {
+      "id": "AMI_IS1009a_H03_FIO089_0027852_0027889",
+      "reference": "SEE IF I R",
+      "hypothesis": " Céfalo.",
+      "wer": 1.0,
+      "cer": 1.0
+    },
+    {
+      "id": "AMI_IS1009a_H03_FIO089_0054232_0055025",
+      "reference": "I THINK ANOTHER THING THAT WOULD HELP IS UM IF IT BEEPS WHEN YOU CLAP BECAUSE I THINK ONE OF THE BIG THINGS THAT HAPPENS IS PEOPLE LOSE THEM",
+      "hypothesis": " I think another thing that would help is if it beeps when you clap, because I think one of the big things that happens is people lose them.",
+      "wer": 0.034482758620689655,
+      "cer": 0.017857142857142856
+    },
+    {
+      "id": "AMI_IS1009a_H03_FIO089_0063909_0064125",
+      "reference": "SO THE LIGHT SENSOR WOULD ACTIVATE THE SIGNAL",
+      "hypothesis": " So the light sensor would activate the signal.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_IS1009b_H00_FIE088_0182431_0183428",
+      "reference": "BUT THE QUESTION IS HOW MUCH WILL THAT SET US BACK IF LET'S SAY UH FORTY PERCENT WE MAKE LARGE BUTTONS AND THE REST WE MAKE REGULAR BUTTONS FOR EXAMPLE",
+      "hypothesis": " But the question is, how much will that set us back if, let's say, 40% we make large buttons and the rest we make regular buttons, for example.",
+      "wer": 0.0967741935483871,
+      "cer": 0.11570247933884298
+    },
+    {
+      "id": "AMI_IS1009b_H01_FIO087_0111068_0111184",
+      "reference": "TO KEEP THE REMOTE",
+      "hypothesis": " To keep the remote?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_IS1009b_H01_FIO087_0142412_0143443",
+      "reference": "THERE ARE REMOTES WHICH USE THE INFRARED FOR CONTROLLING THE DIFFERENT FUNCTIONALITIES THERE ARE REMOTES WHICH USE THE RADIO WAVES TO CONTROL THE FUNCTIONS AND THERE ARE UH",
+      "hypothesis": " that i think most which use the infrared for controlling the different functionalities that i think most which use the radio based to control the functions and that i have",
+      "wer": 0.42857142857142855,
+      "cer": 0.2206896551724138
+    },
+    {
+      "id": "AMI_IS1009b_H03_FIO089_0017633_0018011",
+      "reference": "IF IT TAKES FIVE YEARS TO DEVELOP THIS IT'S JUST SOMETHING WE CAN'T DO",
+      "hypothesis": " It takes five years to develop this. It's just something we can't do.",
+      "wer": 0.0625,
+      "cer": 0.03636363636363636
+    },
+    {
+      "id": "AMI_IS1009b_H03_FIO089_0034381_0034459",
+      "reference": "I HAVE TO WIND UP",
+      "hypothesis": " I have to wind up.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_IS1009b_H03_FIO089_0045388_0046099",
+      "reference": "UH WE WANNA S MAKE IT AS SIMPLE AS POSSIBLE WE WANNA MAKE IT UM OBVIOUS AND INTUITIVE TO USE",
+      "hypothesis": " We want to make it as simple as possible. We want to make it obvious and intuitive to use.",
+      "wer": 0.3,
+      "cer": 0.136986301369863
+    },
+    {
+      "id": "AMI_IS1009b_H03_FIO089_0185658_0186120",
+      "reference": "UM THE SAME ELECTRONICS AND BASICALLY ALL THAT'S GONNA BE DIFFERENT IS THE PLASTIC CASE",
+      "hypothesis": " the same electronics and basically all that's going to be different is the plastic case.",
+      "wer": 0.1875,
+      "cer": 0.08333333333333333
+    },
+    {
+      "id": "AMI_IS1009c_H00_FIE088_0006997_0007904",
+      "reference": "FROM EVERYONE TO SEE HOW SHE BEST COULD MARKET UH THIS THIS PRODUCT AT THE WITHIN THE BUDGET UH THAT WAS GIVEN",
+      "hypothesis": " from everyone to see how she best could market this product within the budget that was given.",
+      "wer": 0.22727272727272727,
+      "cer": 0.14606741573033707
+    },
+    {
+      "id": "AMI_IS1009c_H00_FIE088_0012321_0013004",
+      "reference": "THAT'S A VERY IMPORTANT FACT 'CAUSE UM IF THEY SAY WELL I GO HOME AND THINK ABOUT IT THAT WON'T WORK",
+      "hypothesis": " That's a very important fact because if they say, well, I go home and think about it, that won't work.",
+      "wer": 0.08695652173913043,
+      "cer": 0.05194805194805195
+    },
+    {
+      "id": "AMI_IS1009c_H00_FIE088_0029094_0029975",
+      "reference": "AND UH I DON'T KNOW WHETHER THE ORDER MATTERS MUCH UH I DON'T I DON'T THINK SO SO WHOEVER W WANTS YEAH OKAY",
+      "hypothesis": " And I don't know whether the order matters much. I don't think so. So whoever wants to. Yeah, okay.",
+      "wer": 0.2692307692307692,
+      "cer": 0.14634146341463414
+    },
+    {
+      "id": "AMI_IS1009c_H02_FIO084_0092605_0093019",
+      "reference": "UH A DIODE A TRANSISTOR A RESONATOR",
+      "hypothesis": " a diode, a transistor, a resonator.",
+      "wer": 0.14285714285714285,
+      "cer": 0.06896551724137931
+    },
+    {
+      "id": "AMI_IS1009c_H02_FIO084_0096832_0097215",
+      "reference": "AND WE WE HAVE A CIRCUIT BOARD UH IN A REMOTE CONTROLLER",
+      "hypothesis": " And we have a circuit board in a remote controller",
+      "wer": 0.16666666666666666,
+      "cer": 0.08888888888888889
+    },
+    {
+      "id": "AMI_IS1009c_H02_FIO084_0106205_0106914",
+      "reference": "THE SENSOR ON THE T. V. CAN SEE THE INFRARED LIGHT AND SEEING THE SIGNAL SEEING THE SIGNAL RE IT REACTS APPROPRIATELY",
+      "hypothesis": " the sensor in the TV can see the infrared light and seeing the signal, seeing the signal, it reacts appropriately.",
+      "wer": 0.18181818181818182,
+      "cer": 0.031914893617021274
+    },
+    {
+      "id": "AMI_IS1009c_H02_FIO084_0109602_0109775",
+      "reference": "AND TO THE NEXT SLIDE PLEASE",
+      "hypothesis": " And to the next slide please.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_IS1009d_H00_FIE088_0007903_0008979",
+      "reference": "IT SHOULD HAVE NINE CHANNEL BUTTONS A NEXT BUTTON VOLUME BUTTONS SUBTITLE BUTTONS SWITCH TO CONTROL FEATURES COLOUR CONTRAST SHARPNESS ETCETERA",
+      "hypothesis": " It should have 9 channel buttons, a next button, volume buttons, subtitle buttons, switch to control features, color, contrast, sharpness, etc.",
+      "wer": 0.14285714285714285,
+      "cer": 0.08130081300813008
+    },
+    {
+      "id": "AMI_IS1009d_H00_FIE088_0033325_0033798",
+      "reference": "AND THAT CONCLUDES THE PRESENTATION FROM THE LAST MINUTES FROM THE LAST MEETING",
+      "hypothesis": " And that concludes the presentation from the last minutes, from the last meeting.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_IS1009d_H00_FIE088_0034072_0034535",
+      "reference": "NOW UH WE ARE READY FOR THE PRESENTATION OF THE PROTOTYPE",
+      "hypothesis": " Now we are ready for the presentation of the prototype.",
+      "wer": 0.09090909090909091,
+      "cer": 0.0425531914893617
+    },
+    {
+      "id": "AMI_IS1009d_H00_FIE088_0094226_0094356",
+      "reference": "IS THAT'S WHAT WE'RE USING",
+      "hypothesis": " Is that what we're using?",
+      "wer": 0.14285714285714285,
+      "cer": 0.05
+    },
+    {
+      "id": "AMI_IS1009d_H01_FIO087_0178402_0178668",
+      "reference": "YES YES YOU'VE DONE A GOOD JOB",
+      "hypothesis": " Yes, yes, you've done a good job.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_IS1009d_H02_FIO084_0042426_0042999",
+      "reference": "YEAH BECAUSE UH UH YOU'LL BE TOUCHING THE BUTTONS MORE SO IT IS SOFT WHEN YOU TOUCH IT",
+      "hypothesis": " yeah because you'll be touching the buttons more so it is soft when you touch it and",
+      "wer": 0.15789473684210525,
+      "cer": 0.10294117647058823
+    },
+    {
+      "id": "AMI_IS1009d_H03_FIO089_0191856_0192197",
+      "reference": "IT'LL TAKE ME THE REST OF THE TIME TO GET MY MICROPHONE OUT FROM MY NECKLACE",
+      "hypothesis": " They'll take me the rest of the time to get my microphone out from my necklace.",
+      "wer": 0.058823529411764705,
+      "cer": 0.06666666666666667
+    },
+    {
+      "id": "AMI_TS3003a_H00_MTD009PM_0024629_0025214",
+      "reference": "AND INDUSTRIAL DESIGNER UH THERE'S ALSO USER FRIENDLY AND A BIT ORIGINAL",
+      "hypothesis": " And industrial designer, that's also user-friendly and a bit original.",
+      "wer": 0.15384615384615385,
+      "cer": 0.08333333333333333
+    },
+    {
+      "id": "AMI_TS3003a_H00_MTD009PM_0041240_0041513",
+      "reference": "A SHORT THING ABOUT DOCUMENTS",
+      "hypothesis": " a short thing about documents.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_TS3003a_H00_MTD009PM_0063989_0064107",
+      "reference": "MAYBE YOU HAVE TO HOLD IT A BIT",
+      "hypothesis": " Maybe you have to hold it a bit",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_TS3003a_H00_MTD009PM_0132568_0133401",
+      "reference": "I THINK THAT IF YOU CAN PUT DIFFERENT KIND OF DEVICES IN ONE REMOTE CONTROL IT MAKES IT A LOT EASIER AS WELL",
+      "hypothesis": " I think if you can put different kind of devices in one remote control, it makes it a lot easier as well.",
+      "wer": 0.043478260869565216,
+      "cer": 0.046511627906976744
+    },
+    {
+      "id": "AMI_TS3003a_H00_MTD009PM_0142562_0142726",
+      "reference": "THAT'S AN IDEA AS WELL",
+      "hypothesis": " That's an idea as well.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_TS3003a_H02_MTD0010ID_0100934_0101447",
+      "reference": "WELL I WAS GONNA DRAW A CAT TOO SO",
+      "hypothesis": " Well I was gonna draw a cat too so...",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_TS3003a_H02_MTD0010ID_0101447_0101812",
+      "reference": "I'LL JUST TRY SOMETHING ELSE",
+      "hypothesis": " I'll just try something else.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_TS3003b_H00_MTD009PM_0092001_0092351",
+      "reference": "I THINK IT'S GOING TO UH IT'S NOT TOO MUCH",
+      "hypothesis": " I think it's going to... It's not too much.",
+      "wer": 0.08333333333333333,
+      "cer": 0.06451612903225806
+    },
+    {
+      "id": "AMI_TS3003b_H00_MTD009PM_0114304_0114648",
+      "reference": "UH REMOTE CONTROL AND THE OTHER WAY ROUND",
+      "hypothesis": " remote control and the other way around.",
+      "wer": 0.25,
+      "cer": 0.08823529411764706
+    },
+    {
+      "id": "AMI_TS3003b_H00_MTD009PM_0126238_0126970",
+      "reference": "UH IF WE PUT A LOT OF EFFORT IN THOSE WE CAN MAKE A REMOTE CONTROL WITH UH JUST TWO OR THREE BUTTONS",
+      "hypothesis": " If we put a lot of effort in those, we can make remote control with just two or three buttons.",
+      "wer": 0.13043478260869565,
+      "cer": 0.0641025641025641
+    },
+    {
+      "id": "AMI_TS3003b_H01_MTD011UID_0062994_0063317",
+      "reference": "BUT UH IT MUST BE UH USER FRIENDLY",
+      "hypothesis": " met het met de juiste verandering",
+      "wer": 1.0,
+      "cer": 0.7407407407407407
+    },
+    {
+      "id": "AMI_TS3003b_H01_MTD011UID_0072551_0073217",
+      "reference": "UH THIS THE REMOTE CONTROL UH AND UH YOU GOT HERE THE GENERAL FUNCTIONS",
+      "hypothesis": " Dit is de remote controller. Je hebt hier de generale functies.",
+      "wer": 0.9285714285714286,
+      "cer": 0.39655172413793105
+    },
+    {
+      "id": "AMI_TS3003b_H01_MTD011UID_0087143_0087685",
+      "reference": "A KIND OF UH TOUCHSCREEN UM AND IT'S UH FOR",
+      "hypothesis": " kind of touchscreen en voor",
+      "wer": 0.7272727272727273,
+      "cer": 0.3939393939393939
+    },
+    {
+      "id": "AMI_TS3003b_H03_MTD012ME_0057741_0058050",
+      "reference": "YEAH YOU SHOULD GO TO THE TOP THINGY",
+      "hypothesis": " Yeah, you should go to the top thingy.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "AMI_TS3003d_H00_MTD009PM_0004211_0004450",
+      "reference": "OUR FOURTH AND LAST MEETING",
+      "hypothesis": " Our fourth and last knitting.",
+      "wer": 0.2,
+      "cer": 0.17391304347826086
+    },
+    {
+      "id": "AMI_TS3003d_H02_MTD0010ID_0078253_0078439",
+      "reference": "WE WE COULD SAVE MONEY ON IT",
+      "hypothesis": " we could save money on it,",
+      "wer": 0.14285714285714285,
+      "cer": 0.09090909090909091
+    }
+  ]
+}

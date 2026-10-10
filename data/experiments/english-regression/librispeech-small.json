@@ -1,0 +1,719 @@
+{
+  "model": "openai/whisper-small",
+  "manifest": "data/english/librispeech/manifest.jsonl",
+  "split": "test",
+  "selection": "evenly spaced indices in manifest test order; fixed before training",
+  "utterances": 100,
+  "wer": {
+    "wer": 0.03,
+    "errors": 66,
+    "substitutions": 53,
+    "deletions": 8,
+    "insertions": 5,
+    "reference_words": 2201
+  },
+  "mean_utterance_cer": 0.014478305639208012,
+  "seconds": 26.650317083000118,
+  "records": [
+    {
+      "id": "1089-134686-0007",
+      "reference": "A COLD LUCID INDIFFERENCE REIGNED IN HIS SOUL",
+      "hypothesis": " A cold, lucid indifference reigned in his soul.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1089-134686-0037",
+      "reference": "IN THE SILENCE THEIR DARK FIRE KINDLED THE DUSK INTO A TAWNY GLOW",
+      "hypothesis": " In the silence their dark fire kindled the dusk into a tawny glow.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1089-134691-0000",
+      "reference": "HE COULD WAIT NO LONGER",
+      "hypothesis": " He could wait no longer.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1188-133604-0000",
+      "reference": "YOU WILL FIND ME CONTINUALLY SPEAKING OF FOUR MEN TITIAN HOLBEIN TURNER AND TINTORET IN ALMOST THE SAME TERMS",
+      "hypothesis": " You will find me continually speaking of 4 men, Titian, Holbein, Turner, and Tintoret in almost the same terms.",
+      "wer": 0.05263157894736842,
+      "cer": 0.04395604395604396
+    },
+    {
+      "id": "1188-133604-0014",
+      "reference": "DO NOT THEREFORE THINK THAT THE GOTHIC SCHOOL IS AN EASY ONE",
+      "hypothesis": " Do not, therefore, think that the Gothic school is an easy one.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1188-133604-0028",
+      "reference": "WELL THEN LAST HERE IS TURNER'S GREEK SCHOOL OF THE HIGHEST CLASS AND YOU DEFINE HIS ART ABSOLUTELY AS FIRST THE DISPLAYING INTENSELY AND WITH THE STERNEST INTELLECT OF NATURAL FORM AS IT IS AND THEN THE ENVELOPMENT OF IT WITH CLOUD AND FIRE",
+      "hypothesis": " While then, last, here is Turner's, Greek school of the highest class, and you define his art absolutely as first the displaying intensely and with the sternest intellect of natural form as it is, and then the envelopment of it with cloud and fire.",
+      "wer": 0.022222222222222223,
+      "cer": 0.015228426395939087
+    },
+    {
+      "id": "121-121726-0000",
+      "reference": "ALSO A POPULAR CONTRIVANCE WHEREBY LOVE MAKING MAY BE SUSPENDED BUT NOT STOPPED DURING THE PICNIC SEASON",
+      "hypothesis": " Also a popular condrivens, whereby lovemaking may be suspended, but not stopped during the picnic season.",
+      "wer": 0.17647058823529413,
+      "cer": 0.045454545454545456
+    },
+    {
+      "id": "121-127105-0000",
+      "reference": "IT WAS THIS OBSERVATION THAT DREW FROM DOUGLAS NOT IMMEDIATELY BUT LATER IN THE EVENING A REPLY THAT HAD THE INTERESTING CONSEQUENCE TO WHICH I CALL ATTENTION",
+      "hypothesis": " It was this observation that drew from Douglas, not immediately but later in the evening, a reply that had the interesting consequence to which I call attention.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "121-127105-0021",
+      "reference": "WON'T YOU TELL DOUGLAS",
+      "hypothesis": " Won't you tell Douglas?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1221-135766-0005",
+      "reference": "HESTER COULD ONLY ACCOUNT FOR THE CHILD'S CHARACTER AND EVEN THEN MOST VAGUELY AND IMPERFECTLY BY RECALLING WHAT SHE HERSELF HAD BEEN DURING THAT MOMENTOUS PERIOD WHILE PEARL WAS IMBIBING HER SOUL FROM THE SPIRITUAL WORLD AND HER BODILY FRAME FROM ITS MATERIAL OF EARTH",
+      "hypothesis": " Hester could only account for the child's character, and even then most vaguely and imperfectly, by recalling what she herself had been during that momentous period while Pearl was imbibing her soul from the spiritual world and her bodily frame from its material of earth.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1221-135766-0015",
+      "reference": "IF SPOKEN TO SHE WOULD NOT SPEAK AGAIN",
+      "hypothesis": " If spoken to, she would not speak again.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1221-135767-0020",
+      "reference": "IN TRUTH SHE SEEMED ABSOLUTELY HIDDEN BEHIND IT",
+      "hypothesis": " In truth, she seemed absolutely hidden behind it.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1284-1180-0009",
+      "reference": "THEN THEY STARTED ON AGAIN AND TWO HOURS LATER CAME IN SIGHT OF THE HOUSE OF DOCTOR PIPT",
+      "hypothesis": " Then they started on again and two hours later came in sight of the house of Dr. Pippt.",
+      "wer": 0.1111111111111111,
+      "cer": 0.07042253521126761
+    },
+    {
+      "id": "1284-1181-0000",
+      "reference": "OJO EXAMINED THIS CURIOUS CONTRIVANCE WITH WONDER",
+      "hypothesis": " Ojo examined this curious contrivance with wonder.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1284-134647-0007",
+      "reference": "PROSCRIBED BY THE CIVIL AND ECCLESIASTICAL POWERS OF THE EMPIRE THE DONATISTS STILL MAINTAINED IN SOME PROVINCES PARTICULARLY IN NUMIDIA THEIR SUPERIOR NUMBERS AND FOUR HUNDRED BISHOPS ACKNOWLEDGED THE JURISDICTION OF THEIR PRIMATE",
+      "hypothesis": " Prescribed by the civil and ecclesiastical powers of the Empire, the Donatists still maintained in some provinces, particularly in Numidia, their superior numbers, and 400 bishops acknowledged the jurisdiction of their primate.",
+      "wer": 0.09090909090909091,
+      "cer": 0.06030150753768844
+    },
+    {
+      "id": "1320-122612-0016",
+      "reference": "RUN BACK UNCAS AND BRING ME THE SIZE OF THE SINGER'S FOOT",
+      "hypothesis": " Run back, Uncus, and bring me the size of the singer's foot.",
+      "wer": 0.07692307692307693,
+      "cer": 0.022222222222222223
+    },
+    {
+      "id": "1320-122617-0022",
+      "reference": "THE DELAWARES ARE CHILDREN OF THE TORTOISE AND THEY OUTSTRIP THE DEER",
+      "hypothesis": " The Delaware's are children of the tortoise and they outstrip the deer.",
+      "wer": 0.16666666666666666,
+      "cer": 0.0
+    },
+    {
+      "id": "1320-122617-0040",
+      "reference": "HE HAD NO OCCASION TO DELAY FOR AT THE NEXT INSTANT A BURST OF CRIES FILLED THE OUTER AIR AND RAN ALONG THE WHOLE EXTENT OF THE VILLAGE",
+      "hypothesis": " He had no occasion to delay for at the next instant a burst of cries filled the outer air and ran along the whole extent of the village",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1995-1826-0017",
+      "reference": "THERE MIGHT BE A BIT OF POETRY HERE AND THERE BUT MOST OF THIS PLACE WAS SUCH DESPERATE PROSE",
+      "hypothesis": " There might be a bit of poetry here and there, but most of this place was such desperate prose.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "1995-1836-0000",
+      "reference": "THE HON CHARLES SMITH MISS SARAH'S BROTHER WAS WALKING SWIFTLY UPTOWN FROM MISTER EASTERLY'S WALL STREET OFFICE AND HIS FACE WAS PALE",
+      "hypothesis": " The Honorable Charles Smith, Miss Sarah's brother, was walking swiftly uptown from Mr. Easterly's Wall Street office and his face was pale.",
+      "wer": 0.08333333333333333,
+      "cer": 0.09090909090909091
+    },
+    {
+      "id": "1995-1837-0022",
+      "reference": "UP IN THE SICK ROOM ZORA LAY ON THE LITTLE WHITE BED",
+      "hypothesis": " Up in the sick room, Zora lay on the little white bed.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "2094-142345-0000",
+      "reference": "IT IS A VERY FINE OLD PLACE OF RED BRICK SOFTENED BY A PALE POWDERY LICHEN WHICH HAS DISPERSED ITSELF WITH HAPPY IRREGULARITY SO AS TO BRING THE RED BRICK INTO TERMS OF FRIENDLY COMPANIONSHIP WITH THE LIMESTONE ORNAMENTS SURROUNDING THE THREE GABLES THE WINDOWS AND THE DOOR PLACE",
+      "hypothesis": " It is a very fine old place of red brick, softened by a pale, powdery lichen, which has dispersed itself with happy irregularity, so as to bring the red brick into terms of friendly companionship with the limestone ornaments surrounding the three gables, the windows, and the door place.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "2094-142345-0030",
+      "reference": "TOTTY HOWEVER HAD DESCENDED FROM HER CHAIR WITH GREAT SWIFTNESS AND WAS ALREADY IN RETREAT TOWARDS THE DAIRY WITH A SORT OF WADDLING RUN AND AN AMOUNT OF FAT ON THE NAPE OF HER NECK WHICH MADE HER LOOK LIKE THE METAMORPHOSIS OF A WHITE SUCKLING PIG",
+      "hypothesis": " Toddy, however, had descended from her chair with great swiftness and was already in retreat towards the dairy with a sort of waddling run and an amount of fat on the nape of her neck which made her look like the metamorphosis of a white suckling pig.",
+      "wer": 0.02127659574468085,
+      "cer": 0.009900990099009901
+    },
+    {
+      "id": "2094-142345-0060",
+      "reference": "OH I'VE NO DOUBT IT'S IN CAPITAL ORDER",
+      "hypothesis": " Oh, I've no doubt it's in capital order.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "2300-131720-0000",
+      "reference": "THE PARIS PLANT LIKE THAT AT THE CRYSTAL PALACE WAS A TEMPORARY EXHIBIT",
+      "hypothesis": " The Paris plant, like that at the Crystal Palace, was a temporary exhibit.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "2300-131720-0020",
+      "reference": "IT WAS SPECIALLY SUITED FOR A TRIAL PLANT ALSO IN THE EARLY DAYS WHEN A YIELD OF SIX OR EIGHT LAMPS TO THE HORSE POWER WAS CONSIDERED SUBJECT FOR CONGRATULATION",
+      "hypothesis": " It was specially suited for a trial plant also. In the early days, when a yield of six or eight lamps to the horsepower was considered subject for congratulation.",
+      "wer": 0.06666666666666667,
+      "cer": 0.0
+    },
+    {
+      "id": "2300-131720-0041",
+      "reference": "WE HAD METERS IN WHICH THERE WERE TWO BOTTLES OF LIQUID",
+      "hypothesis": " We had meters in which there were two bottles of liquid.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "237-134493-0011",
+      "reference": "HOW BROWN YOU'VE GOT SINCE YOU CAME HOME I WISH I HAD AN ATHLETE TO MOW MY ORCHARD",
+      "hypothesis": " How brown you've got since you came home! I wish I had an athlete to mow my orchard.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "237-134500-0000",
+      "reference": "FRANK READ ENGLISH SLOWLY AND THE MORE HE READ ABOUT THIS DIVORCE CASE THE ANGRIER HE GREW",
+      "hypothesis": " Frank read English slowly, and the more he read about this divorce case, the angrier he grew.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "237-134500-0028",
+      "reference": "I'M SURE ALEXANDRA HOPES YOU WILL STAY ON HERE SHE MURMURED",
+      "hypothesis": " I'm sure Alexandra helps you will stay on here,\" she murmured.",
+      "wer": 0.08333333333333333,
+      "cer": 0.0625
+    },
+    {
+      "id": "260-123286-0000",
+      "reference": "SATURDAY AUGUST FIFTEENTH THE SEA UNBROKEN ALL ROUND NO LAND IN SIGHT",
+      "hypothesis": " Saturday, August 15th. The sea unbroken all round. No land in sight.",
+      "wer": 0.08333333333333333,
+      "cer": 0.1206896551724138
+    },
+    {
+      "id": "260-123286-0030",
+      "reference": "SUDDENLY THE ICHTHYOSAURUS AND THE PLESIOSAURUS DISAPPEAR BELOW LEAVING A WHIRLPOOL EDDYING IN THE WATER",
+      "hypothesis": " Suddenly, the ichthyosaurus and the plesiosaurus disappear below, leaving a whirlpool eddying in the water.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "260-123288-0028",
+      "reference": "WE SUFFER STIFLING PAINS",
+      "hypothesis": " We suffer stifling pains.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "2961-960-0003",
+      "reference": "THEY WERE ABSORBED IN HIS THEOLOGY AND WERE UNDER THE DOMINION OF HIS NAME WHILE THAT WHICH WAS TRULY GREAT AND TRULY CHARACTERISTIC IN HIM HIS EFFORT TO REALIZE AND CONNECT ABSTRACTIONS WAS NOT UNDERSTOOD BY THEM AT ALL",
+      "hypothesis": " They were absorbed in his theology and were under the dominion of his name. While that which was truly great and truly characteristic in him, his effort to realize and connect abstractions was not understood by them at all.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "2961-961-0001",
+      "reference": "AND NOW HE DESIRES TO SEE THE IDEAL STATE SET IN MOTION HE WOULD LIKE TO KNOW HOW SHE BEHAVED IN SOME GREAT STRUGGLE",
+      "hypothesis": " And now he desires to see the ideal state set in motion. He would like to know how she behaved in some great struggle.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "2961-961-0022",
+      "reference": "THEN NOW LET ME EXPLAIN TO YOU THE ORDER OF OUR ENTERTAINMENT FIRST TIMAEUS WHO IS A NATURAL PHILOSOPHER WILL SPEAK OF THE ORIGIN OF THE WORLD GOING DOWN TO THE CREATION OF MAN AND THEN I SHALL RECEIVE THE MEN WHOM HE HAS CREATED AND SOME OF WHOM WILL HAVE BEEN EDUCATED BY YOU AND INTRODUCE THEM TO YOU AS THE LOST ATHENIAN CITIZENS OF WHOM THE EGYPTIAN RECORD SPOKE",
+      "hypothesis": " Then now let me explain to you the order of our entertainment. First, Timeyes, who is a natural philosopher, will speak of the origin of the world, going down to the creation of men. And then, I shall receive the men whom he has created, and some of whom will have been educated by you, and introduce them to you as the lost Athenian citizens of whom the Egyptian records spoke.",
+      "wer": 0.04225352112676056,
+      "cer": 0.016835016835016835
+    },
+    {
+      "id": "3570-5694-0000",
+      "reference": "BUT ALREADY AT A POINT IN ECONOMIC EVOLUTION FAR ANTEDATING THE EMERGENCE OF THE LADY SPECIALISED CONSUMPTION OF GOODS AS AN EVIDENCE OF PECUNIARY STRENGTH HAD BEGUN TO WORK OUT IN A MORE OR LESS ELABORATE SYSTEM",
+      "hypothesis": " But already at a point in economic evolution far ant-dating the emergence of the lady, specialized consumption of goods as an evidence of pecuniary strength had begun to work out in a more or less elaborate system.",
+      "wer": 0.08108108108108109,
+      "cer": 0.011363636363636364
+    },
+    {
+      "id": "3570-5695-0001",
+      "reference": "THE DEPENDENT WHO WAS FIRST DELEGATED FOR THESE DUTIES WAS THE WIFE OR THE CHIEF WIFE AND AS WOULD BE EXPECTED IN THE LATER DEVELOPMENT OF THE INSTITUTION WHEN THE NUMBER OF PERSONS BY WHOM THESE DUTIES ARE CUSTOMARILY PERFORMED GRADUALLY NARROWS THE WIFE REMAINS THE LAST",
+      "hypothesis": " The dependent who was first delegated for these duties was the wife, or the chief wife, and, as would be expected in the later development of the institution, when the number of persons by whom these duties are customarily performed gradually narrows, the wife remains the last.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "3570-5696-0010",
+      "reference": "AN ARTICLE MAY BE USEFUL AND WASTEFUL BOTH AND ITS UTILITY TO THE CONSUMER MAY BE MADE UP OF USE AND WASTE IN THE MOST VARYING PROPORTIONS",
+      "hypothesis": " An article may be useful and wasteful both, and its utility to the consumer may be made up of use and waste in the most varying proportions.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "3575-170457-0000",
+      "reference": "AND OFTEN HAS MY MOTHER SAID WHILE ON HER LAP I LAID MY HEAD SHE FEARED FOR TIME I WAS NOT MADE BUT FOR ETERNITY",
+      "hypothesis": " And often has my mother said, While on her lap I laid my head, She feared for time I was not made, but for eternity.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "3575-170457-0014",
+      "reference": "TO THOSE DUTIES YOU HAVE NOT YET BEEN CALLED AND WHEN YOU ARE YOU WILL BE LESS EAGER FOR CELEBRITY",
+      "hypothesis": " To those duties you have not yet been called and when you are you will be less eager for celebrity.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "3575-170457-0030",
+      "reference": "OF THIS SECOND LETTER ALSO SHE SPOKE AND TOLD ME THAT IT CONTAINED AN INVITATION FOR HER TO GO AND SEE THE POET IF EVER SHE VISITED THE LAKES",
+      "hypothesis": " Of this second letter also she spoke and told me that it contained an invitation for her to go and see the poet if ever she visited the lakes.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "3729-6852-0000",
+      "reference": "TO CELEBRATE THE ARRIVAL OF HER SON SILVIA GAVE A SPLENDID SUPPER TO WHICH SHE HAD INVITED ALL HER RELATIVES AND IT WAS A GOOD OPPORTUNITY FOR ME TO MAKE THEIR ACQUAINTANCE",
+      "hypothesis": " To celebrate the arrival of her son, Sylvia gave a splendid supper to which she had invited all her relatives, and it was a good opportunity for me to make their acquaintance.",
+      "wer": 0.03125,
+      "cer": 0.0070921985815602835
+    },
+    {
+      "id": "3729-6852-0019",
+      "reference": "I TELL HIM TO GIVE ME SOME COFFEE IF IT IS GOOD",
+      "hypothesis": " I tell him to give me some coffee if it is good.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "3729-6852-0039",
+      "reference": "HE HIMSELF RECITED THE SAME PASSAGE IN FRENCH AND POLITELY POINTED OUT THE PARTS IN WHICH HE THOUGHT THAT I HAD IMPROVED ON THE ORIGINAL",
+      "hypothesis": " He himself recited the same passage in French and politely pointed out the parts in which he thought that I had improved on the original.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "4077-13751-0002",
+      "reference": "INSTEAD OF BUT SIX REGULARLY AFFILIATED MEMBERS AND AT MOST TWO SCORE OF ADHERENTS THE ORGANIZATION NUMBERS TODAY MANY HUNDRED THOUSAND SOULS",
+      "hypothesis": " Instead of but six regularly affiliated members, and at most two score of adherents, the organization numbers today many hundred thousand souls.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "4077-13751-0021",
+      "reference": "IT WILL BE OBSERVED THAT AN ORGANIZED MOB AIDED BY MANY OF THE CIVIL AND MILITARY OFFICERS OF MISSOURI WITH GOVERNOR BOGGS AT THEIR HEAD HAVE BEEN THE PROMINENT ACTORS IN THIS BUSINESS INCITED TOO IT APPEARS AGAINST THE MORMONS BY POLITICAL HATRED AND BY THE ADDITIONAL MOTIVES OF PLUNDER AND REVENGE",
+      "hypothesis": " It will be observed that an organized mob, aided by many of the civil and military officers of Missouri, with Governor Boggs at their head, have been the prominent actors in this business, incited to it appears against the Mormons by political hatred, and by the additional motives of plunder and revenge.",
+      "wer": 0.019230769230769232,
+      "cer": 0.004016064257028112
+    },
+    {
+      "id": "4077-13754-0000",
+      "reference": "THE ARMY FOUND THE PEOPLE IN POVERTY AND LEFT THEM IN COMPARATIVE WEALTH",
+      "hypothesis": " The army found the people in poverty and left them in comparative wealth.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "4446-2271-0000",
+      "reference": "MAINHALL LIKED ALEXANDER BECAUSE HE WAS AN ENGINEER",
+      "hypothesis": " Main hall liked Alexander because he was an engineer.",
+      "wer": 0.25,
+      "cer": 0.0
+    },
+    {
+      "id": "4446-2273-0008",
+      "reference": "I'VE MANAGED TO SAVE SOMETHING EVERY YEAR AND THAT WITH HELPING MY THREE SISTERS NOW AND THEN AND TIDING POOR COUSIN MIKE OVER BAD SEASONS",
+      "hypothesis": " I've managed to save something every year, and that with helping my three sisters now and then, and tiding poor cousin Mike over bad seasons,",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "4446-2275-0004",
+      "reference": "ALEXANDER DID NOT SIT DOWN",
+      "hypothesis": " Alexander did not sit down.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "4970-29093-0006",
+      "reference": "LAW SEEMED TO HIM WELL ENOUGH AS A SCIENCE BUT HE NEVER COULD DISCOVER A PRACTICAL CASE WHERE IT APPEARED TO HIM WORTH WHILE TO GO TO LAW AND ALL THE CLIENTS WHO STOPPED WITH THIS NEW CLERK IN THE ANTE ROOM OF THE LAW OFFICE WHERE HE WAS WRITING PHILIP INVARIABLY ADVISED TO SETTLE NO MATTER HOW BUT SETTLE GREATLY TO THE DISGUST OF HIS EMPLOYER WHO KNEW THAT JUSTICE BETWEEN MAN AND MAN COULD ONLY BE ATTAINED BY THE RECOGNIZED PROCESSES WITH THE ATTENDANT FEES",
+      "hypothesis": " Law seemed to him well enough as a science, but he never could discover a practical case where it appeared to him worthwhile to go to law. And all the clients who stopped with this new clerk in the anti-room of the law office where he was writing, Philip invariably advised to settle. No matter how, but settle. Greatly to the disgust of his employer, who knew that justice between man and man could only be attained by the recognized processes with the attendant fees.",
+      "wer": 0.034482758620689655,
+      "cer": 0.0026595744680851063
+    },
+    {
+      "id": "4970-29095-0000",
+      "reference": "SHE WAS TIRED OF OTHER THINGS",
+      "hypothesis": " She was tired of other things.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "4970-29095-0023",
+      "reference": "I HAVE NOTHING TO WEAR REPLIED THAT DEMURE PERSON",
+      "hypothesis": " I have nothing to wear,\" replied that demure person.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "4992-23283-0007",
+      "reference": "TO ASK ANY MORE QUESTIONS OF YOU I BELIEVE WOULD BE UNFAIR",
+      "hypothesis": " To ask any more questions of you, I believe, would be unfair.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "4992-41797-0000",
+      "reference": "YES DEAD THESE FOUR YEARS AN A GOOD JOB FOR HER TOO",
+      "hypothesis": " Yes, dead these four years and a good job for her too.",
+      "wer": 0.08333333333333333,
+      "cer": 0.025
+    },
+    {
+      "id": "4992-41806-0017",
+      "reference": "WE SHUT OUR EYES THE FLOWERS BLOOM ON WE MURMUR BUT THE CORN EARS FILL WE CHOOSE THE SHADOW BUT THE SUN THAT CASTS IT SHINES BEHIND US STILL",
+      "hypothesis": " We shut our eyes, the flowers bloom on. We murmur about the corn ears fill. We choose the shadow but the sun that cast it shines behind us still.",
+      "wer": 0.06896551724137931,
+      "cer": 0.026785714285714284
+    },
+    {
+      "id": "5105-28233-0010",
+      "reference": "UNLIKE HIS MASTER HE MADE NO PRETENSION TO ANY GIFT OF POETIC POWER BUT HIS INEXHAUSTIBLE MEMORY MADE HIM A LIVING ENCYCLOPAEDIA AND FOR HIS STOCK OF ANECDOTES AND TROOPER'S TALES HE WAS MATCHLESS",
+      "hypothesis": " Like his master he made no pretension to any gift of poetic power, but his inexhaustible memory made him a living encyclopedia, and for his stock of anecdotes and troopers' tales he was matchless.",
+      "wer": 0.11428571428571428,
+      "cer": 0.018518518518518517
+    },
+    {
+      "id": "5105-28240-0008",
+      "reference": "A NARROW CHANNEL FORMED A PASSAGE THROUGH THE RIDGE OF ROCKS THAT PROTECTED IT FROM THE OPEN SEA AND WHICH EVEN IN THE ROUGHEST WEATHER WOULD ENSURE THE CALMNESS OF ITS WATERS",
+      "hypothesis": " A narrow channel formed a passage through the ridge of rocks that protected it from the open sea and which, even in the roughest weather, would ensure the calmness of its waters.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "5105-28241-0000",
+      "reference": "HER SEA GOING QUALITIES WERE EXCELLENT AND WOULD HAVE AMPLY SUFFICED FOR A CIRCUMNAVIGATION OF THE GLOBE",
+      "hypothesis": " Her sea-going qualities were excellent, and would have amply sufficed for a circumnavigation of the globe.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "5142-33396-0002",
+      "reference": "TWO HUNDRED WARRIORS FEASTED IN HIS HALL AND FOLLOWED HIM TO BATTLE",
+      "hypothesis": " Two hundred warriors feasted in his hall and followed him to battle.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "5142-33396-0037",
+      "reference": "HAKON THERE SHALL BE YOUR CONSTANT COMPANION FRIEND FARMER",
+      "hypothesis": " Hawke and there shall be your constant companion, friend farmer.",
+      "wer": 0.2222222222222222,
+      "cer": 0.08
+    },
+    {
+      "id": "5142-36586-0004",
+      "reference": "EFFECTS OF THE INCREASED USE AND DISUSE OF PARTS",
+      "hypothesis": " Effects of the increased use and disuse of parts.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "5639-40744-0000",
+      "reference": "ELEVEN O'CLOCK HAD STRUCK IT WAS A FINE CLEAR NIGHT THEY WERE THE ONLY PERSONS ON THE ROAD AND THEY SAUNTERED LEISURELY ALONG TO AVOID PAYING THE PRICE OF FATIGUE FOR THE RECREATION PROVIDED FOR THE TOLEDANS IN THEIR VALLEY OR ON THE BANKS OF THEIR RIVER",
+      "hypothesis": " 11 o'clock had struck. It was a fine, clear night. There were the only persons on the road, and they sauntered leisurely along, to avoid paying the price of fatigue for the recreation provided for the Toledans in the valley or on the banks of their river.",
+      "wer": 0.0625,
+      "cer": 0.04830917874396135
+    },
+    {
+      "id": "5639-40744-0020",
+      "reference": "THUS DID THIS HUMANE AND RIGHT MINDED FATHER COMFORT HIS UNHAPPY DAUGHTER AND HER MOTHER EMBRACING HER AGAIN DID ALL SHE COULD TO SOOTHE HER FEELINGS",
+      "hypothesis": " Thus did the humane and right-minded father comfort his unhappy daughter, and her mother embracing her again did all she could to soothe the feelings.",
+      "wer": 0.07692307692307693,
+      "cer": 0.03225806451612903
+    },
+    {
+      "id": "5639-40744-0041",
+      "reference": "NOR WAS RODOLFO LESS SURPRISED THAN THEY AND THE BETTER TO ASSURE HIMSELF OF SO WONDERFUL A FACT HE BEGGED LEOCADIA TO GIVE HIM SOME TOKEN WHICH SHOULD MAKE PERFECTLY CLEAR TO HIM THAT WHICH INDEED HE DID NOT DOUBT SINCE IT WAS AUTHENTICATED BY HIS PARENTS",
+      "hypothesis": " Nor was Rudolfo less surprised than they, and the better to assure himself of so wonderful a fact, he begged Locadia to give him some token, which should make perfectly clear to him that which indeed he did not doubt since it was authenticated by his parents.",
+      "wer": 0.0425531914893617,
+      "cer": 0.009523809523809525
+    },
+    {
+      "id": "61-70968-0021",
+      "reference": "SURELY WE CAN SUBMIT WITH GOOD GRACE",
+      "hypothesis": " Surely we can submit with good grace.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "61-70968-0062",
+      "reference": "AY AND SHOW YOU SOME PRETTY TRICKS",
+      "hypothesis": " I'll show you some pretty tricks.",
+      "wer": 0.2857142857142857,
+      "cer": 0.17857142857142858
+    },
+    {
+      "id": "61-70970-0040",
+      "reference": "THEY REGAINED THEIR APARTMENT APPARENTLY WITHOUT DISTURBING THE HOUSEHOLD OF GAMEWELL",
+      "hypothesis": " They regain their apartment apparently without disturbing the household of Gainwell.",
+      "wer": 0.18181818181818182,
+      "cer": 0.05333333333333334
+    },
+    {
+      "id": "672-122797-0000",
+      "reference": "OUT IN THE WOODS STOOD A NICE LITTLE FIR TREE",
+      "hypothesis": " Out in the woods stood a nice little fir tree.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "672-122797-0035",
+      "reference": "BUT I SHALL TELL ONLY ONE STORY",
+      "hypothesis": " But I shall tell only one story.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "672-122797-0070",
+      "reference": "THE GOLDEN STAR OF TINSEL WAS STILL ON THE TOP OF THE TREE AND GLITTERED IN THE SUNSHINE",
+      "hypothesis": " The golden star of tinsel was still on the top of the tree and glittered in the sunshine.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "6829-68769-0042",
+      "reference": "OH WELL SIR WHAT ABOUT HIM",
+      "hypothesis": " Oh, well sir, what about him?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "6829-68771-0012",
+      "reference": "THIS WAS THE FIRST OCCASION WITHIN A GENERATION WHEN SUCH AN ENTERTAINMENT HAD BEEN GIVEN AT ELMHURST AND THE ONLY ONE WITHIN THE MEMORY OF MAN WHERE THE NEIGHBORS AND COUNTRY PEOPLE HAD BEEN INVITED GUESTS",
+      "hypothesis": " This was the first occasion within a generation when such an entertainment had been given at Elmhurst, and the only one within the memory of man where the neighbors and country people had been the invited guests.",
+      "wer": 0.027777777777777776,
+      "cer": 0.017543859649122806
+    },
+    {
+      "id": "6829-68771-0036",
+      "reference": "ELIZA CLOSED THE DOOR BEHIND HER WITH A DECIDED SLAM AND A KEY CLICKED IN THE LOCK",
+      "hypothesis": " Eliza closed the door behind her with a decided slam and a key clicked in the lock.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "6930-75918-0000",
+      "reference": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+      "hypothesis": " Concord returned to its place amidst the tents.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "6930-76324-0017",
+      "reference": "OH LET HIM COME ALONG SHE URGED I DO LOVE TO SEE HIM ABOUT THAT OLD HOUSE",
+      "hypothesis": " Oh, let him come along, she urged. I do love to see him about that old house.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "6930-81414-0027",
+      "reference": "FOR SOME TIME AFTER THAT I REMEMBERED NOTHING DISTINCTLY",
+      "hypothesis": " For some time after that, I remembered nothing distinctly.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "7021-79730-0001",
+      "reference": "TO SUPPOSE THAT THE OBJECT OF THIS WORK IS TO AID IN EFFECTING SUCH A SUBSTITUTION AS THAT IS ENTIRELY TO MISTAKE ITS NATURE AND DESIGN",
+      "hypothesis": " To suppose that the object of this work is to aid in affecting such a substitution as that is entirely to mistake its nature and design.",
+      "wer": 0.038461538461538464,
+      "cer": 0.00909090909090909
+    },
+    {
+      "id": "7021-85628-0009",
+      "reference": "AT THE FARTHER END OF THE LARGEST HALL A TABLE WAS SET WITH GOLDEN CUPS AND GOLDEN PLATES IN LONG ROWS",
+      "hypothesis": " At the farther end of the largest hall, a table was set with golden cups and golden plates in long rows.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "7021-85628-0027",
+      "reference": "IF YOU DRESSED IN SILK AND GOLD FROM TOP TO TOE YOU COULD NOT LOOK ANY NICER THAN IN YOUR LITTLE RED CAP",
+      "hypothesis": " If you dressed in silk and gold from top to toe, you could not look any nicer than in your little red cap.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "7127-75946-0029",
+      "reference": "THE KING WHO HAD FROM THIS MOMENT BECOME IN REALITY THE PRINCIPAL DANCER IN THE QUADRILLE CAST A LOOK UPON HIS VANQUISHED RIVAL",
+      "hypothesis": " The king, who had from this moment become in reality the principal dancer in the quadrille, cast a look upon his vanquished rival.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "7127-75947-0000",
+      "reference": "EVERY ONE COULD OBSERVE HIS AGITATION AND PROSTRATION A PROSTRATION WHICH WAS INDEED THE MORE REMARKABLE SINCE PEOPLE WERE NOT ACCUSTOMED TO SEE HIM WITH HIS ARMS HANGING LISTLESSLY BY HIS SIDE HIS HEAD BEWILDERED AND HIS EYES WITH ALL THEIR BRIGHT INTELLIGENCE BEDIMMED",
+      "hypothesis": " Everyone could observe his agitation and prostration, a prostration which was, indeed, the more remarkable since people were not accustomed to see him, with his arms hanging listlessly by his side, his head bewildered, and his eyes, with all their bright intelligence, bedimmed.",
+      "wer": 0.045454545454545456,
+      "cer": 0.0
+    },
+    {
+      "id": "7127-75947-0035",
+      "reference": "GOOD GRACIOUS HAS THE KING ANY RIGHT TO INTERFERE IN MATTERS OF THAT KIND",
+      "hypothesis": " Good gracious, has the king any right to interfere in matters of that kind?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "7729-102255-0000",
+      "reference": "THE BOGUS LEGISLATURE NUMBERED THIRTY SIX MEMBERS",
+      "hypothesis": " The bogus legislature numbered 36 members.",
+      "wer": 0.2857142857142857,
+      "cer": 0.20930232558139536
+    },
+    {
+      "id": "7729-102255-0019",
+      "reference": "TO EMBARRASS THIS DAMAGING EXPOSURE JUDGE LECOMPTE ISSUED A WRIT AGAINST THE EX GOVERNOR ON A FRIVOLOUS CHARGE OF CONTEMPT",
+      "hypothesis": " To embarrass this damaging exposure, Judge Lacombe issued a writ against the ex-governor on a frivolous charge of contempt.",
+      "wer": 0.05,
+      "cer": 0.02912621359223301
+    },
+    {
+      "id": "7729-102255-0038",
+      "reference": "ATCHISON WHO HAD BEEN HARANGUING THE MOB PLANTED HIS TWO GUNS BEFORE THE BUILDING AND TRAINED THEM UPON IT",
+      "hypothesis": " Atchison, who had been haranguing the mob, planted his two guns before the building and trained them upon it.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "8224-274381-0001",
+      "reference": "AMONG OTHER PERSONS OF DISTINCTION WHO UNITED THEMSELVES TO HIM WAS LORD NAPIER OF MERCHISTON SON OF THE FAMOUS INVENTOR OF THE LOGARITHMS THE PERSON TO WHOM THE TITLE OF A GREAT MAN IS MORE JUSTLY DUE THAN TO ANY OTHER WHOM HIS COUNTRY EVER PRODUCED",
+      "hypothesis": " Among other persons of distinction who united themselves to him was Lord Napier of Merchaston, son of the famous inventor of the logarithms, the person to whom the title of a great man is more justly due than to any other whom his country ever produced.",
+      "wer": 0.021739130434782608,
+      "cer": 0.004878048780487805
+    },
+    {
+      "id": "8224-274381-0017",
+      "reference": "HISTORIANS AT LEAST PERHAPS FROM THEIR OWN IGNORANCE AND INEXPERIENCE HAVE NOT REMARKED ANY THING BUT A HEADLONG IMPETUOUS CONDUCT EACH PARTY HURRYING TO A BATTLE WHERE VALOR AND FORTUNE CHIEFLY DETERMINED THE SUCCESS",
+      "hypothesis": " Historians at least, perhaps from their own ignorance and inexperience, have not remarked anything but a headlong, impetuous conduct, each party hurrying to a battle, where valor and fortune chiefly determined the success.",
+      "wer": 0.058823529411764705,
+      "cer": 0.0
+    },
+    {
+      "id": "8224-274384-0000",
+      "reference": "HE PASSED THROUGH HENLEY SAINT ALBANS AND CAME SO NEAR TO LONDON AS HARROW ON THE HILL",
+      "hypothesis": " He passed through Henley, St Albans, and came so near to London as Harrow on the Hill.",
+      "wer": 0.058823529411764705,
+      "cer": 0.04285714285714286
+    },
+    {
+      "id": "8230-279154-0000",
+      "reference": "THE ANALYSIS OF KNOWLEDGE WILL OCCUPY US UNTIL THE END OF THE THIRTEENTH LECTURE AND IS THE MOST DIFFICULT PART OF OUR WHOLE ENTERPRISE",
+      "hypothesis": " The analysis of knowledge will occupy us until the end of the 13th lecture and is the most difficult part of our whole enterprise.",
+      "wer": 0.041666666666666664,
+      "cer": 0.07142857142857142
+    },
+    {
+      "id": "8230-279154-0021",
+      "reference": "REMEMBERING HAS TO BE A PRESENT OCCURRENCE IN SOME WAY RESEMBLING OR RELATED TO WHAT IS REMEMBERED",
+      "hypothesis": " Remembering has to be a present occurrence in some way resembling or related to what is remembered.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "8230-279154-0043",
+      "reference": "OF COURSE THE WORDS THIS HAS EXISTED BEFORE ARE A VERY INADEQUATE TRANSLATION OF WHAT ACTUALLY HAPPENS WHEN WE FORM A JUDGMENT OF RECOGNITION BUT THAT IS UNAVOIDABLE WORDS ARE FRAMED TO EXPRESS A LEVEL OF THOUGHT WHICH IS BY NO MEANS PRIMITIVE AND ARE QUITE INCAPABLE OF EXPRESSING SUCH AN ELEMENTARY OCCURRENCE AS RECOGNITION",
+      "hypothesis": " Of course, the words this has existed before are a very inadequate translation of what actually happens when we form a judgment of recognition, but that is unavoidable. Words are framed to express a level of thought which is by no means primitive, and are quite incapable of expressing such an elementary occurrence as recognition",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "8455-210777-0028",
+      "reference": "JACK WOULD BECOME EVA'S HAPPY HUSBAND AND WOULD REMAIN AMIDST THE HURRIED DUTIES OF THE EAGER WORLD",
+      "hypothesis": " Jack would become Eva's happy husband and would remain amidst the hurried duties of the eager world.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "8455-210777-0049",
+      "reference": "LIEUTENANT CROSSTREES IS A VERY GALLANT OFFICER",
+      "hypothesis": " Lieutenant Crosstrees is a very gallant officer.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "8455-210777-0070",
+      "reference": "AND THIS PLAN WAS ADOPTED TOO IN ORDER TO EXTRACT FROM ME A PROMISE THAT I WOULD DEPART IN PEACE",
+      "hypothesis": " And this plan was adopted too, in order to extract from me a promise that I would depart in peace.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "8463-287645-0000",
+      "reference": "THIS WAS WHAT DID THE MISCHIEF SO FAR AS THE RUNNING AWAY WAS CONCERNED",
+      "hypothesis": " This was what did the mischief so far as the running away was concerned.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "8463-294825-0013",
+      "reference": "FOR MANY THEN THIS BOOK HAS BEEN A SOURCE OF FASCINATION SURELY ONE OF THE MOST INFLUENTIAL NOVELS EVER WRITTEN AN INSPIRATION FOR SUCH SCIENTISTS AND DISCOVERERS AS ENGINEER SIMON LAKE OCEANOGRAPHER WILLIAM BEEBE POLAR TRAVELER SIR ERNEST SHACKLETON",
+      "hypothesis": " For many then, this book has been a source of fascination, surely one of the most influential novels ever written, an inspiration for such scientists and discoverers as engineer Simon Lake, oceanographer William Beebe, polar traveler Sir Ernest Shackleton.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "8463-294828-0021",
+      "reference": "A ROUTE SLIGHTLY LESS DIRECT THAT'S ALL",
+      "hypothesis": " A route slightly less direct, that's all.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "908-157963-0000",
+      "reference": "TO FADE AWAY LIKE MORNING BEAUTY FROM HER MORTAL DAY DOWN BY THE RIVER OF ADONA HER SOFT VOICE IS HEARD AND THUS HER GENTLE LAMENTATION FALLS LIKE MORNING DEW",
+      "hypothesis": " to fade away like morning beauty from her mortal day. Down by the river of Adana, her soft voice is heard, and thus her gentle lamentation falls like morning dew.",
+      "wer": 0.03333333333333333,
+      "cer": 0.007751937984496124
+    }
+  ]
+}

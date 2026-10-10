@@ -1,0 +1,111 @@
+{
+  "base_model": "openai/whisper-large-v3-turbo",
+  "stages": {
+    "decoder": [
+      "--freeze-encoder",
+      "--lr",
+      "1e-5"
+    ],
+    "decoder-joined": [
+      "--freeze-encoder",
+      "--lr",
+      "1e-5",
+      "--join-seconds",
+      "20"
+    ],
+    "decoder-joined-clean": [
+      "--freeze-encoder",
+      "--lr",
+      "1e-5",
+      "--join-seconds",
+      "20",
+      "--min-words-per-second",
+      "0.8"
+    ]
+  },
+  "common": [
+    "--manifest",
+    "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/data/mixat/manifest.jsonl",
+    "--epochs",
+    "2",
+    "--batch-size",
+    "8",
+    "--grad-accum",
+    "1",
+    "--warmup",
+    "50",
+    "--save-steps",
+    "100",
+    "--group-by",
+    "meeting",
+    "--seed",
+    "13"
+  ],
+  "join_seconds": 20,
+  "dev_filter": [
+    "--min-words-per-second",
+    "0.8"
+  ],
+  "min_relative_gain": 0.25,
+  "max_truncated": 0.04,
+  "dev_meetings": "TheDirection_6,TheDirection_7",
+  "dev_limit": 150,
+  "data": {
+    "dataset": "sqrk/mixat-tri",
+    "revision": "ea2f4bbb3f2cc52bfbc7dfcc50cf1a27394f2eed",
+    "license": "CC-BY-NC-SA-4.0",
+    "publisher": "https://github.com/mbzuai-nlp/mixat",
+    "updated_release_link": "https://github.com/mbzuai-nlp/PolyWER",
+    "counts": {
+      "train": 3722,
+      "test": 1584
+    },
+    "seconds": {
+      "train": 32282.417142857175,
+      "test": 21106.447709750526
+    },
+    "excluded": [
+      {
+        "source": "TheDirection_11_116_698495_698501.wav",
+        "split": "train",
+        "seconds": 0.0060090702947845805,
+        "reason": "empty target or outside 0.2\u201330 s; never truncate paired audio"
+      },
+      {
+        "source": "TheDirection_11_201_1135886_1135982.wav",
+        "split": "train",
+        "seconds": 0.09600907029478457,
+        "reason": "empty target or outside 0.2\u201330 s; never truncate paired audio"
+      },
+      {
+        "source": "TheDirection_14_80_758218_758246.wav",
+        "split": "train",
+        "seconds": 0.02800453514739229,
+        "reason": "empty target or outside 0.2\u201330 s; never truncate paired audio"
+      },
+      {
+        "source": "TheDirection_3_118_1076513_1107522.wav",
+        "split": "train",
+        "seconds": 31.009002267573695,
+        "reason": "empty target or outside 0.2\u201330 s; never truncate paired audio"
+      },
+      {
+        "source": "TheDirection_8_233_1862913_1863095.wav",
+        "split": "train",
+        "seconds": 0.1819954648526077,
+        "reason": "empty target or outside 0.2\u201330 s; never truncate paired audio"
+      },
+      {
+        "source": "ThinkWithHessa_2_46_664419_924354.wav",
+        "split": "test",
+        "seconds": 259.9350113378685,
+        "reason": "empty target or outside 0.2\u201330 s; never truncate paired audio"
+      }
+    ],
+    "feasibility_subset": false,
+    "targets": "transcript; square bracket delimiters removed, whitespace collapsed; no translation",
+    "split_policy": "official train/test; no dev; fixed training budget",
+    "limitation": "No utterance speaker IDs; speaker-disjointness cannot be independently audited."
+  },
+  "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.6.3.2)]"
+}

@@ -1,0 +1,12 @@
+{
+  "dataset": "openslr/librispeech_asr",
+  "revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+  "files": "clean/test/*.parquet",
+  "license": "CC-BY-4.0",
+  "utterances": 100,
+  "seconds": 842.6800000000003,
+  "groups": 34,
+  "speakers": 34,
+  "selection": "groups chosen evenly, 3 utterances of >= 4 words each; fixed before scoring",
+  "use": "English regression check only; never trained on or used for selection"
+}

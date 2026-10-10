@@ -1,0 +1,39 @@
+{
+  "live_config": {
+    "asr_backend": "transformers",
+    "asr_condition": "adapted",
+    "llm_backend": "vllm",
+    "llm_model": "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+  },
+  "asr_checkpoint": "models/whisper-small-mixat",
+  "asr_sample_text": "وهو ما بيبتليني إلا لأنه يحبني، وهو مريح حد ثاني أو مريح فلانه وفلان لأن عكس الحب يعني.",
+  "llm_server": "http://127.0.0.1:8020/v1",
+  "summary_smoke": {
+    "topics_ar": [
+      "تمت الموافقة على ميزانية بقيمة 14 مليون درهم."
+    ],
+    "topics_en": [
+      "The committee approved a budget of 14 million dirhams."
+    ],
+    "decisions_ar": [
+      "تمت الموافقة على ميزانية بقيمة 14 مليون درهم."
+    ],
+    "decisions_en": [
+      "The committee approved a budget of 4 million dirhams."
+    ],
+    "actions": [
+      {
+        "description_ar": "ستُعد تقريرًا من قبل سارة بحلول الجمعة.",
+        "description_en": "Sara will prepare the report by Friday.",
+        "owner": "Sara",
+        "due": "Friday",
+        "citations": [
+          "00:00"
+        ]
+      }
+    ],
+    "approved": false,
+    "audio_ar": null,
+    "audio_en": null
+  }
+}

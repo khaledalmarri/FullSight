@@ -1,0 +1,24 @@
+[project]
+name = "full-sight"
+version = "0.1.0"
+description = "A multilingual meeting assistant for Emirati Arabic and English"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = [
+    # Transitive deps are noisy about their own deprecations on import.
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+    # starlette warns about its own httpx dependency on TestClient import.
+    "ignore:Using `httpx` with `starlette.testclient`",
+]
+
+[tool.ruff]
+line-length = 96
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+ignore = ["B008", "E501"]

@@ -1,0 +1,12 @@
+{
+  "dataset": "edinburghcstr/ami",
+  "revision": "46f28f2503e2ec48f8867a84eef356c70476beab",
+  "files": "ihm/test-*.parquet",
+  "license": "CC-BY-4.0",
+  "utterances": 100,
+  "seconds": 417.4700000000001,
+  "groups": 15,
+  "speakers": 16,
+  "selection": "groups chosen evenly, 7 utterances of >= 4 words each; fixed before scoring",
+  "use": "English regression check only; never trained on or used for selection"
+}

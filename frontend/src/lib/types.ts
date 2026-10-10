@@ -1,0 +1,172 @@
+/** Shapes returned by the Full Sight FastAPI backend. */
+
+export type MeetingStatus =
+  | "scheduled"
+  | "ready"
+  | "live"
+  | "paused"
+  | "ended"
+  | "cancelled";
+export type CaptionLanguage = "original" | "ar" | "en";
+export type ContentLanguage = "en" | "ar";
+
+/** The calendar-sized summary from GET /api/sessions. */
+export interface MeetingRow {
+  id: string;
+  team_id?: string | null;
+  title: string;
+  state: string;
+  status: MeetingStatus;
+  created_at: number;
+  scheduled_start: number | null;
+  scheduled_end: number | null;
+  organizer: string | null;
+  place: string | null;
+  invitees: string[];
+  declined_by: string[];
+  confirmed: boolean;
+  participants: number;
+  segments: number;
+  has_summary: boolean;
+}
+
+export interface AgendaItem {
+  id: string;
+  title_ar: string;
+  title_en: string;
+  detail_ar: string;
+  detail_en: string;
+  citations: string[];
+  edited: boolean;
+}
+
+export interface ActionItem {
+  description_ar: string;
+  description_en: string;
+  owner: string | null;
+  due: string | null;
+  citations: string[];
+}
+
+export interface MeetingSummary {
+  topics_ar: string[];
+  topics_en: string[];
+  decisions_ar: string[];
+  decisions_en: string[];
+  actions: ActionItem[];
+  approved: boolean;
+  audio_ar: string | null;
+  audio_en: string | null;
+}
+
+export interface DocumentInfo {
+  role?: "main" | "supporting";
+  filename: string;
+  pages: number;
+  units: number;
+  chars: number;
+  ocr_pages: number[];
+  error: string | null;
+}
+
+/** The full record from GET /api/sessions/{id}. */
+export interface MeetingDetail extends MeetingRow {
+  asr_condition: string;
+  documents: DocumentInfo[];
+  agenda: AgendaItem[];
+  agenda_status: "draft" | "approved" | "needs_review";
+  presentation: { filename: string | null; page: number };
+  participants_list?: Participant[];
+  summary: MeetingSummary | null;
+  speakers: {
+    mapping: Record<string, string>;
+    basis: Record<string, string>;
+    note: string;
+  };
+  latency: {
+    n?: number;
+    mean_s?: number;
+    median_s?: number;
+    p90_s?: number;
+    max_s?: number;
+  };
+  indexed_passages: number;
+}
+
+export interface Participant {
+  id: string;
+  account: string;
+  is_host: boolean;
+  caption_language: CaptionLanguage;
+}
+
+export interface DirectoryUser {
+  id: string;
+  account: string;
+  name: string;
+  is_admin: boolean;
+  created_at: number;
+  must_change_password: boolean;
+}
+
+export interface TeamMember {
+  id: string;
+  account: string;
+  name: string;
+  is_admin: boolean;
+}
+
+export interface Team {
+  id: string;
+  name: string;
+  description: string | null;
+  created_at: number;
+  created_by: string | null;
+  members: TeamMember[];
+  member_accounts: string[];
+}
+
+export interface Health {
+  status: string;
+  asr_backend: string;
+  asr_condition: string;
+  llm_backend: string;
+  llm_model: string;
+  ocr_available: boolean;
+  supported_uploads: string[];
+  audio_devices: { index: number; name: string; channels: number }[];
+  default_admin_account: string;
+}
+
+/** One committed caption, carrying every rendering so the client picks locally. */
+export interface TranscriptSegment {
+  id: string;
+  start: number;
+  end: number;
+  timestamp: string;
+  speaker: string | null;
+  speaker_display: string;
+  language: string;
+  asr_condition: string;
+  text: { original: string; ar: string; en: string };
+}
+
+export interface Answer {
+  question: string;
+  available: boolean;
+  answer?: string;
+  text?: string;
+  citations: string[];
+  language: string;
+  evidence: {
+    id: string;
+    citation: string;
+    score: number;
+    excerpt: string;
+    source?: string;
+    locator?: string;
+    kind?: string;
+    start?: number;
+    page?: number;
+  }[];
+}

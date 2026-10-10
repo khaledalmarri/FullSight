@@ -1,0 +1,19 @@
+{
+  "pid": 50812,
+  "started": "2026-10-01T16:01:09.721747+00:00",
+  "model_output": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-small-mixat",
+  "manifest": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/data/mixat/manifest.jsonl",
+  "policy": "one epoch, no validation or checkpoint selection; test sample never used to tune",
+  "benchmark_samples": 64,
+  "stage": "complete",
+  "updated": "2026-10-01T16:28:18.007579+00:00",
+  "state": "completed",
+  "comparison": {
+    "utterances": 64,
+    "baseline_wer": 0.5949,
+    "adapted_wer": 0.3291,
+    "baseline_mean_utterance_cer": 0.331053884350987,
+    "adapted_mean_utterance_cer": 0.10140297421443659,
+    "limitation": "64-utterance official test sample; no meeting evaluation or independent speaker audit"
+  }
+}
