@@ -95,8 +95,60 @@ misdetected short turns. `FULL_SIGHT_ASR_BEAM_SIZE=5` trades latency for accurac
 
 ## Speaking summaries in your own voice
 
-With `requirements-voice.txt` installed, record 10-30 s of clean speech (quiet
-room, no music) and set `FULL_SIGHT_TTS_VOICE_REFERENCE` to the WAV. An Arabic
-recording in `FULL_SIGHT_TTS_VOICE_REFERENCE_AR` gives better Arabic summaries.
-`data/voice/` is git-ignored for this purpose. Clone only your own voice or one
-whose owner has consented; Chatterbox watermarks its output as synthetic.
+Recordings of your voice are personal biometric data: `data/voice/` is
+git-ignored, so they stay on this PC. Clone only your own voice or one whose
+owner has consented; Chatterbox watermarks its output as synthetic.
+
+### 1. Record
+
+Use the Windows **Sound Recorder** app. In its settings, set the format to
+**WAV** and pick your best microphone. Record in a quiet room with no music or
+fan noise, about 20 cm from the mic, at your normal speaking pace.
+
+```powershell
+mkdir data\voice\en, data\voice\ar
+copy docs\voice-scripts\en.txt data\voice\en\script.txt
+copy docs\voice-scripts\ar.txt data\voice\ar\script.txt
+```
+
+- Read each line of `script.txt` as its own recording and save it with its
+  line number: `01.wav`, `02.wav`, ... `20.wav`. Say exactly what the line says;
+  if you change a word, change it in `script.txt` too.
+- Then record one continuous 15-25 s clip per language, reading a few lines
+  calmly, and save it as `data\voice\me-en.wav` and `data\voice\me-ar.wav`.
+  These are the voice-cloning references, so keep them outside the numbered
+  folders.
+
+### 2. Clone your voice for summaries
+
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements-voice.txt
+```
+
+Then add to `.env`:
+
+```
+FULL_SIGHT_TTS_BACKEND=chatterbox
+FULL_SIGHT_TTS_VOICE_REFERENCE=data/voice/me-en.wav
+FULL_SIGHT_TTS_VOICE_REFERENCE_AR=data/voice/me-ar.wav
+```
+
+### 3. Check how well each ASR model hears you
+
+The numbered recordings double as a personal ASR test:
+
+```powershell
+.\.venv\Scripts\python scripts\voice_test.py data\voice\ar --download
+.\.venv\Scripts\python scripts\voice_test.py data\voice\en --download
+```
+
+`--download` fetches missing Hugging Face models on the first run. The
+Mixat-adapted models from the Mac live under `models/` and are skipped until you
+copy them over.
+
+### 4. If cloning is not good enough
+
+Zero-shot cloning copies the tone of your voice but not always your accent.
+For a closer match, record 30-60 minutes per language in the same numbered
+format and fine-tune on it. For a more Emirati accent, Habibi-TTS has a UAE
+checkpoint, but its license (CC-BY-NC-SA) rules out commercial use.

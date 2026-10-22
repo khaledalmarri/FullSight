@@ -102,7 +102,7 @@ External search provider and the handling of confidential content in queries are
 - [ ] Missing owners/deadlines are **Not specified**, rather than invented.
 - [x] Users can copy extracted action items; no status tracking or action-management workflow.
 - [x] Organizer can edit both text summaries and must approve them before downloads or audio generation.
-- [ ] Generate Arabic and English spoken summaries through a TTS API using approved summary text.
+- [ ] Generate Arabic and English spoken summaries from approved summary text: locally with Chatterbox Multilingual, optionally in the organizer's own consented cloned voice, or through an approved external TTS API.
 - [x] Editing summary text after approval requires renewed approval and regeneration of affected audio; outdated MP3s must not appear current.
 - [x] Approved outputs download as **PDF and MP3**.
 
@@ -110,11 +110,12 @@ Audio editing means editing summary text and regenerating speech, not trimming o
 
 ## 7. Agreed model architecture and research evaluation
 
-Planned components: local ASR (Whisper Small baseline, Emirati adaptation experiment), local LLM (Qwen3-4B starting candidate) for agenda, translation, questions and summaries, and external TTS API. Target development machine: Apple M4 Max with 36 GB unified memory. Model choices and concurrent performance require validation on that machine.
+Planned components: local ASR (Whisper Small baseline, Emirati adaptation experiment), local LLM (Qwen3-4B starting candidate) for agenda, translation, questions and summaries, and TTS (local Chatterbox Multilingual with optional own-voice cloning; an external TTS API only after approval). Development machines: Apple M4 Max with 36 GB unified memory, and a Windows PC with an NVIDIA RTX 4070 SUPER (12 GB, CUDA). Model choices and concurrent performance require validation on that machine.
 
 - [ ] Verify document extraction on Arabic/English Word, PDF and PowerPoint, including tables and slide reading order.
 - [ ] Evaluate agenda coverage and source grounding against human references.
 - [ ] Compare base and adapted ASR on identical held-out meetings and speakers, with no training/test leakage.
+- [ ] Benchmark **Cohere Transcribe Arabic** (2B, Apache 2.0, open weights) on the Mixat test set against the adapted Whisper Large-v3 Turbo (27.43% WER / 8.49% CER). Falcon-ASR (TII) is excluded until its weights are published; in October 2026 it was demo-only.
 - [ ] Report transcription error separately for Emirati, MSA, English and mixed-language speech.
 - [ ] Measure stable original-caption and translated-caption delay from the end of a spoken phrase.
 - [ ] Assess translation meaning and bilingual summary factual accuracy/coverage with bilingual human review.
@@ -122,6 +123,7 @@ Planned components: local ASR (Whisper Small baseline, Emirati adaptation experi
 - [ ] Evaluate decisions and action extraction, including owners/deadlines and invented commitments.
 - [ ] Evaluate speaker attribution, evidence-supported Q&A, and refusal to invent unsupported answers.
 - [ ] Check Arabic/English TTS intelligibility and faithfulness to approved text.
+- [ ] Record the organizer's own voice from the scripted English and Arabic sentences in `docs/voice-scripts/`, and compare cloned-voice summaries with the stock voice for intelligibility, accent and faithfulness.
 - [ ] Measure multi-user performance and memory under the intended demo load.
 
 Numeric acceptance targets, participant capacity, meeting length, and maximum file size remain to be set from initial measurements, not assumed.
@@ -188,7 +190,7 @@ Gap log template:
 | Local ASR | Multilingual **openai/whisper-small** (not small.en) | Original-language Emirati/MSA/English transcription | Compare original model with fine-tuned version using permitted Mixat audio/transcripts and consented meeting training data |
 | Local LLM | **Qwen/Qwen3-4B**, quantized for inference where appropriate | Document-grounded agendas, MSA/English translation, private Q&A, structured bilingual summaries and actions | Prompting first; optional LoRA only after baseline evaluation and sufficient labeled examples |
 | Local speaker diarization | **pyannote speaker-diarization-community-1**, provisional candidate from earlier proposal | Speaker 1/2 labels for mixed audio | No custom training planned; test local compatibility and label quality before adoption |
-| TTS | External Arabic/English TTS API; provider not selected | Read approved summaries and export MP3 | No voice-model training; validate voices and approved-text handling |
+| TTS | Local **Chatterbox Multilingual** (MIT); external Arabic/English TTS API optional, provider not selected | Read approved summaries and export MP3, optionally in the organizer's own voice | Zero-shot cloning from a short consented reference first; fine-tune on the organizer's own scripted recordings (30–60 min per language) only if cloning falls short. Habibi-TTS's UAE checkpoint is a non-commercial (CC-BY-NC-SA) Emirati-accent alternative. Only the owner's own, consented voice |
 
 These are planned components, not proof that the existing platform already uses them. Whisper transcribes; the LLM translates into the requested caption language. Speaker diarization and document extraction are separate supporting components.
 
