@@ -83,7 +83,7 @@ def main():
                "wer": w.rate, **w.to_dict(), "cer": cer(reference, hyp), "segments": len(tr.segments),
                "hypothesis": hyp}
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        with args.output.open("a") as f:
+        with args.output.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"{args.model}/{args.mode} {episode}: WER {w.rate:.2%} (S{w.substitutions} D{w.deletions} "
               f"I{w.insertions} / {w.reference_length}), CER {rec['cer']:.2%}, {rec['seconds']:.0f}s", flush=True)

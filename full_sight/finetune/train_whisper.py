@@ -19,6 +19,22 @@ Two choices worth stating:
   AdamW fine-tune in 36 GB: use --lora, or --freeze-encoder to train the decoder
   only. A LoRA adapter is merged into the saved weights, so the output loads like
   any other checkpoint.
+
+Runs on an NVIDIA GPU (bf16 mixed precision), Apple MPS (fp32), or CPU. On a
+12 GB card, Large-v3 Turbo trains with --freeze-encoder (the best Mixat recipe so
+far) at the default batch; a full Turbo fine-tune needs --optim adamw_bnb_8bit
+and a smaller --batch-size with more --grad-accum. The checkpoint is saved in
+float32 and loads unchanged on the Mac.
+
+Bilingual meetings: Mixat is 3% English, so adapting on it alone can cost plain
+English. --extra-manifest adds the train split of other corpora (e.g. English
+meeting speech) to training only; held-out scoring stays on the main source.
+
+    python -m full_sight.finetune.train_whisper --manifest data/mixat/manifest.jsonl \\
+        --no-validation --base-model openai/whisper-large-v3-turbo --freeze-encoder \\
+        --join-seconds 28 --min-words-per-second 1 \\
+        --extra-manifest data/english-train/manifest.jsonl \\
+        --output models/whisper-large-v3-turbo-emirati --convert-ct2
 """
 
 from __future__ import annotations
@@ -27,7 +43,6 @@ import argparse
 import hashlib
 import json
 import logging
-import resource
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -35,9 +50,17 @@ from typing import Any
 import numpy as np
 
 from ..config import settings
+from ..device import peak_rss_bytes, torch_device
 from ..utils import dtype_kwarg
-from .data import (MIXAT_DEFAULT, Example, build_splits, drop_partial_transcripts, from_hf,
-                   from_manifest, join_adjacent)
+from .data import (
+    MIXAT_DEFAULT,
+    Example,
+    build_splits,
+    drop_partial_transcripts,
+    from_hf,
+    from_manifest,
+    join_adjacent,
+)
 
 log = logging.getLogger(__name__)
 
@@ -136,6 +159,15 @@ def main() -> None:
                          "applied after the held-out split, before joining")
     ap.add_argument("--eval-before", action="store_true",
                     help="score the unadapted model on the held-out split first")
+    ap.add_argument("--extra-manifest", action="append", default=[],
+                    help="add this manifest's train split to training only (repeatable); "
+                         "e.g. English speech so adaptation does not cost English")
+    ap.add_argument("--optim", default="adamw_torch",
+                    help="Trainer optimizer; adamw_bnb_8bit (needs bitsandbytes) cuts "
+                         "optimizer memory ~4x for full fine-tunes on a 12 GB GPU")
+    ap.add_argument("--convert-ct2", action="store_true",
+                    help="also write a CTranslate2 copy to <output>/ct2 for the "
+                         "faster_whisper backend (needs ctranslate2)")
     args = ap.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -191,6 +223,17 @@ def main() -> None:
     if args.join_seconds:
         train_examples = join_adjacent(train_examples, args.join_seconds)
 
+    extra_counts = {}
+    for extra in args.extra_manifest:
+        # Train split only: an extra corpus never contributes held-out data, so
+        # the reported scores stay on the main source.
+        extra_examples = from_manifest(extra, split="train", group_by=args.group_by)
+        if not extra_examples:
+            raise SystemExit(f"{extra} has no train split")
+        extra_counts[extra] = len(extra_examples)
+        train_examples = train_examples + extra_examples
+        log.info("added %d training clips from %s", len(extra_examples), extra)
+
     # ---------------- model ----------------
     log.info("base model: %s", args.base_model)
     processor = WhisperProcessor.from_pretrained(args.base_model)
@@ -244,9 +287,16 @@ def main() -> None:
     # ---------------- training ----------------
     out_dir = Path(args.output)
     out_dir.mkdir(parents=True, exist_ok=True)
-    # MPS has no bf16/fp16 autocast path for this model that trains stably;
-    # fp32 is slower but correct, and Whisper Small is small enough to afford it.
-    use_mps = torch.backends.mps.is_available()
+    device = torch_device()
+    use_mps = device == "mps"
+    # CUDA: bf16 autocast (Ampere and newer, e.g. an RTX 40-series), fp16 with
+    # loss scaling on older cards. MPS has no bf16/fp16 autocast path for this
+    # model that trains stably; fp32 there is slower but correct.
+    use_bf16 = device == "cuda" and torch.cuda.is_bf16_supported()
+    use_fp16 = device == "cuda" and not use_bf16
+    if device == "cuda":
+        log.info("GPU: %s, %.1f GB", torch.cuda.get_device_name(0),
+                 torch.cuda.get_device_properties(0).total_memory / 1e9)
 
     class MemoryMonitor(TrainerCallback):
         peak_mps_allocated = 0
@@ -272,9 +322,10 @@ def main() -> None:
         # Non-reentrant: with a frozen base, the reentrant variant would see no
         # input requiring grad and silently drop the LoRA gradients.
         gradient_checkpointing_kwargs={"use_reentrant": False},
-        fp16=False,
-        bf16=False,
-        use_cpu=not use_mps,
+        fp16=use_fp16,
+        bf16=use_bf16,
+        use_cpu=device == "cpu",
+        optim=args.optim,
         predict_with_generate=True,
         generation_max_length=200,
         logging_steps=5,
@@ -309,7 +360,7 @@ def main() -> None:
         before = trainer.evaluate(metric_key_prefix="before")
         log.info("unadapted held-out metrics: %s", before)
 
-    log.info("training on %s", "mps" if use_mps else "cpu")
+    log.info("training on %s (%s)", device, "bf16" if use_bf16 else "fp16" if use_fp16 else "fp32")
     result = trainer.train(resume_from_checkpoint=args.resume_from_checkpoint)
     trainer.save_metrics("train", result.metrics)
     trainer.save_state()
@@ -331,6 +382,13 @@ def main() -> None:
             "base_model_revision": getattr(model.config, "_commit_hash", None),
             "source": args.manifest or (args.hf_dataset or "mixat-default"),
             "manifest_sha256": hashlib.sha256(Path(args.manifest).read_bytes()).hexdigest() if args.manifest else None,
+            "extra_train_manifests": {
+                m: {"clips": n, "sha256": hashlib.sha256(Path(m).read_bytes()).hexdigest()}
+                for m, n in extra_counts.items()
+            },
+            "device": device,
+            "precision": "bf16" if use_bf16 else "fp16" if use_fp16 else "fp32",
+            "optim": args.optim,
             "train_utterances": len(train_examples),
             "eval_utterances": len(eval_examples),
             "held_out_groups": sorted({e.group for e in eval_examples if e.group}),
@@ -354,16 +412,24 @@ def main() -> None:
             "group_by": args.group_by,
             "seed": args.seed,
             "metrics": result.metrics,
-            "process_peak_rss_platform_units": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            "process_peak_rss_bytes": peak_rss_bytes(),
             "sampled_peak_mps_allocated_bytes": memory.peak_mps_allocated,
             "sampled_peak_mps_driver_bytes": memory.peak_mps_driver,
+            "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated() if device == "cuda" else None,
         }, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
+    if args.convert_ct2:
+        from ..asr.convert import convert_to_ct2
+        try:
+            print(f"CTranslate2 copy: {convert_to_ct2(out_dir)}")
+        except Exception as exc:  # the checkpoint is saved; conversion can be redone
+            log.error("CTranslate2 conversion failed (%s); rerun scripts/convert_ct2.py", exc)
+
     print(f"\nsaved adapted model to {out_dir}")
-    print("Use it with:")
-    print(f"  export FULL_SIGHT_ASR_MODEL_ADAPTED={out_dir}")
+    print("Use it with (FULL_SIGHT_* variables, or the same keys in .env):")
+    print(f"  FULL_SIGHT_ASR_MODEL_ADAPTED={out_dir}")
     print("  python -m full_sight.eval.run_eval --conditions baseline adapted")
 
 

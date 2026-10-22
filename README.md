@@ -33,8 +33,11 @@ brew install tesseract tesseract-lang           # OCR for scanned PDFs
 ```
 
 `requirements-apple.txt` is the MLX stack — Metal-accelerated Whisper and Qwen on
-Apple silicon. Without it, set `FULL_SIGHT_ASR_BACKEND=transformers` and
-`FULL_SIGHT_LLM_BACKEND=transformers`.
+Apple silicon. On a Windows/Linux PC with an NVIDIA GPU, install the CUDA build
+of torch and `requirements-nvidia.txt` instead; see
+[`docs/WINDOWS_NVIDIA.md`](docs/WINDOWS_NVIDIA.md) for setup and GPU training.
+The default `auto` backends pick the right runtime on either machine, and a
+model trained on one runs on the other.
 
 ## Run it
 

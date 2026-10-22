@@ -145,7 +145,7 @@ def main():
                              **{k: p[k] for k in spec.get("extra", [])}})
                 seconds += duration
         rows.sort(key=lambda r: (r["meeting"], r["id"]))
-        (out_dir / "manifest.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        (out_dir / "manifest.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
         (out_dir / "provenance.json").write_text(json.dumps({
             "dataset": spec["repo"], "revision": spec["revision"], "files": spec["glob"],
             "license": spec["license"], "utterances": len(rows), "seconds": seconds,

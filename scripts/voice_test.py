@@ -39,7 +39,7 @@ def main():
 
     folder = args.folder.resolve()
     clips = sorted(p for p in folder.iterdir() if p.suffix.lower() in AUDIO)
-    lines = [l.strip() for l in (folder / "script.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+    lines = [s.strip() for s in (folder / "script.txt").read_text(encoding="utf-8").splitlines() if s.strip()]
     if len(clips) != len(lines):
         raise SystemExit(f"{len(clips)} recordings but {len(lines)} sentences in script.txt; they must match")
 

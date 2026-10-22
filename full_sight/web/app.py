@@ -47,6 +47,7 @@ from fastapi.responses import FileResponse
 from ..audio.sources import list_input_devices, open_source
 from ..config import settings
 from ..db import init_db
+from ..device import resolve_asr_backend, resolve_llm_backend, torch_device
 from ..directory import directory
 from ..directory.auth import AuthError, auth
 from ..directory.passwords import WeakPasswordError
@@ -122,9 +123,11 @@ def create_app() -> FastAPI:
     async def health() -> dict:
         return {
             "status": "ok",
-            "asr_backend": settings.asr_backend,
+            "asr_backend": resolve_asr_backend(settings.asr_backend),
             "asr_condition": settings.asr_condition,
-            "llm_backend": settings.llm_backend,
+            "asr_language": settings.asr_language or "auto",
+            "device": torch_device(),
+            "llm_backend": resolve_llm_backend(settings.llm_backend),
             "llm_model": settings.llm_model,
             "ocr_available": ocr_available(),
             "supported_uploads": sorted(SUPPORTED_SUFFIXES),

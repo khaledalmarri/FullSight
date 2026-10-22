@@ -43,7 +43,7 @@ NUMBER = re.compile(
 
 
 def load(path: Path) -> dict[str, dict]:
-    return {r["id"]: r for r in map(json.loads, path.read_text().splitlines()) if r}
+    return {r["id"]: r for r in map(json.loads, path.read_text(encoding="utf-8").splitlines()) if r}
 
 
 def composition(reference: str) -> str:
@@ -153,7 +153,7 @@ def sample_consistency(full: dict[str, dict], sample_path: Path) -> dict | None:
     """Do the 64 sample clips reproduce the earlier float32 benchmark hypotheses?"""
     if not sample_path.exists():
         return None
-    old = json.loads(sample_path.read_text())["records"]
+    old = json.loads(sample_path.read_text(encoding="utf-8"))["records"]
     same = sum(full[r["id"]]["hypothesis"].strip() == r["hypothesis"].strip() for r in old if r["id"] in full)
     return {"sample_clips": len(old), "identical_hypotheses": same}
 
@@ -246,8 +246,8 @@ def main():
         if a in data and b in data:
             result["comparisons"].append({"a": a, "b": b, "purpose": purpose, **paired_bootstrap(
                 [data[a][i] for i in ids], [data[b][i] for i in ids], args.bootstrap, args.seed)})
-    (args.dir / "analysis.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
-    (args.dir / "RESULTS.md").write_text(report(result))
+    (args.dir / "analysis.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    (args.dir / "RESULTS.md").write_text(report(result), encoding="utf-8")
     print(report(result))
 
 

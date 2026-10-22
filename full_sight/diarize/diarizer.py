@@ -90,7 +90,11 @@ class Diarizer:
                 # from_pretrained returns None rather than raising when the
                 # checkpoint cannot be read at all.
                 raise RuntimeError(self._access_hint(None))
-            if torch.backends.mps.is_available():
+            if torch.cuda.is_available():
+                # pyannote is fully supported on CUDA and much faster there.
+                with contextlib.suppress(Exception):
+                    pipeline.to(torch.device("cuda"))
+            elif torch.backends.mps.is_available():
                 # Some pyannote ops have no MPS kernel and fall back loudly;
                 # CPU is reliable and fast enough for post-meeting processing.
                 with contextlib.suppress(Exception):

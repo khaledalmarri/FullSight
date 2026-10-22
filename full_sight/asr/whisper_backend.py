@@ -1,21 +1,32 @@
-"""Whisper inference behind one interface, with two backends.
+"""Whisper inference behind one interface, with three backends.
 
 The experiment compares an unmodified Whisper Small against an Emirati-adapted
-one (proposal §2). Those two want different runtimes:
+one (proposal §2). Those want different runtimes, and the project runs on both a
+Mac and an NVIDIA PC:
 
-  mlx          : Metal-accelerated, several times faster than torch on this
-                 machine, but consumes converted MLX weights -> the baseline.
-  transformers : the runtime a local fine-tune actually produces -> the adapted
-                 arm, and a same-runtime baseline when a like-for-like speed
-                 comparison is the point.
+  mlx            : Metal-accelerated on Apple silicon, but consumes converted MLX
+                   weights -> the baseline on the Mac.
+  faster_whisper : CTranslate2, the fast path on an NVIDIA GPU, with word
+                   timings; runs the adapted arm once it is converted to
+                   <checkpoint>/ct2 (scripts/convert_ct2.py).
+  transformers   : the runtime a local fine-tune actually produces -> the adapted
+                   arm anywhere (CUDA, MPS or CPU), and a same-runtime baseline
+                   when a like-for-like speed comparison is the point.
 
 `load_asr(condition)` resolves the pair from config so the rest of the system
 never branches on it, and `ASRResult.condition` travels with every transcript so
 results cannot be attributed to the wrong arm.
+
+Language: meetings may be Arabic, English, or both at once. Unless a meeting
+pins `asr_language`, each decode detects the language but chooses only among
+`asr_allowed_languages`, on every backend — Whisper otherwise labels Gulf Arabic
+as Persian or Urdu, or noise as Portuguese, and then transcribes in that language.
 """
 
 from __future__ import annotations
 
+import contextlib
+import logging
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -24,8 +35,14 @@ from typing import Any
 import numpy as np
 
 from ..config import settings
+from ..device import empty_cache, inference_dtype, resolve_asr_backend, torch_device
 from ..model_cache import local_model_path
 from ..utils import detect_language, dtype_kwarg
+
+log = logging.getLogger(__name__)
+
+CT2_SUBDIR = "ct2"
+"""Where scripts/convert_ct2.py writes an adapted checkpoint's CTranslate2 copy."""
 
 _LOAD_LOCK = threading.Lock()
 _CACHE: dict[str, WhisperASR] = {}
@@ -64,7 +81,33 @@ class WhisperASR:
             # mlx_whisper takes a repo path per call and caches internally.
             self._ensure_mlx()
         elif self._model is None:
-            self._load_transformers()
+            if self.backend == "faster_whisper":
+                self._load_faster_whisper()
+            else:
+                self._load_transformers()
+
+    def _load_faster_whisper(self) -> None:
+        # On Windows, CTranslate2 finds cuBLAS/cuDNN through the DLL directory
+        # torch registers on import; without it CUDA decoding fails to load.
+        with contextlib.suppress(ImportError):
+            import torch  # noqa: F401
+        try:
+            import ctranslate2
+            from faster_whisper import WhisperModel
+        except ImportError as exc:
+            raise RuntimeError(
+                "asr_backend='faster_whisper' needs faster-whisper: "
+                "pip install -r requirements-nvidia.txt"
+            ) from exc
+        cuda = ctranslate2.get_cuda_device_count() > 0
+        self._device = "cuda" if cuda else "cpu"
+        # float16 on the GPU; int8 keeps CPU decoding near real time.
+        compute_type = "float16" if cuda else "int8"
+        log.info("loading ASR (faster-whisper/%s/%s): %s", self._device, compute_type, self.model_id)
+        self._model = WhisperModel(
+            local_model_path(self.model_id), device=self._device,
+            compute_type=compute_type, local_files_only=True,
+        )
 
     def _ensure_mlx(self) -> None:
         try:
@@ -77,13 +120,12 @@ class WhisperASR:
         self._model = "mlx"
 
     def _load_transformers(self) -> None:
-        import torch
         from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
-        device = "mps" if torch.backends.mps.is_available() else "cpu"
-        # float16 on MPS roughly halves memory and latency; Whisper is robust to
-        # it. CPU stays float32 because float16 there is slower, not faster.
-        dtype = torch.float16 if device == "mps" else torch.float32
+        device = torch_device()
+        # float16 on CUDA/MPS roughly halves memory and latency; Whisper is robust
+        # to it. CPU stays float32 because float16 there is slower, not faster.
+        dtype = inference_dtype(device)
 
         self._processor = WhisperProcessor.from_pretrained(
             local_model_path(self.model_id), local_files_only=True
@@ -109,20 +151,12 @@ class WhisperASR:
         }
 
     def unload(self) -> None:
-        """Free the weights. Needed when running models sequentially in 36 GB."""
+        """Free the weights. Needed when running models sequentially in 36 GB
+        of unified memory or 12 GB of VRAM."""
         with self._lock:
             self._model = None
             self._processor = None
-        try:
-            import gc
-
-            import torch
-
-            gc.collect()
-            if torch.backends.mps.is_available():
-                torch.mps.empty_cache()
-        except Exception:
-            pass
+        empty_cache()
 
     # ---------------- inference ----------------
 
@@ -145,6 +179,8 @@ class WhisperASR:
         with self._lock:
             if self.backend == "mlx":
                 return self._transcribe_mlx(audio, language, initial_prompt)
+            if self.backend == "faster_whisper":
+                return self._transcribe_faster_whisper(audio, language, initial_prompt)
             return self._transcribe_transformers(audio, language)
 
     def _transcribe_mlx(
@@ -153,21 +189,31 @@ class WhisperASR:
         import mlx_whisper
 
         self._ensure_mlx()
-        out = mlx_whisper.transcribe(
-            audio.astype(np.float32),
-            path_or_hf_repo=local_model_path(self.model_id),
-            language=language,
-            # Explicit: without it an English context prompt makes Whisper
-            # *translate* Arabic speech instead of transcribing it, which silently
-            # destroys the code-switching the project is measuring.
-            task="transcribe",
-            initial_prompt=initial_prompt,
-            condition_on_previous_text=False,  # avoids loop-on-silence drift
-            # Word timings are what the streaming commit rule aligns on.
-            word_timestamps=True,
-            temperature=0.0,
-            verbose=None,
-        )
+
+        def run(lang: str | None) -> dict:
+            return mlx_whisper.transcribe(
+                audio.astype(np.float32),
+                path_or_hf_repo=local_model_path(self.model_id),
+                language=lang,
+                # Explicit: without it an English context prompt makes Whisper
+                # *translate* Arabic speech instead of transcribing it, which
+                # silently destroys the code-switching the project is measuring.
+                task="transcribe",
+                initial_prompt=initial_prompt,
+                condition_on_previous_text=False,  # avoids loop-on-silence drift
+                # Word timings are what the streaming commit rule aligns on.
+                word_timestamps=True,
+                temperature=0.0,
+                verbose=None,
+            )
+
+        out = run(language)
+        # mlx-whisper exposes no language probabilities, so a detection outside
+        # the allowed set is corrected from the script it produced.
+        if language is None and not _allowed(out.get("language")):
+            retry = _allowed_from_script(out.get("text") or "")
+            if retry:
+                out = run(retry)
         segs = out.get("segments", []) or []
         logprobs = [s["avg_logprob"] for s in segs if s.get("avg_logprob") is not None]
         text = (out.get("text") or "").strip()
@@ -187,6 +233,52 @@ class WhisperASR:
             model_id=self.model_id,
         )
 
+    def _transcribe_faster_whisper(
+        self, audio: np.ndarray, language: str | None, initial_prompt: str | None
+    ) -> ASRResult:
+        if self._model is None:
+            self._load_faster_whisper()
+
+        def run(lang: str | None):  # noqa: ANN202
+            return self._model.transcribe(
+                audio.astype(np.float32),
+                language=lang,
+                task="transcribe",  # see the note on the mlx path
+                initial_prompt=initial_prompt,
+                condition_on_previous_text=False,
+                word_timestamps=True,
+                temperature=0.0,
+                beam_size=max(1, settings.asr_beam_size),
+                # The streaming layer gates silence itself; a second VAD here
+                # would shift word timings against the buffer.
+                vad_filter=False,
+            )
+
+        segments, info = run(language)
+        # Segments decode lazily, so a detection outside the allowed set is
+        # redone before any decoding is spent on the wrong language.
+        if language is None and not _allowed(info.language):
+            probs = dict(getattr(info, "all_language_probs", None) or [])
+            retry = max(settings.asr_allowed_languages, key=lambda k: probs.get(k, 0.0))
+            segments, info = run(retry)
+
+        segs = [{
+            "start": s.start, "end": s.end, "text": (s.text or "").strip(),
+            "avg_logprob": s.avg_logprob, "no_speech_prob": s.no_speech_prob,
+            "words": [{"word": w.word, "start": w.start, "end": w.end,
+                       "probability": w.probability} for w in (s.words or [])] or None,
+        } for s in segments]
+        text = " ".join(s["text"] for s in segs if s["text"]).strip()
+        logprobs = [s["avg_logprob"] for s in segs if s["avg_logprob"] is not None]
+        return ASRResult(
+            text=text,
+            language=info.language or detect_language(text),
+            segments=segs,
+            avg_logprob=float(np.mean(logprobs)) if logprobs else None,
+            condition=self.condition,
+            model_id=self.model_id,
+        )
+
     def _transcribe_transformers(self, audio: np.ndarray, language: str | None) -> ASRResult:
         import torch
 
@@ -201,7 +293,7 @@ class WhisperASR:
         features = inputs.input_features.to(self._device, dtype=self._dtype)
         kwargs: dict[str, Any] = {
             "max_length": 448,
-            "num_beams": 1,
+            "num_beams": max(1, settings.asr_beam_size),
             # We only need token IDs. Returning the encoder-decoder cache hits
             # a Transformers 5.17 MPS deferred-stop bug (cache has no .layers).
             "return_dict_in_generate": False,
@@ -260,32 +352,70 @@ class WhisperASR:
         return self.transcribe(decode_to_pcm(path), language=language)
 
 
+def _allowed(language: str | None) -> bool:
+    allowed = settings.asr_allowed_languages
+    return not allowed or language in allowed
+
+
+def _allowed_from_script(text: str) -> str | None:
+    """The allowed language a decode's script points to, for backends that
+    report a detected language but no probabilities."""
+    allowed = settings.asr_allowed_languages
+    if not allowed:
+        return None
+    if detect_language(text) in ("ar", "mixed") and "ar" in allowed:
+        return "ar"
+    return "en" if "en" in allowed else allowed[0]
+
+
 def _is_local(model_id: str) -> bool:
     return Path(model_id).exists()
+
+
+def _adapted_path() -> Path:
+    if not settings.asr_model_adapted:
+        raise ValueError(
+            "asr_condition='adapted' but FULL_SIGHT_ASR_MODEL_ADAPTED is unset. "
+            "Train one with: python -m full_sight.finetune.train_whisper"
+        )
+    path = Path(settings.asr_model_adapted)
+    if not path.exists():
+        raise FileNotFoundError(f"adapted checkpoint not found: {path}")
+    return path
 
 
 def resolve_model_id(condition: str, backend: str) -> str:
     """Map (experimental arm, runtime) to concrete weights."""
     if condition == "adapted":
-        if not settings.asr_model_adapted:
-            raise ValueError(
-                "asr_condition='adapted' but FULL_SIGHT_ASR_MODEL_ADAPTED is unset. "
-                "Train one with: python -m full_sight.finetune.train_whisper"
-            )
-        path = Path(settings.asr_model_adapted)
-        if not path.exists():
-            raise FileNotFoundError(f"adapted checkpoint not found: {path}")
-        return str(path)
-    return settings.asr_model_baseline if backend == "mlx" else settings.asr_model_baseline_hf
+        path = _adapted_path()
+        return str(path / CT2_SUBDIR) if backend == "faster_whisper" else str(path)
+    return {
+        "mlx": settings.asr_model_baseline,
+        "faster_whisper": settings.asr_model_baseline_ct2,
+    }.get(backend, settings.asr_model_baseline_hf)
+
+
+def resolve_backend(condition: str, backend: str) -> str:
+    """The runtime an arm can actually use on this machine."""
+    backend = resolve_asr_backend(backend)
+    if condition != "adapted":
+        return backend
+    # A local fine-tune has no MLX conversion, so on the Mac it runs on
+    # transformers. faster-whisper needs the CTranslate2 copy; without it, fall
+    # back rather than fail, and say how to get the fast path.
+    if backend == "mlx":
+        return "transformers"
+    if backend == "faster_whisper" and not (_adapted_path() / CT2_SUBDIR / "model.bin").exists():
+        log.warning("adapted checkpoint has no %s/ conversion; using transformers. "
+                    "Run scripts/convert_ct2.py for faster decoding with word timings.", CT2_SUBDIR)
+        return "transformers"
+    return backend
 
 
 def load_asr(condition: str | None = None, backend: str | None = None) -> WhisperASR:
     """Get the ASR for an experimental arm, cached per (model, backend)."""
     condition = condition or settings.asr_condition
-    backend = backend or settings.asr_backend
-    # A local fine-tune has no MLX conversion, so it must run on transformers.
-    if condition == "adapted":
-        backend = "transformers"
+    backend = resolve_backend(condition, backend or settings.asr_backend)
 
     model_id = resolve_model_id(condition, backend)
     key = f"{backend}:{model_id}"

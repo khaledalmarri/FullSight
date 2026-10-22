@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from ..config import settings
+from ..device import torch_device
 from ..model_cache import local_model_path
 from ..types import Passage, RetrievedPassage
 from .chunking import chunk_units
@@ -30,17 +31,7 @@ def get_embedder(model_name: str | None = None):
     from sentence_transformers import SentenceTransformer
 
     name = model_name or settings.embedding_model
-    device = "mps" if _mps_available() else "cpu"
-    return SentenceTransformer(local_model_path(name), device=device, local_files_only=True)
-
-
-def _mps_available() -> bool:
-    try:
-        import torch
-
-        return torch.backends.mps.is_available()
-    except Exception:
-        return False
+    return SentenceTransformer(local_model_path(name), device=torch_device(), local_files_only=True)
 
 
 class PassageStore:

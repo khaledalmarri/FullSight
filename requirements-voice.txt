@@ -1,0 +1,5 @@
+# ---- Local voice synthesis / voice cloning (tts_backend=chatterbox) ----
+# Chatterbox pins its own torch/transformers versions. If installing it into the
+# main environment changes those, put it in a separate venv instead and point
+# FULL_SIGHT_TTS_BACKEND elsewhere for that environment.
+chatterbox-tts>=0.1.4

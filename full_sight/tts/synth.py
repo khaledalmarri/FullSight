@@ -1,12 +1,17 @@
 """Audio summaries.
 
-Two backends, both keyless:
-  edge : Microsoft Edge's neural voices, including ar-AE (Emirati) — the "TTS
-         API" of the proposal. Network egress, so it only ever receives text the
-         user has approved.
-  say  : macOS `say`, fully offline. Lower quality, but it keeps the whole
-         pipeline runnable with no external service at all, which matters for
-         the classification review the proposal flags (§5).
+Three backends, all keyless:
+  edge       : Microsoft Edge's neural voices, including ar-AE (Emirati) — the
+               "TTS API" of the proposal. Network egress, so it only ever
+               receives text the user has approved.
+  say        : macOS `say`, fully offline. Lower quality, but it keeps the whole
+               pipeline runnable with no external service at all, which matters
+               for the classification review the proposal flags (§5).
+  chatterbox : Resemble AI's Chatterbox Multilingual (MIT), fully offline on a
+               GPU, Arabic and English, optionally in a cloned voice from a
+               short reference clip (`tts_voice_reference`). The local backend
+               on machines without `say`. Output carries Resemble's inaudible
+               watermark, so the audio stays identifiable as synthetic.
 
 `synthesise` refuses unapproved text. The gate lives here, at the boundary that
 leaves the device, rather than in the UI where it could be bypassed.
@@ -21,6 +26,7 @@ import subprocess
 from pathlib import Path
 
 from ..config import settings
+from ..device import empty_cache, resolve_tts_backend, torch_device
 from ..types import MeetingSummary
 
 log = logging.getLogger(__name__)
@@ -53,21 +59,24 @@ def synthesise(
 
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    backend = backend or settings.tts_backend
+    backend = resolve_tts_backend(backend or settings.tts_backend)
 
     if backend == "edge":
         if not settings.external_tts_allowed:
-            raise TTSError("External TTS requires deployment approval and FULL_SIGHT_EXTERNAL_TTS_ALLOWED=true; use the local say backend for prototype audio.")
+            raise TTSError("External TTS requires deployment approval and FULL_SIGHT_EXTERNAL_TTS_ALLOWED=true; use a local backend (say or chatterbox) for prototype audio.")
         return _synth_edge(text, language, out_path)
-    # The offline prototype fallback still fulfills the MP3 download contract.
+    # The offline backends still fulfil the MP3 download contract.
     import tempfile
     if not shutil.which("ffmpeg"):
         raise TTSError("ffmpeg is required to export local speech as MP3")
     with tempfile.TemporaryDirectory(prefix="fullsight-tts-") as temp:
-        source = _synth_say(text, language, Path(temp) / "speech.aiff")
+        if backend == "chatterbox":
+            source = _synth_chatterbox(text, language, Path(temp) / "speech.wav")
+        else:
+            source = _synth_say(text, language, Path(temp) / "speech.aiff")
         import soundfile as sf
         if sf.info(source).frames == 0:
-            raise TTSError("Local speech service produced no audio; check macOS voice availability and process permissions")
+            raise TTSError("Local speech service produced no audio; check the TTS backend's voice availability")
         output = out_path.with_suffix(".mp3")
         subprocess.run(["ffmpeg", "-y", "-i", str(source), "-codec:a", "libmp3lame", str(output)],
                        check=True, capture_output=True, timeout=180)
@@ -124,6 +133,84 @@ def _synth_say(text: str, language: str, out_path: Path) -> Path:
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0 or not out_path.exists():
         raise TTSError(f"`say` failed: {proc.stderr[:200]}")
+    return out_path
+
+
+_CHUNK_CHARS = 250
+"""Chatterbox degrades (skips or loops) on long inputs; summaries are read in
+sentence-sized pieces and joined."""
+
+
+def _speech_chunks(text: str, limit: int = _CHUNK_CHARS) -> list[str]:
+    """Split at lines, then sentence ends, then spaces, keeping each piece short."""
+    import re
+
+    pieces: list[str] = []
+    for line in (ln.strip() for ln in text.splitlines()):
+        if not line:
+            continue
+        for sentence in re.split(r"(?<=[.!?؟،,;:])\s+", line):
+            while len(sentence) > limit:
+                cut = sentence.rfind(" ", 0, limit)
+                cut = cut if cut > limit // 2 else limit
+                pieces.append(sentence[:cut].strip())
+                sentence = sentence[cut:].strip()
+            if sentence:
+                pieces.append(sentence)
+    # Merge short neighbours so prosody does not reset after every numbered item.
+    merged: list[str] = []
+    for p in pieces:
+        if merged and len(merged[-1]) + 1 + len(p) <= limit:
+            merged[-1] = f"{merged[-1]} {p}"
+        else:
+            merged.append(p)
+    return merged
+
+
+def _voice_reference(language: str) -> str | None:
+    ref = (settings.tts_voice_reference_ar if language == "ar" else None) or settings.tts_voice_reference
+    if ref is None:
+        return None
+    if not Path(ref).exists():
+        raise TTSError(f"voice reference not found: {ref}")
+    return str(ref)
+
+
+def _synth_chatterbox(text: str, language: str, out_path: Path) -> Path:
+    """Local synthesis, optionally in a cloned voice.
+
+    Loaded per call and released afterwards: summaries are synthesised after a
+    meeting, rarely, and the GPU's memory belongs to Whisper and the LLM.
+    """
+    try:
+        import numpy as np
+        import soundfile as sf
+        import torch
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    except ImportError as exc:
+        raise TTSError("tts_backend='chatterbox' needs chatterbox-tts: "
+                       "pip install -r requirements-voice.txt") from exc
+
+    reference = _voice_reference(language)
+    lang = "ar" if language == "ar" else "en"
+    log.info("synthesising %s with chatterbox (%s voice)", lang, "cloned" if reference else "default")
+    model = ChatterboxMultilingualTTS.from_pretrained(device=torch_device())
+    try:
+        gap = np.zeros(int(0.25 * model.sr), dtype=np.float32)
+        parts: list[np.ndarray] = []
+        with torch.inference_mode():
+            for chunk in _speech_chunks(text):
+                kwargs = {"language_id": lang}
+                if reference:
+                    kwargs["audio_prompt_path"] = reference
+                wav = model.generate(chunk, **kwargs)
+                parts += [wav.squeeze().float().cpu().numpy(), gap]
+        if not parts:
+            raise TTSError("nothing to synthesise")
+        sf.write(out_path, np.concatenate(parts), model.sr)
+    finally:
+        del model
+        empty_cache()
     return out_path
 
 
