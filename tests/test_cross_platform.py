@@ -47,6 +47,22 @@ def test_adapted_falls_back_to_transformers_without_ct2(tmp_path, monkeypatch):
     assert wb.resolve_model_id("adapted", "faster_whisper") == str(tmp_path / wb.CT2_SUBDIR)
 
 
+def test_cohere_checkpoint_selects_the_cohere_backend(tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, "asr_model_adapted", tmp_path)
+    (tmp_path / "config.json").write_text('{"model_type": "cohere_asr"}', encoding="utf-8")
+    for requested in ("auto", "mlx", "transformers", "faster_whisper"):
+        assert wb.resolve_backend("adapted", requested) == "cohere"
+    assert wb.load_asr("adapted", "auto").backend == "cohere"
+    assert wb.resolve_model_id("adapted", "cohere") == str(tmp_path)
+    assert wb.resolve_model_id("baseline", "cohere") == settings.asr_model_baseline_cohere
+
+
+def test_whisper_checkpoint_is_not_mistaken_for_cohere(tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, "asr_model_adapted", tmp_path)
+    (tmp_path / "config.json").write_text('{"model_type": "whisper"}', encoding="utf-8")
+    assert wb.resolve_backend("adapted", "transformers") == "transformers"
+
+
 class _FakeFasterWhisper:
     """Detects Persian first, as Whisper does on some Gulf Arabic."""
 

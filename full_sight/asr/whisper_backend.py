@@ -12,6 +12,13 @@ Mac and an NVIDIA PC:
   transformers   : the runtime a local fine-tune actually produces -> the adapted
                    arm anywhere (CUDA, MPS or CPU), and a same-runtime baseline
                    when a like-for-like speed comparison is the point.
+  cohere         : Cohere Transcribe Arabic, not a Whisper model at all. Its
+                   Mixat fine-tune (full_sight.finetune.train_cohere) is the most
+                   accurate arm measured; an adapted checkpoint of this type
+                   selects the backend by itself. No word timings and no
+                   language detection: it decodes with the Arabic prompt, which
+                   also keeps English spans in Latin script, unless the meeting
+                   pins asr_language='en'.
 
 `load_asr(condition)` resolves the pair from config so the rest of the system
 never branches on it, and `ASRResult.condition` travels with every transcript so
@@ -26,6 +33,7 @@ as Persian or Urdu, or noise as Portuguese, and then transcribes in that languag
 from __future__ import annotations
 
 import contextlib
+import json
 import logging
 import threading
 from dataclasses import dataclass, field
@@ -83,6 +91,8 @@ class WhisperASR:
         elif self._model is None:
             if self.backend == "faster_whisper":
                 self._load_faster_whisper()
+            elif self.backend == "cohere":
+                self._load_cohere()
             else:
                 self._load_transformers()
 
@@ -150,6 +160,20 @@ class WhisperASR:
             if (i := tok.convert_tokens_to_ids(f"<|{lang}|>")) not in (None, tok.unk_token_id)
         }
 
+    def _load_cohere(self) -> None:
+        from transformers import AutoProcessor, CohereAsrForConditionalGeneration
+
+        device = torch_device()
+        dtype = inference_dtype(device)
+        log.info("loading ASR (cohere/%s): %s", device, self.model_id)
+        path = local_model_path(self.model_id) if _is_local(self.model_id) else self.model_id
+        self._processor = AutoProcessor.from_pretrained(path, local_files_only=True)
+        model = CohereAsrForConditionalGeneration.from_pretrained(path, local_files_only=True, **dtype_kwarg(dtype))
+        model.to(device).eval()
+        self._model = model
+        self._device = device
+        self._dtype = dtype
+
     def unload(self) -> None:
         """Free the weights. Needed when running models sequentially in 36 GB
         of unified memory or 12 GB of VRAM."""
@@ -181,6 +205,8 @@ class WhisperASR:
                 return self._transcribe_mlx(audio, language, initial_prompt)
             if self.backend == "faster_whisper":
                 return self._transcribe_faster_whisper(audio, language, initial_prompt)
+            if self.backend == "cohere":
+                return self._transcribe_cohere(audio, language)
             return self._transcribe_transformers(audio, language)
 
     def _transcribe_mlx(
@@ -331,6 +357,34 @@ class WhisperASR:
             model_id=self.model_id,
         )
 
+    def _transcribe_cohere(self, audio: np.ndarray, language: str | None) -> ASRResult:
+        import torch
+
+        if self._model is None:
+            self._load_cohere()
+        # Arabic unless pinned to English: the Arabic prompt is what the Mixat
+        # fine-tune learned, English spans included.
+        prompt_language = "en" if language == "en" else "ar"
+        inputs = self._processor(audio.astype(np.float32), sampling_rate=settings.sample_rate,
+                                 return_tensors="pt", language=prompt_language)
+        inputs.to(self._device, dtype=self._dtype)
+        with torch.no_grad():
+            ids = self._model.generate(**inputs, max_new_tokens=448,
+                                       num_beams=max(1, settings.asr_beam_size), do_sample=False)
+        text = self._processor.decode(ids, skip_special_tokens=True)
+        text = (text[0] if isinstance(text, list) else text).strip()
+        return ASRResult(
+            text=text,
+            language=detect_language(text),
+            # No word timings or silence score (the key is left out, not None,
+            # so the hallucination filter's default applies): streaming uses
+            # utterance mode and keeps its phrase and repetition checks.
+            segments=[{"start": 0.0, "end": len(audio) / settings.sample_rate,
+                       "text": text, "avg_logprob": None, "words": None}],
+            condition=self.condition,
+            model_id=self.model_id,
+        )
+
     def _probe(self, encoded: Any) -> tuple[float | None, str | None]:
         """One decoder step after <|startoftranscript|>: Whisper's silence score
         and its language guess, restricted to `asr_allowed_languages`.
@@ -372,6 +426,14 @@ def _is_local(model_id: str) -> bool:
     return Path(model_id).exists()
 
 
+def _is_cohere(path: Path) -> bool:
+    """Whether a local checkpoint is a Cohere Transcribe model, not Whisper."""
+    try:
+        return json.loads((path / "config.json").read_text(encoding="utf-8")).get("model_type") == "cohere_asr"
+    except (OSError, ValueError):
+        return False
+
+
 def _adapted_path() -> Path:
     if not settings.asr_model_adapted:
         raise ValueError(
@@ -392,6 +454,7 @@ def resolve_model_id(condition: str, backend: str) -> str:
     return {
         "mlx": settings.asr_model_baseline,
         "faster_whisper": settings.asr_model_baseline_ct2,
+        "cohere": settings.asr_model_baseline_cohere,
     }.get(backend, settings.asr_model_baseline_hf)
 
 
@@ -400,6 +463,8 @@ def resolve_backend(condition: str, backend: str) -> str:
     backend = resolve_asr_backend(backend)
     if condition != "adapted":
         return backend
+    if _is_cohere(_adapted_path()):
+        return "cohere"
     # A local fine-tune has no MLX conversion, so on the Mac it runs on
     # transformers. faster-whisper needs the CTranslate2 copy; without it, fall
     # back rather than fail, and say how to get the fast path.

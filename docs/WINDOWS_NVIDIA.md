@@ -85,6 +85,29 @@ copy the folder across (the `ct2/` subfolder can be left behind); there it runs
 through transformers on Metal. The checkpoint is saved in float32; float16
 inference gave identical WER in the full-test benchmark.
 
+### The most accurate model: Cohere Transcribe Arabic, fine-tuned
+
+```powershell
+.\.venv\Scripts\python scripts\localize_mixat.py --splits test,train
+.\.venv\Scripts\python -m full_sight.finetune.train_cohere --manifest data\mixat\audio\manifest.jsonl
+```
+
+Training takes about 3 minutes and 9.4 GB on an RTX 4070 SUPER. On the full
+Mixat test it scores 21.98% WER / 7.19% CER, against 27.43% / 8.49% for the
+adapted Whisper Turbo (`data/experiments/full-test-pc/RESULTS.md`). Use it with:
+
+```
+FULL_SIGHT_ASR_CONDITION=adapted
+FULL_SIGHT_ASR_MODEL_ADAPTED=models/cohere-transcribe-arabic-mixat-decoder
+```
+
+FullSight sees that the checkpoint is a Cohere model and switches to the
+`cohere` backend by itself; `/api/health` reports `"asr_backend": "cohere"`.
+It needs about 4.2 GB of GPU memory. It has no word timings, so live captions
+use utterance mode (a caption per pause rather than word-by-word), and no
+language detection: it decodes with the Arabic prompt, which also writes English
+spans in English. Set `FULL_SIGHT_ASR_LANGUAGE=en` for an English-only meeting.
+
 ## Meeting language
 
 By default each utterance's language is detected, restricted to Arabic and

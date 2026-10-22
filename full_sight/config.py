@@ -39,22 +39,26 @@ class Settings(BaseSettings):
     runtime state is never written here — see full_sight/db/engine.py."""
 
     # ---------------- ASR ----------------
-    asr_backend: Literal["auto", "mlx", "transformers", "faster_whisper"] = "auto"
+    asr_backend: Literal["auto", "mlx", "transformers", "faster_whisper", "cohere"] = "auto"
     """auto = mlx on Apple silicon, faster_whisper where installed (the fast path
     on an NVIDIA GPU), transformers otherwise; see full_sight/device.py.
     mlx = fast Metal inference for the *unmodified* baseline.
     faster_whisper = CTranslate2 inference with word timings, on CUDA or CPU; runs
     an adapted checkpoint once it is converted (scripts/convert_ct2.py).
-    transformers = runs any checkpoint unconverted, on CUDA, MPS or CPU."""
+    transformers = runs any checkpoint unconverted, on CUDA, MPS or CPU.
+    cohere = Cohere Transcribe (Conformer encoder-decoder, no word timings); chosen
+    automatically when the adapted checkpoint is one (full_sight.finetune.train_cohere)."""
 
     asr_model_baseline: str = "mlx-community/whisper-small-mlx"
     asr_model_baseline_hf: str = "openai/whisper-small"
     asr_model_baseline_ct2: str = "Systran/faster-whisper-small"
+    asr_model_baseline_cohere: str = "CohereLabs/cohere-transcribe-arabic-07-2026"
     """The same unmodified baseline, per runtime, so the arm does not change
     with the machine."""
     asr_model_adapted: Path | None = None
     """Path to the Emirati-adapted checkpoint produced by full_sight.finetune.
-    A CTranslate2 conversion in <path>/ct2 is used by the faster_whisper backend."""
+    A CTranslate2 conversion in <path>/ct2 is used by the faster_whisper backend.
+    A Cohere Transcribe checkpoint selects the cohere backend by itself."""
 
     asr_condition: Literal["baseline", "adapted"] = "baseline"
     """Which arm of the experiment is live. Logged with every transcript."""
