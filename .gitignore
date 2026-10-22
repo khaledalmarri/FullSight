@@ -48,6 +48,7 @@ data/english-train/audio/
 data/voice-test/
 # Voice-cloning reference recordings are personal biometric data.
 data/voice/
+my voice/
 
 # Scratch
 tmp/
