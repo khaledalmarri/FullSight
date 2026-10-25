@@ -23,7 +23,7 @@ Optional:
 
 ```powershell
 .\.venv\Scripts\python -m pip install -r requirements-optional.txt   # diarization
-.\.venv\Scripts\python -m pip install -r requirements-voice.txt      # local voice / voice cloning
+.\.venv\Scripts\python -m pip install --no-deps -r requirements-voice.txt   # local voice / voice cloning
 winget install Gyan.FFmpeg                                           # MP3 export of audio summaries
 winget install UB-Mannheim.TesseractOCR                              # OCR for scanned PDFs
 ```
@@ -93,7 +93,7 @@ inference gave identical WER in the full-test benchmark.
 ```
 
 Training takes about 3 minutes and 9.4 GB on an RTX 4070 SUPER. On the full
-Mixat test it scores 21.98% WER / 7.19% CER, against 27.43% / 8.49% for the
+Mixat test it scores 15.27% WER / 5.49% CER, against 20.15% / 6.55% for the
 adapted Whisper Turbo (`data/experiments/full-test-pc/RESULTS.md`). Use it with:
 
 ```
@@ -145,8 +145,16 @@ copy docs\voice-scripts\ar.txt data\voice\ar\script.txt
 ### 2. Clone your voice for summaries
 
 ```powershell
-.\.venv\Scripts\python -m pip install -r requirements-voice.txt
+.\.venv\Scripts\python -m pip install --no-deps -r requirements-voice.txt
 ```
+
+`--no-deps` matters: without it pip downgrades torch to a CPU-only build and
+breaks the Cohere ASR. The first synthesis downloads the Chatterbox weights;
+after that a short summary takes about 15 s.
+
+The references are 15-25 s cuts from a longer reading, made at a pause. Any
+clean single-speaker recording works; an Emirati-dialect reference gives the
+Arabic summaries a more Emirati delivery.
 
 Then add to `.env`:
 
@@ -171,7 +179,39 @@ copy them over.
 
 ### 4. If cloning is not good enough
 
-Zero-shot cloning copies the tone of your voice but not always your accent.
-For a closer match, record 30-60 minutes per language in the same numbered
-format and fine-tune on it. For a more Emirati accent, Habibi-TTS has a UAE
-checkpoint, but its license (CC-BY-NC-SA) rules out commercial use.
+Zero-shot cloning copies the tone of your voice but not its accent or
+delivery: those come from the base model, and only the first 6 s of the
+reference shapes the style. Fine-tuning on your recordings moves them.
+
+Read the modules of the master voiceover script, one recording per version:
+
+```powershell
+.\.venv\Scripts\python scripts\split_voiceover_script.py "my voice\script\complete_voiceover_scripts_modules_1_15.md"
+```
+
+This writes `my voice\script\N.txt`, where module m, version v (1 Emirati,
+2 MSA, 3 English) is N = 3(m-1)+v. Save each reading as
+`my voice\recording\N.wav`. All 15 modules give about 18 minutes per version.
+Then train (about 2 minutes for one module; a few GB of GPU memory):
+
+```powershell
+.\.venv\Scripts\python -m full_sight.finetune.train_chatterbox --recordings "my voice" `
+    --reference ar data\voice\me-ar-mid.wav --reference en data\voice\me-en-mid.wav `
+    --output models\chatterbox-me
+```
+
+It trains on the MSA and English readings (`--varieties` to change that), holds
+10% out and saves an adapter at several steps, each with `test-ar.wav` and
+`test-en.wav` rendered beside it. Pick the step that sounds most like you,
+ideally where the logged validation loss is lowest, since later steps memorise
+the recordings. With more audio, raise `--steps` and `--save-at`. Then:
+
+```
+FULL_SIGHT_TTS_VOICE_ADAPTER=models/chatterbox-me/step-50
+FULL_SIGHT_TTS_VOICE_REFERENCE=data/voice/me-en-mid.wav
+FULL_SIGHT_TTS_VOICE_REFERENCE_AR=data/voice/me-ar-mid.wav
+```
+
+Keep the references the adapter was trained with. For a more Emirati accent,
+Habibi-TTS has a UAE checkpoint, but its license (CC-BY-NC-SA) rules out
+commercial use.

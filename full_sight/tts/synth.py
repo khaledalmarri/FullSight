@@ -189,12 +189,21 @@ def _synth_chatterbox(text: str, language: str, out_path: Path) -> Path:
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     except ImportError as exc:
         raise TTSError("tts_backend='chatterbox' needs chatterbox-tts: "
-                       "pip install -r requirements-voice.txt") from exc
+                       "pip install --no-deps -r requirements-voice.txt") from exc
 
     reference = _voice_reference(language)
     lang = "ar" if language == "ar" else "en"
     log.info("synthesising %s with chatterbox (%s voice)", lang, "cloned" if reference else "default")
     model = ChatterboxMultilingualTTS.from_pretrained(device=torch_device())
+    if settings.tts_voice_adapter is not None:
+        from .voice_adapter import apply_adapter
+
+        if not Path(settings.tts_voice_adapter).is_dir():
+            raise TTSError(f"voice adapter not found: {settings.tts_voice_adapter}")
+        info = apply_adapter(model.t3.tfmr, settings.tts_voice_adapter)
+        trained_ref = info.get("references", {}).get(lang)
+        if reference and trained_ref and Path(trained_ref).resolve() != Path(reference).resolve():
+            log.warning("voice adapter was trained with reference %s but %s is configured", trained_ref, reference)
     try:
         gap = np.zeros(int(0.25 * model.sr), dtype=np.float32)
         parts: list[np.ndarray] = []

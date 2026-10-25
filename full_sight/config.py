@@ -156,6 +156,10 @@ class Settings(BaseSettings):
     tts_voice_reference_ar: Path | None = None
     """Optional Arabic-speech reference; the cloned accent follows the clip, so
     an Arabic sample sounds better for Arabic summaries. Falls back to the above."""
+    tts_voice_adapter: Path | None = None
+    """chatterbox only: a voice fine-tune from full_sight.finetune.train_chatterbox
+    (a step-N folder), which carries the speaker's accent and delivery beyond what
+    the reference clip gives. Use it with the references it was trained with."""
 
     # ---------------- resources ----------------
     sequential_models: bool = True

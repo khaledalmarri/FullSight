@@ -1,5 +1,26 @@
 # ---- Local voice synthesis / voice cloning (tts_backend=chatterbox) ----
-# Chatterbox pins its own torch/transformers versions. If installing it into the
-# main environment changes those, put it in a separate venv instead and point
-# FULL_SIGHT_TTS_BACKEND elsewhere for that environment.
-chatterbox-tts>=0.1.4
+# Install with --no-deps:
+#   python -m pip install --no-deps -r requirements-voice.txt
+# chatterbox-tts pins torch 2.6 (CPU-only on Windows from PyPI), an older
+# transformers, librosa, safetensors and starlette; resolving those would break
+# CUDA and the Cohere ASR. It runs on the main environment's newer versions, so
+# this file lists chatterbox and only the dependencies that environment lacks.
+# Verified 2026-10-25 with torch 2.11.0+cu128, transformers 5.20.2.
+chatterbox-tts==0.1.7
+conformer==0.3.2
+s3tokenizer==0.3.0
+resemble-perth==1.0.1
+diffusers==0.29.0
+pyloudnorm==0.2.0
+omegaconf==2.4.0
+antlr4-python3-runtime==4.9.3
+einops==0.8.2
+pykakasi==2.3.0
+jaconv==0.5.0
+spacy-pkuseg==1.0.1
+srsly==2.5.5
+catalogue==2.0.10
+onnx==1.23.2
+ml_dtypes==0.6.0
+importlib_metadata==10.1.0
+zipp==4.1.2
