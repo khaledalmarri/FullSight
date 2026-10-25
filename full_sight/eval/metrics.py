@@ -28,7 +28,9 @@ from dataclasses import dataclass, field
 from ..types import TranscriptSegment
 from ..utils import detect_language, normalise_arabic, normalise_whitespace
 
-_PUNCT = re.compile(r"[^\w\s؀-ۿ]")
+# The Arabic block is kept whole for its letters and diacritics, but it also
+# holds Arabic punctuation (، ؛ ؟ ٪ ۔ ؍ ؞), which is stripped like any other.
+_PUNCT = re.compile(r"[^\w\s؀-ۿ]|[،؛؟٪۔؍؞]")
 
 
 def normalise_for_scoring(text: str, arabic: bool = True) -> str:
