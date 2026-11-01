@@ -32,11 +32,13 @@ from typing import Any
 import numpy as np
 
 from ..asr.streaming import CaptionUpdate, StreamingTranscriber
+from ..asr.terms import meeting_terms, read_glossary
 from ..asr.whisper_backend import load_asr
 from ..config import settings
 from ..diarize.diarizer import Diarizer, SpeakerRegistry, assign_speakers
 from ..ingest.extract import extract_document
 from ..llm import tasks as llm_tasks
+from ..llm.verify import verify_summary
 from ..retrieval.store import PassageStore
 from ..types import (
     AgendaItem,
@@ -255,7 +257,14 @@ class MeetingSession:
 
     # ---------------- documents ----------------
 
-    def add_document(self, path: str | Path) -> ExtractedDocument:
+    def add_document(self, path: str | Path, role: str | None = None) -> ExtractedDocument:
+        """Read and index a document.
+
+        `role` is "main" (the document shown to everyone in the room) or
+        "supporting" (read by the AI for questions, never put on screen by
+        default). Without a role the first document becomes main, as before
+        roles were chosen at upload.
+        """
         import hashlib
 
         path = Path(path)
@@ -265,8 +274,10 @@ class MeetingSession:
         with self._lock:
             self.documents = [d for d in self.documents if d.filename != doc.filename]
             self.documents.append(doc)
-            if self.main_document is None:
+            if role == "main" or (role is None and self.main_document is None):
                 self.main_document = doc.filename
+            elif role == "supporting" and self.main_document == doc.filename:
+                self.main_document = None   # a replacement uploaded as supporting
             self._index_ready = False
             self.invalidate_agenda()
         self._emit({"type": "documents"})
@@ -284,6 +295,20 @@ class MeetingSession:
             self.store = store
             self._index_ready = True
 
+    def set_document_role(self, filename: str, role: str) -> None:
+        """Make a document the main one, or demote it to supporting."""
+        if role not in ("main", "supporting"):
+            raise ValueError("role must be 'main' or 'supporting'")
+        with self._lock:
+            if not any(d.filename == filename for d in self.documents):
+                raise KeyError(filename)
+            if role == "main":
+                self.main_document = filename
+            elif self.main_document == filename:
+                self.main_document = None
+            self.invalidate_agenda()
+        self._emit({"type": "documents"})
+
     def invalidate_agenda(self) -> None:
         self.agenda_status = "needs_review" if self.agenda else "draft"
 
@@ -291,7 +316,8 @@ class MeetingSession:
         with self._lock:
             self.documents = [d for d in self.documents if d.filename != filename]
             if self.main_document == filename:
-                self.main_document = self.documents[0].filename if self.documents else None
+                # Never promote a supporting document onto everyone's screen.
+                self.main_document = None
             self._index_ready = False
             self.invalidate_agenda()
             if self.presentation["filename"] == filename:
@@ -389,6 +415,11 @@ class MeetingSession:
         try:
             asr = load_asr(self.asr_condition)
             self._transcriber = StreamingTranscriber(asr=asr)
+            if settings.asr_term_prompt:
+                self._transcriber.terms = meeting_terms(
+                    [u for doc in self.documents for u in doc.units],
+                    self.agenda, read_glossary(settings.asr_glossary_path))
+                log.info("asr term prompt: %s", self._transcriber.terms)
         except Exception:
             self.state = "paused" if self.segments else "prepared"
             source.close()
@@ -591,7 +622,10 @@ class MeetingSession:
             if self.summary:
                 self.summary.approved = False
                 self.summary.audio_ar = self.summary.audio_en = None
+                self.summary.flags = verify_summary(self.summary, list(self.segments))
         self._emit({"type": "segment", "segment": self._segment_payload(segment)})
+        if self.summary:
+            self._emit({"type": "summary", "summary": self.summary_dict()})
 
     # ---------------- post-meeting ----------------
 
@@ -659,6 +693,18 @@ class MeetingSession:
                 )
                 for a in payload["actions"] if isinstance(a, dict)
             ]
+        if "decision_citations" in payload and isinstance(payload["decision_citations"], list):
+            s.decision_citations = [
+                [str(c) for c in (cites if isinstance(cites, list) else [])]
+                for cites in payload["decision_citations"]
+            ]
+        # Drop the editor's blank lines so decision text and citations stay paired.
+        n = max(len(s.decisions_en), len(s.decisions_ar))
+        s.decision_citations = (s.decision_citations + [[]] * n)[:n]
+        with self._lock:
+            segments = list(self.segments)
+        # Re-check after every edit: a reviewer can introduce a wrong figure too.
+        s.flags = verify_summary(s, segments)
         s.approved = False
         s.audio_ar = s.audio_en = None
         self._emit({"type": "summary", "summary": self.summary_dict()})
@@ -703,6 +749,8 @@ class MeetingSession:
         return {
             "topics_ar": s.topics_ar, "topics_en": s.topics_en,
             "decisions_ar": s.decisions_ar, "decisions_en": s.decisions_en,
+            "decision_citations": s.decision_citations,
+            "flags": s.flags,
             "actions": [
                 {
                     "description_ar": a.description_ar,

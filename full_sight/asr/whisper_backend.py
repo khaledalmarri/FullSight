@@ -145,7 +145,7 @@ class WhisperASR:
         with self._lock:
             if self.backend == "mlx":
                 return self._transcribe_mlx(audio, language, initial_prompt)
-            return self._transcribe_transformers(audio, language)
+            return self._transcribe_transformers(audio, language, initial_prompt)
 
     def _transcribe_mlx(
         self, audio: np.ndarray, language: str | None, initial_prompt: str | None
@@ -187,7 +187,9 @@ class WhisperASR:
             model_id=self.model_id,
         )
 
-    def _transcribe_transformers(self, audio: np.ndarray, language: str | None) -> ASRResult:
+    def _transcribe_transformers(
+        self, audio: np.ndarray, language: str | None, initial_prompt: str | None = None
+    ) -> ASRResult:
         import torch
 
         if self._model is None or isinstance(self._model, str):
@@ -209,6 +211,10 @@ class WhisperASR:
         }
         # Always pin the task; see the note on the mlx path above.
         kwargs["task"] = "transcribe"
+        if initial_prompt:
+            # Whisper's previous-text slot: biases spelling of names and terms.
+            kwargs["prompt_ids"] = torch.tensor(
+                self._processor.get_prompt_ids(initial_prompt), device=self._device)
 
         with torch.no_grad():
             # Encode once and share it: the probe and the decode both need it,
@@ -221,6 +227,9 @@ class WhisperASR:
 
         ids = out.sequences if hasattr(out, "sequences") else out
         text = self._processor.batch_decode(ids, skip_special_tokens=True)[0].strip()
+        if initial_prompt and text.startswith(initial_prompt.strip()):
+            # Some transformers versions return the prompt ahead of the transcript.
+            text = text[len(initial_prompt.strip()):].strip()
 
         score = None
         if getattr(out, "sequences_scores", None) is not None:

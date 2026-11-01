@@ -11,6 +11,7 @@ import type {
   Answer,
   MeetingDetail,
   MeetingSummary,
+  SummaryFlag,
   TranscriptSegment,
 } from "@/lib/types";
 import {
@@ -292,6 +293,13 @@ export default function MeetingPage() {
         host={host}
         run={run}
         language={language}
+        jumpTo={(timestamp) =>
+          document
+            .getElementById(
+              `segment-${segments.find((s) => s.timestamp === timestamp)?.id}`,
+            )
+            ?.scrollIntoView({ behavior: "smooth", block: "center" })
+        }
       /></div>
       {host && segments.some((s) => s.speaker) && (
         <Panel title={t("Speaker labels", "تسميات المتحدثين")}>
@@ -394,60 +402,77 @@ function Setup({ meeting, run }: { meeting: MeetingDetail; run: Run }) {
       >
         {t("Save setup", "حفظ الإعداد")}
       </Button>
-      <Field
-        label={t(
-          "Add or replace documents (same filename replaces)",
-          "إضافة أو استبدال المستندات (نفس الاسم للاستبدال)",
-        )}
-      >
-        <input
-          type="file"
-          multiple
-          accept=".pdf,.docx,.pptx,.txt,.md"
-          onChange={(e) => {
-            const files = e.target.files;
-            if (files?.length)
-              run("upload", async () => {
-                const result = await api.uploadDocuments(meeting.id, files);
-                const errors = result.documents.filter((d) => d.error);
-                if (errors.length)
-                  throw new Error(
-                    errors.map((d) => `${d.filename}: ${d.error}`).join("; "),
-                  );
-              });
-          }}
-        />
-      </Field>
-      <ul className="mt-3 space-y-2">
-        {meeting.documents.map((d) => (
-          <li key={d.filename} className="flex gap-2 text-sm">
-            <span className="flex-1">
-              {d.filename} ·{" "}
-              {d.role === "main"
-                ? t("Main document", "المستند الرئيسي")
-                : t("Supporting document", "مستند داعم")}
-            </span>
-            {d.role !== "main" && (
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  run("main", () => api.setMainDocument(meeting.id, d.filename))
-                }
-              >
-                {t("Set as main", "تعيين كرئيسي")}
-              </Button>
-            )}
-            <Button
-              variant="danger"
-              onClick={() =>
-                run("remove", () => api.removeDocument(meeting.id, d.filename))
-              }
-            >
-              {t("Remove", "إزالة")}
-            </Button>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        {(["main", "supporting"] as const).map((role) => {
+          const docs = meeting.documents.filter((d) => d.role === role);
+          return (
+            <section key={role} className="rounded-lg border border-line p-3">
+              <h3 className="text-sm font-semibold">
+                {role === "main"
+                  ? t("Main document", "المستند الرئيسي")
+                  : t("Supporting documents", "المستندات الداعمة")}
+              </h3>
+              <p className="mb-2 text-xs text-muted">
+                {role === "main"
+                  ? t("Shown to everyone in the meeting room.", "يُعرض على الجميع في غرفة الاجتماع.")
+                  : t("Used by the AI for questions; anyone can open them in the room.", "يستخدمها الذكاء الاصطناعي للأسئلة؛ ويمكن لأي مشارك فتحها في الغرفة.")}
+              </p>
+              <ul className="mb-2 space-y-1.5">
+                {docs.length === 0 && (
+                  <li className="text-xs text-muted">{t("None yet", "لا يوجد بعد")}</li>
+                )}
+                {docs.map((d) => (
+                  <li key={d.filename} className="flex flex-wrap items-center gap-2 text-sm">
+                    <span className="min-w-0 flex-1 truncate" dir="auto">{d.filename}</span>
+                    <Button
+                      variant="secondary"
+                      onClick={() =>
+                        run("role", () =>
+                          api.setDocumentRole(meeting.id, d.filename, role === "main" ? "supporting" : "main"),
+                        )
+                      }
+                    >
+                      {role === "main"
+                        ? t("Make supporting", "جعله داعماً")
+                        : t("Make main", "جعله رئيسياً")}
+                    </Button>
+                    <Button
+                      variant="danger"
+                      onClick={() => run("remove", () => api.removeDocument(meeting.id, d.filename))}
+                    >
+                      {t("Remove", "إزالة")}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+              <label className="inline-block cursor-pointer text-xs font-medium text-accent underline">
+                {role === "main"
+                  ? docs.length
+                    ? t("Replace main document", "استبدال المستند الرئيسي")
+                    : t("Upload main document", "رفع المستند الرئيسي")
+                  : t("Add supporting documents", "إضافة مستندات داعمة")}
+                <input
+                  type="file"
+                  multiple={role === "supporting"}
+                  accept=".pdf,.docx,.pptx,.txt,.md"
+                  className="sr-only"
+                  onChange={(e) => {
+                    const files = e.target.files;
+                    if (files?.length)
+                      run("upload", async () => {
+                        const result = await api.uploadDocuments(meeting.id, files, role);
+                        const errors = result.documents.filter((d) => d.error);
+                        if (errors.length)
+                          throw new Error(errors.map((d) => `${d.filename}: ${d.error}`).join("; "));
+                      });
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+            </section>
+          );
+        })}
+      </div>
     </details>
   );
 }
@@ -673,22 +698,106 @@ function Agenda({
   );
 }
 
+const FLAG_TEXT: Record<SummaryFlag["code"], [string, string]> = {
+  number_not_in_transcript: [
+    "Number not found in what was said",
+    "رقم غير موجود فيما قيل",
+  ],
+  number_not_at_citation: [
+    "Number said elsewhere, not at the cited time",
+    "الرقم قيل في موضع آخر، لا في الوقت المذكور",
+  ],
+  language_mismatch: [
+    "Arabic and English state different numbers",
+    "النسختان العربية والإنجليزية تذكران أرقامًا مختلفة",
+  ],
+  citation_not_found: [
+    "Cited time matches no transcript segment",
+    "الوقت المذكور لا يطابق أي مقطع من النص",
+  ],
+};
+
+function Citations({
+  stamps,
+  jumpTo,
+}: {
+  stamps: string[] | undefined;
+  jumpTo: (timestamp: string) => void;
+}) {
+  if (!stamps?.length) return null;
+  return (
+    <span className="ms-2 inline-flex flex-wrap gap-1 align-middle">
+      {stamps.map((ts) => (
+        <button
+          key={ts}
+          type="button"
+          dir="ltr"
+          className="rounded bg-accent-soft px-1.5 text-xs text-accent hover:underline"
+          onClick={() => jumpTo(ts)}
+        >
+          {ts}
+        </button>
+      ))}
+    </span>
+  );
+}
+
+function Flags({
+  flags,
+  item,
+  index,
+  lang,
+}: {
+  flags: SummaryFlag[];
+  item: SummaryFlag["item"];
+  index: number;
+  lang: "ar" | "en";
+}) {
+  const { t } = useI18n();
+  const mine = flags.filter(
+    (f) =>
+      f.item === item &&
+      f.index === index &&
+      (f.language === lang || f.language === "both"),
+  );
+  if (!mine.length) return null;
+  return (
+    <span className="mt-1 block space-y-0.5">
+      {mine.map((f, i) => (
+        <span
+          key={i}
+          role="note"
+          className="block rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs text-amber-900"
+        >
+          ⚠ {t(...FLAG_TEXT[f.code])}
+          {f.values.length > 0 && (
+            <span dir="ltr"> · {f.values.join(", ")}</span>
+          )}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function Summary({
   meeting,
   host,
   run,
   language,
+  jumpTo,
 }: {
   meeting: MeetingDetail;
   host: boolean;
   run: Run;
   language: string;
+  jumpTo: (timestamp: string) => void;
 }) {
   const { t } = useI18n();
   const summary = meeting.summary;
   const [draft, setDraft] = useState<MeetingSummary | null>(summary);
   const [editing, setEditing] = useState(false);
   const lang = language === "ar" ? "ar" : "en";
+  const flags = summary?.flags ?? [];
   return (
     <Panel
       title={t("Bilingual summaries & actions", "الملخصات والإجراءات باللغتين")}
@@ -711,6 +820,17 @@ function Summary({
                   "مسودة · راجع اللغتين قبل الاعتماد",
                 )}
           </p>
+          {host && !summary.approved && flags.length > 0 && (
+            <p
+              role="status"
+              className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+            >
+              {t(
+                `${flags.length} automatic check(s) need your review. Numbers and cited times were compared with the transcript; check each marked item before approving.`,
+                `${flags.length} من الفحوص الآلية تحتاج إلى مراجعتك. قورنت الأرقام والأوقات المذكورة بالنص؛ راجع كل بند معلَّم قبل الاعتماد.`,
+              )}
+            </p>
+          )}
           {editing && draft ? (
             <div className="grid gap-3 md:grid-cols-2">
               {(["en", "ar"] as const).map((l) => (
@@ -854,6 +974,11 @@ function Summary({
                 {summary[`decisions_${lang}`].map((v, i) => (
                   <li key={i} dir="auto">
                     {v}
+                    <Citations
+                      stamps={summary.decision_citations?.[i]}
+                      jumpTo={jumpTo}
+                    />
+                    <Flags flags={flags} item="decision" index={i} lang={lang} />
                   </li>
                 ))}
               </ul>
@@ -863,13 +988,17 @@ function Summary({
                   key={i}
                   className="my-2 rounded border border-line p-3 text-sm"
                 >
-                  <p dir="auto">{a[`description_${lang}`]}</p>
+                  <p dir="auto">
+                    {a[`description_${lang}`]}
+                    <Citations stamps={a.citations} jumpTo={jumpTo} />
+                  </p>
                   <p className="text-xs text-muted">
                     {t("Owner", "المسؤول")}:{" "}
                     {a.owner || t("Not specified", "غير محدد")} ·{" "}
                     {t("Deadline", "الموعد")}:{" "}
                     {a.due || t("Not specified", "غير محدد")}
                   </p>
+                  <Flags flags={flags} item="action" index={i} lang={lang} />
                 </div>
               ))}
               <Button

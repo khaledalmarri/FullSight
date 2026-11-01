@@ -81,6 +81,14 @@ class Settings(BaseSettings):
     asr_context_prompt: bool = True
     """Feed settled text back as decoding context. Helps terminology; can bias
     the decoder toward the prompt's language, so it is an ablation knob."""
+    asr_term_prompt: bool = False
+    """Prompt Whisper with the meeting's vocabulary: glossary, agenda titles and
+    names/acronyms mined from the documents (asr/terms.py). Off by default so
+    the measured baseline is unchanged; it is an experiment until scored on
+    meetings that come with documents."""
+    asr_glossary_path: Path | None = DATA_DIR / "glossary.txt"
+    """Organisation terms, one per line, always placed first in the term prompt.
+    A missing file is simply skipped."""
     streaming_mode: Literal["auto", "agreement", "utterance"] = "auto"
     """'agreement' commits words two decodes agree on (needs word timings);
     'utterance' decodes each complete utterance once at a pause. 'auto' uses
@@ -113,6 +121,12 @@ class Settings(BaseSettings):
     retrieval_top_k: int = 6
     retrieval_min_score: float = 0.30
     """Below this the QA layer must answer "unavailable" rather than guess."""
+    retrieval_hybrid: bool = False
+    """Fuse BM25 keyword ranking with the dense ranking (retrieval/keyword.py).
+    Off until scripts/eval_retrieval.py shows it helps on real questions."""
+    retrieval_keyword_coverage: float = 0.6
+    """Share of the query's IDF weight a passage must match to be admitted on
+    keywords alone. Guards the "not in the sources" decline."""
 
     # ---------------- OCR ----------------
     ocr_enabled: bool = True

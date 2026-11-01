@@ -70,7 +70,7 @@ def _extract_pdf(path: Path, doc_id: str) -> tuple[list[Passage], int, list[int]
 
     with fitz.open(path) as pdf:
         for pno, page in enumerate(pdf, start=1):
-            text = page.get_text("text") or ""
+            text = _page_text(page)
             # A page with almost no extractable text is a scan, not an empty page.
             if len(text.strip()) < settings.ocr_min_chars_per_page and use_ocr:
                 ocr_text = _ocr_page(page)
@@ -86,6 +86,128 @@ def _extract_pdf(path: Path, doc_id: str) -> tuple[list[Passage], int, list[int]
                 units.append(u)
         page_count = pdf.page_count
     return units, page_count, ocr_pages
+
+
+# --------------------------------------------------------------------------- #
+# Arabic lines in PDFs
+#
+# A PDF stores glyphs, not sentences. Browsers and many PDF writers emit an
+# Arabic line as several runs in *visual* order, so plain extraction returns
+# "2026 أغسطس31 مارس إلى1": every number pulled to the wrong end of its
+# phrase. Ligatures add a second fault: lam-alef is often stored back to front
+# ("األولى" for "الأولى"). Both break exactly what the meeting tools rely on —
+# amounts, dates, names — so Arabic lines are rebuilt from glyph positions,
+# which are reliable whatever order the writer stored them in.
+# --------------------------------------------------------------------------- #
+
+_AR_CHAR = re.compile(r"[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]")
+_LTR_CHAR = re.compile(r"[A-Za-z0-9٠-٩۰-۹]")
+_LTR_JOINERS = set(".,:/-'_ ")
+"""Kept inside a left-to-right run when they sit between two LTR characters:
+"1,240", "8.9", "15/10", "Full Sight". Anything else (%, brackets, Arabic
+punctuation) takes the direction of the surrounding Arabic."""
+
+
+def _page_text(page) -> str:  # noqa: ANN001
+    """Page text with Arabic lines in logical order.
+
+    Pages without Arabic go through PyMuPDF's own text output unchanged.
+    """
+    text = page.get_text("text") or ""
+    if not _AR_CHAR.search(text):
+        return text
+    lines: list[str] = []
+    for block in page.get_text("rawdict").get("blocks", []):
+        for line in block.get("lines", []):
+            chars = [c for span in line.get("spans", []) for c in span.get("chars", [])]
+            lines.append(_line_text(chars))
+    return "\n".join(lines)
+
+
+def _glyph_clusters(chars: list[dict]) -> list[tuple[float, str]]:
+    """Group characters into (x, text) units that move together.
+
+    A combining vowel mark belongs to the character before it. A zero-width
+    letter whose next glyph ends where it sits is half of a ligature written
+    back to front (lam-alef stored as "أ" then "ل"): the pair becomes one unit
+    in logical order.
+    """
+    import unicodedata
+
+    out: list[list] = []
+    i = 0
+    while i < len(chars):
+        c = chars[i]
+        ch = c["c"]
+        x0, x1 = c["bbox"][0], c["bbox"][2]
+        nxt = chars[i + 1] if i + 1 < len(chars) else None
+        if unicodedata.category(ch) == "Mn" and out:
+            out[-1][1] += ch
+        elif (x1 - x0 < 0.05 and nxt is not None and not ch.isspace()
+              and abs(nxt["bbox"][2] - x0) < 0.6):
+            out.append([nxt["bbox"][0], nxt["c"] + ch])
+            i += 1
+        else:
+            out.append([x0, ch])
+        i += 1
+    return [(x, t) for x, t in out]
+
+
+def _reverse_runs(text: str, is_run_char, joiners: set[str]) -> str:
+    """Reverse each maximal run of `is_run_char` characters, letting `joiners`
+    continue a run only when another run character follows."""
+    out: list[str] = []
+    i, n = 0, len(text)
+    while i < n:
+        if not is_run_char(text[i]):
+            out.append(text[i])
+            i += 1
+            continue
+        j = i
+        while j + 1 < n and (is_run_char(text[j + 1]) or (
+                text[j + 1] in joiners and j + 2 < n and is_run_char(text[j + 2]))):
+            j += 1
+        out.append(text[i:j + 1][::-1])
+        i = j + 1
+    return "".join(out)
+
+
+def _line_text(chars: list[dict]) -> str:
+    """One PDF line in reading order, from its glyphs' positions."""
+    import unicodedata
+
+    raw = "".join(c["c"] for c in chars)
+    if not _AR_CHAR.search(raw):
+        return raw
+    clusters = _glyph_clusters(chars)
+    order = sorted(range(len(clusters)), key=lambda k: (clusters[k][0], k))
+    visual = [clusters[k][1] for k in order]          # left to right on the page
+
+    arabic = len(_AR_CHAR.findall(raw))
+    latin = len(re.findall(r"[A-Za-z]", raw))
+    if arabic >= latin:
+        # Right-to-left line: read the glyphs right to left, then turn numbers
+        # and Latin words, which are always laid out left to right, back round.
+        text = _reverse_runs("".join(reversed(visual)),
+                             lambda ch: bool(_LTR_CHAR.match(ch)), _LTR_JOINERS)
+    else:
+        # A mainly English line quoting Arabic: only the Arabic runs are mirrored.
+        # Clusters are reversed as units so ligatures keep their inner order.
+        units = visual
+        text, i = "", 0
+        while i < len(units):
+            if _AR_CHAR.search(units[i]):
+                j = i
+                while j + 1 < len(units) and (_AR_CHAR.search(units[j + 1]) or (
+                        units[j + 1].isspace() and j + 2 < len(units) and _AR_CHAR.search(units[j + 2]))):
+                    j += 1
+                text += "".join(reversed(units[i:j + 1]))
+                i = j + 1
+            else:
+                text += units[i]
+                i += 1
+    # Presentation-form glyphs (U+FB50–FEFF) back to plain letters.
+    return unicodedata.normalize("NFKC", text) if re.search(r"[ﭐ-﻿]", text) else text
 
 
 def _ocr_page(page) -> str:  # noqa: ANN001

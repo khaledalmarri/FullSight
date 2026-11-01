@@ -164,13 +164,16 @@ export const api = {
       json({ is_host: isHost }),
     ),
 
-  uploadDocuments: (id: string, files: FileList | File[]) => {
+  /** `role`: "main" is shown to everyone in the room (one file); "supporting"
+   *  is read by the AI for questions. Omitted, the first document becomes main. */
+  uploadDocuments: (id: string, files: FileList | File[], role?: "main" | "supporting") => {
     const form = new FormData();
     for (const f of Array.from(files)) form.append("files", f);
+    const query = role ? `?role=${role}` : "";
     return request<{
       documents: MeetingDetail["documents"];
       indexed_passages: number;
-    }>(`/api/sessions/${id}/documents`, { method: "POST", body: form });
+    }>(`/api/sessions/${id}/documents${query}`, { method: "POST", body: form });
   },
 
   buildAgenda: (id: string, nItems = 5) =>
@@ -245,6 +248,11 @@ export const api = {
     request<unknown>(
       `/api/sessions/${id}/documents/${encodeURIComponent(filename)}/main`,
       { method: "PUT" },
+    ),
+  setDocumentRole: (id: string, filename: string, role: "main" | "supporting") =>
+    request<unknown>(
+      `/api/sessions/${id}/documents/${encodeURIComponent(filename)}/role`,
+      { method: "PUT", body: JSON.stringify({ role }) },
     ),
   removeDocument: (id: string, filename: string) =>
     request<unknown>(

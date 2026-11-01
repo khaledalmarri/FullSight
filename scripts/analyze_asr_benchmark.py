@@ -25,7 +25,10 @@ from full_sight.eval.metrics import normalise_for_scoring  # noqa: E402
 
 TURBO = "whisper-large-v3-turbo-float16"
 TURBO_CLEAN = "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16"
-RUNS = ("original-float32", "adapted-float32", "original-float16", "adapted-float16", TURBO, TURBO_CLEAN)
+COHERE = "cohere-ar-float16"
+COHERE_AR = "cohere-arabic-ar-float16"
+RUNS = ("original-float32", "adapted-float32", "original-float16", "adapted-float16", TURBO, TURBO_CLEAN,
+        COHERE, COHERE_AR)
 COMPARISONS = (
     ("adapted-float32", "original-float32", "adaptation effect, float32 (as in 64-clip sample)"),
     ("adapted-float16", "original-float16", "adaptation effect, float16 (deployed precision)"),
@@ -34,6 +37,10 @@ COMPARISONS = (
     (TURBO_CLEAN, TURBO, "adaptation effect, Large-v3 Turbo (decoder, joined clean clips)"),
     (TURBO_CLEAN, "adapted-float16", "adapted Turbo vs adapted Small"),
     (TURBO, "adapted-float16", "unadapted Turbo vs adapted Small"),
+    (COHERE_AR, TURBO, "Cohere Transcribe Arabic vs unadapted Turbo"),
+    (COHERE_AR, TURBO_CLEAN, "Cohere Transcribe Arabic vs adapted Turbo"),
+    (COHERE_AR, COHERE, "Cohere Arabic model vs general Cohere model"),
+    (COHERE, TURBO, "general Cohere vs unadapted Turbo"),
 )
 ARABIC = re.compile(r"[؀-ۿ]")
 LATIN = re.compile(r"[a-z]")

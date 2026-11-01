@@ -186,7 +186,10 @@ def _restore(row: MeetingRow, session_factory, record=None):  # noqa: ANN001
                         id=f"legacy_{i}", start=start, end=start, text=match[4],
                         speaker=match[3], is_final=True,
                     ))
-    if not session.main_document and session.documents:
+    # Records saved before document roles existed always had a main document.
+    # A stored null is deliberate: every document is supporting.
+    legacy = not content or "main_document" not in content
+    if legacy and not session.main_document and session.documents:
         session.main_document = session.documents[0].filename
     session._index_ready = False
     return session
@@ -200,6 +203,8 @@ def _summary_from_dict(data: dict):  # noqa: ANN001
         topics_en=list(data.get("topics_en", [])),
         decisions_ar=list(data.get("decisions_ar", [])),
         decisions_en=list(data.get("decisions_en", [])),
+        decision_citations=[list(c) for c in data.get("decision_citations", [])],
+        flags=list(data.get("flags", [])),
         actions=[
             ActionItem(
                 description_ar=a.get("description_ar", ""),

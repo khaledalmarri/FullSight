@@ -112,9 +112,15 @@ topic, never a decision.
 - Action items: only tasks stated in the transcript. Set "owner" only if the \
 transcript names the person responsible; otherwise leave it null. Never infer an \
 owner from who was speaking.
-- Every entry cites the transcript timestamps it rests on.
+- Include every task the meeting said must be done, even when nobody was named \
+or no date was set ("someone needs to follow this up"). Record it with owner and \
+due null; an unassigned task is still an action item.
+- Every decision and action cites the transcript timestamps it rests on, \
+copied exactly from the [mm:ss] marks.
+- Copy every number, amount, date and name exactly as it was said. Never \
+round, convert or recompute a figure.
 - Write everything in both Modern Standard Arabic and English, saying the same \
-thing in each.
+thing in each, with the same numbers.
 - Omit what was not said. A short accurate record beats a full invented one.
 - Output JSON only, with no commentary and no code fence."""
 
@@ -124,7 +130,7 @@ Transcript:
 
 Respond as JSON:
 {{"topics_ar": ["..."], "topics_en": ["..."],
-  "decisions_ar": ["..."], "decisions_en": ["..."],
+  "decisions": [{{"text_ar": "...", "text_en": "...", "citations": ["mm:ss"]}}],
   "actions": [{{"description_ar": "...", "description_en": "...",
                "owner": null, "due": null, "citations": ["mm:ss"]}}]}}"""
 

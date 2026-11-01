@@ -175,7 +175,12 @@ class MeetingSummary:
     topics_en: list[str] = field(default_factory=list)
     decisions_ar: list[str] = field(default_factory=list)
     decisions_en: list[str] = field(default_factory=list)
+    decision_citations: list[list[str]] = field(default_factory=list)
+    """Transcript timestamps per decision, parallel to decisions_en/_ar."""
     actions: list[ActionItem] = field(default_factory=list)
+    flags: list[dict] = field(default_factory=list)
+    """Reviewer warnings from llm.verify: numbers not found in the cited speech,
+    citations to no segment, Arabic/English disagreement. Advisory, never a gate."""
     approved: bool = False
     """TTS only runs on approved text (proposal §2: "the user reviews them")."""
     audio_ar: str | None = None

@@ -7,6 +7,7 @@ honest empty/unavailable result rather than raising into the meeting UI.
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import replace
 
 from ..config import settings
@@ -35,6 +36,7 @@ from .prompts import (
     TRANSLATE_SYSTEM,
     TRANSLATE_USER,
 )
+from .verify import verify_summary
 
 log = logging.getLogger(__name__)
 
@@ -55,6 +57,29 @@ def _render_passages(passages: list[Passage], max_chars: int = 900) -> str:
     return "\n\n".join(lines)
 
 
+_CITATION_WRAPPER = re.compile(r"^(?:passage|evidence|id|source)?\s*#?\s*", re.I)
+
+
+def _citation_key(raw) -> str:  # noqa: ANN001
+    """A model-emitted citation reduced to the id it names.
+
+    Models copy the template's "<passage id>" literally ("<1>") or decorate the
+    id ("[3]", "passage 2", "#4"). Dropping those as unresolvable silently turned
+    correct answers into "not available".
+    """
+    key = str(raw).strip().strip("[]<>()\"' ")
+    return _CITATION_WRAPPER.sub("", key).strip()
+
+
+def _location_key(text: str) -> str:
+    """"brief.pdf (p. 4)", "brief.pdf, p. 4" and "brief.pdf p.4" compare equal.
+
+    Some models cite a passage by the source and locator shown in its header
+    instead of by its label. That still names exactly one retrieved passage.
+    """
+    return re.sub(r"[^0-9a-z\u0600-\u06ff]+", "", text.lower())
+
+
 def _resolve_citations(ids: list, store: PassageStore | None) -> list[str]:
     """Turn model-emitted ids into human citations, dropping invented ones.
 
@@ -63,7 +88,7 @@ def _resolve_citations(ids: list, store: PassageStore | None) -> list[str]:
     """
     out: list[str] = []
     for cid in as_list(ids):
-        cid = str(cid).strip().strip("[]")
+        cid = _citation_key(cid)
         if not cid:
             continue
         if store is not None:
@@ -293,10 +318,12 @@ def answer_question(
 
     available = bool(data.get("available", False))
     text = str(data.get("answer") or "").strip()
+    by_location = {_location_key(h.passage.citation()): h.passage for h in hits}
     citations = list(dict.fromkeys(
-        evidence_ids[key].citation()
+        passage.citation()
         for cid in as_list(data.get("citations"))
-        if (key := str(cid).strip().strip("[]")) in evidence_ids
+        if (passage := evidence_ids.get(_citation_key(cid))
+            or by_location.get(_location_key(str(cid)))) is not None
     ))
 
     # An "available" answer with no resolvable citation is unsupported; the
@@ -347,54 +374,146 @@ def _render_transcript(segments: list[TranscriptSegment], max_chars: int = 14_00
     return body[:head] + "\n[… middle of the meeting omitted for length …]\n" + body[-tail:]
 
 
-def summarise_meeting(segments: list[TranscriptSegment]) -> MeetingSummary:
-    """Draft bilingual topics, decisions and action items for human review."""
-    if not segments:
-        return MeetingSummary()
+SUMMARY_CHUNK_CHARS = 12_000
+"""Transcript characters per summarisation call. Below the old 14k cut-off so
+the prompt, transcript and a 2,000-token reply fit Qwen's context together."""
 
-    llm = load_llm()
-    raw = llm.chat(
+
+def _transcript_chunks(segments: list[TranscriptSegment], max_chars: int) -> list[list[TranscriptSegment]]:
+    """Consecutive runs of segments, each rendering to at most `max_chars`.
+
+    Boundaries fall between segments, so every [mm:ss] mark stays the real one
+    and citations from any chunk resolve against the whole transcript.
+    """
+    chunks: list[list[TranscriptSegment]] = []
+    current: list[TranscriptSegment] = []
+    size = 0
+    for seg in segments:
+        if not seg.text.strip():
+            continue
+        line = len(seg.text) + 24
+        if current and size + line > max_chars:
+            chunks.append(current)
+            current, size = [], 0
+        current.append(seg)
+        size += line
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def _norm_key(text: str) -> str:
+    return " ".join(text.lower().split())
+
+
+def _summarise_chunk(segments: list[TranscriptSegment], part: int, parts: int) -> dict:
+    transcript = _render_transcript(segments, max_chars=SUMMARY_CHUNK_CHARS + 2_000)
+    if parts > 1:
+        transcript = (f"[Part {part} of {parts} of the meeting. Record only what is "
+                      f"in this part.]\n{transcript}")
+    raw = load_llm().chat(
         [
             {"role": "system", "content": SUMMARY_SYSTEM},
-            {"role": "user", "content": SUMMARY_USER.format(
-                transcript=_render_transcript(segments))},
+            {"role": "user", "content": SUMMARY_USER.format(transcript=transcript)},
         ],
         max_tokens=2000,
     )
     try:
         data = extract_json(raw)
     except ValueError:
-        log.warning("summary: unparseable model output")
-        return MeetingSummary()
-    if not isinstance(data, dict):
+        log.warning("summary: unparseable model output (part %d/%d)", part, parts)
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def summarise_meeting(
+    segments: list[TranscriptSegment],
+    chunk_chars: int = SUMMARY_CHUNK_CHARS,
+) -> MeetingSummary:
+    """Draft bilingual topics, decisions and action items for human review.
+
+    A long meeting is summarised in consecutive parts and the parts are
+    concatenated, not re-summarised: a merge pass would be one more chance to
+    drop a citation or alter a figure. Repeated entries are dropped by text.
+    """
+    if not segments:
         return MeetingSummary()
 
-    def strings(key: str) -> list[str]:
+    chunks = _transcript_chunks(segments, chunk_chars)
+    summary = MeetingSummary()
+    seen: dict[str, set[str]] = {"topic": set(), "decision": set(), "action": set()}
+
+    def strings(data: dict, key: str) -> list[str]:
         return [str(x).strip() for x in as_list(data.get(key)) if str(x).strip()]
 
-    actions: list[ActionItem] = []
-    for a in as_list(data.get("actions")):
-        if not isinstance(a, dict):
+    for part, chunk in enumerate(chunks, 1):
+        data = _summarise_chunk(chunk, part, len(chunks))
+        if not data:
             continue
-        desc_ar = str(a.get("description_ar") or "").strip()
-        desc_en = str(a.get("description_en") or "").strip()
-        if not (desc_ar or desc_en):
-            continue
-        owner = a.get("owner")
-        owner = str(owner).strip() if owner not in (None, "", "null", "unknown") else None
-        due = a.get("due")
-        actions.append(ActionItem(
-            description_ar=desc_ar,
-            description_en=desc_en,
-            owner=owner,
-            due=str(due).strip() if due not in (None, "", "null") else None,
-            citations=[str(c) for c in as_list(a.get("citations"))],
-        ))
 
-    return MeetingSummary(
-        topics_ar=strings("topics_ar"),
-        topics_en=strings("topics_en"),
-        decisions_ar=strings("decisions_ar"),
-        decisions_en=strings("decisions_en"),
-        actions=actions,
-    )
+        topics_en, topics_ar = strings(data, "topics_en"), strings(data, "topics_ar")
+        for i in range(max(len(topics_en), len(topics_ar))):
+            en = topics_en[i] if i < len(topics_en) else ""
+            ar = topics_ar[i] if i < len(topics_ar) else ""
+            key = _norm_key(en or ar)
+            if key in seen["topic"]:
+                continue
+            seen["topic"].add(key)
+            if en:
+                summary.topics_en.append(en)
+            if ar:
+                summary.topics_ar.append(ar)
+
+        for en, ar, cites in _decisions(data):
+            key = _norm_key(en or ar)
+            if key in seen["decision"]:
+                continue
+            seen["decision"].add(key)
+            summary.decisions_en.append(en)
+            summary.decisions_ar.append(ar)
+            summary.decision_citations.append(cites)
+
+        for a in as_list(data.get("actions")):
+            if not isinstance(a, dict):
+                continue
+            desc_ar = str(a.get("description_ar") or "").strip()
+            desc_en = str(a.get("description_en") or "").strip()
+            if not (desc_ar or desc_en):
+                continue
+            key = _norm_key(desc_en or desc_ar)
+            if key in seen["action"]:
+                continue
+            seen["action"].add(key)
+            owner = a.get("owner")
+            owner = str(owner).strip() if owner not in (None, "", "null", "unknown") else None
+            due = a.get("due")
+            summary.actions.append(ActionItem(
+                description_ar=desc_ar,
+                description_en=desc_en,
+                owner=owner,
+                due=str(due).strip() if due not in (None, "", "null") else None,
+                citations=[str(c) for c in as_list(a.get("citations"))],
+            ))
+
+    summary.flags = verify_summary(summary, segments)
+    return summary
+
+
+def _decisions(data: dict) -> list[tuple[str, str, list[str]]]:
+    """Decisions as (en, ar, citations), from the cited object form or the
+    older parallel string lists a model may still fall back to."""
+    out: list[tuple[str, str, list[str]]] = []
+    for d in as_list(data.get("decisions")):
+        if isinstance(d, dict):
+            en = str(d.get("text_en") or "").strip()
+            ar = str(d.get("text_ar") or "").strip()
+            if en or ar:
+                out.append((en, ar, [str(c) for c in as_list(d.get("citations"))]))
+    if out:
+        return out
+    en_list = [str(x).strip() for x in as_list(data.get("decisions_en")) if str(x).strip()]
+    ar_list = [str(x).strip() for x in as_list(data.get("decisions_ar")) if str(x).strip()]
+    for i in range(max(len(en_list), len(ar_list))):
+        out.append((en_list[i] if i < len(en_list) else "",
+                    ar_list[i] if i < len(ar_list) else "", []))
+    return out

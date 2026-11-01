@@ -28,7 +28,12 @@ from full_sight.eval.dataset import load_manifest  # noqa: E402
 from full_sight.eval.metrics import cer, wer  # noqa: E402
 
 DEV = ["ThinkWithHessa_1", "ThinkWithHessa_2", "ThinkWithHessa_3"]
-MODELS = {"adapted": str(ROOT / "models/whisper-small-mixat"), "large-v3": "openai/whisper-large-v3"}
+MODELS = {
+    "adapted": str(ROOT / "models/whisper-small-mixat"),
+    "large-v3": "openai/whisper-large-v3",
+    # The checkpoint .env currently runs live; this measures it on the live path.
+    "turbo-adapted": str(ROOT / "models/whisper-large-v3-turbo-mixat-decoder-joined-clean"),
+}
 SR = 16000
 
 

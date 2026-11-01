@@ -1,0 +1,18 @@
+{
+  "model": "CohereLabs/cohere-transcribe-03-2026",
+  "condition": "cohere-ar",
+  "dtype": "float16",
+  "device": "mps",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "language": "ar",
+    "punctuation": false
+  },
+  "load_seconds_last_session": 9.058641541996622,
+  "peak_mps_driver_bytes_last_session": 4910022656,
+  "peak_process_rss_bytes_last_session": 8853061632,
+  "torch": "2.14.0",
+  "clips_in_manifest_test": 1584
+}

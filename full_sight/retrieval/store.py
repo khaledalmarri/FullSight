@@ -22,6 +22,11 @@ from ..config import settings
 from ..model_cache import local_model_path
 from ..types import Passage, RetrievedPassage
 from .chunking import chunk_units
+from .keyword import KeywordIndex
+
+RRF_K = 60
+"""Reciprocal-rank-fusion constant; 60 is the value from Cormack et al. (2009)
+and the usual default. Larger values flatten the advantage of top ranks."""
 
 
 @lru_cache(maxsize=2)
@@ -56,6 +61,8 @@ class PassageStore:
         self._passages: list[Passage] = []
         self._matrix: np.ndarray | None = None
         self._by_id: dict[str, Passage] = {}
+        self._keywords: KeywordIndex | None = None
+        """Built lazily on the first hybrid search, rebuilt after any change."""
         self._lock = threading.RLock()
 
     # -- e5 requires these prefixes; omitting them measurably degrades recall --
@@ -96,6 +103,7 @@ class PassageStore:
             self._passages.extend(new)
             for c in new:
                 self._by_id[c.id] = c
+            self._keywords = None
             return len(new)
 
     def add_transcript_segment(self, segment) -> int:  # noqa: ANN001
@@ -117,17 +125,25 @@ class PassageStore:
         top_k: int | None = None,
         min_score: float | None = None,
         kinds: tuple[str, ...] | None = None,
+        hybrid: bool | None = None,
     ) -> list[RetrievedPassage]:
         top_k = top_k or settings.retrieval_top_k
         min_score = settings.retrieval_min_score if min_score is None else min_score
+        hybrid = settings.retrieval_hybrid if hybrid is None else hybrid
 
         with self._lock:
             if self._matrix is None or not self._passages:
                 return []
             matrix, passages = self._matrix, list(self._passages)
+            if hybrid and self._keywords is None:
+                self._keywords = KeywordIndex([p.text for p in passages])
+            keywords = self._keywords
 
         qv = self._encode([self._query_text(query)])[0]
         scores = matrix @ qv
+
+        if hybrid and keywords is not None and keywords.size == len(passages):
+            return self._fuse(query, scores, passages, keywords, top_k, min_score, kinds)
 
         idx = np.argsort(-scores)
         out: list[RetrievedPassage] = []
@@ -142,6 +158,39 @@ class PassageStore:
                 break
             out.append(RetrievedPassage(passage=p, score=s))
         return out
+
+    @staticmethod
+    def _fuse(
+        query: str,
+        scores: np.ndarray,
+        passages: list[Passage],
+        keywords: KeywordIndex,
+        top_k: int,
+        min_score: float,
+        kinds: tuple[str, ...] | None,
+    ) -> list[RetrievedPassage]:
+        """Reciprocal-rank fusion of dense and keyword rankings.
+
+        Embeddings blur exact strings — a project code, an amount, an Arabic
+        name — that keyword matching catches. Admission keeps the decline path
+        honest: a passage enters on the dense side only above `min_score`, and on
+        the keyword side only if it matches most of the query's rare terms
+        (KeywordIndex.coverage), so a question about something absent still
+        retrieves nothing. The reported score stays the cosine similarity.
+        """
+        allowed = [i for i, p in enumerate(passages) if not kinds or p.kind in kinds]
+        dense = [i for i in sorted(allowed, key=lambda i: -scores[i]) if scores[i] >= min_score]
+        bm25 = keywords.scores(query)
+        lexical = [
+            i for i in sorted(allowed, key=lambda i: -bm25[i])
+            if bm25[i] > 0 and keywords.coverage(query, i) >= settings.retrieval_keyword_coverage
+        ]
+        fused: dict[int, float] = {}
+        for ranking in (dense, lexical):
+            for rank, i in enumerate(ranking):
+                fused[i] = fused.get(i, 0.0) + 1.0 / (RRF_K + rank + 1)
+        order = sorted(fused, key=lambda i: -fused[i])[:top_k]
+        return [RetrievedPassage(passage=passages[i], score=float(scores[i])) for i in order]
 
     # ---------------- persistence ----------------
 
@@ -198,6 +247,7 @@ class PassageStore:
         store._passages = passages
         store._matrix = matrix.astype(np.float32)
         store._by_id = {p.id: p for p in passages}
+        store._keywords = None
         return store
 
     def clear(self) -> None:
@@ -205,3 +255,4 @@ class PassageStore:
             self._passages.clear()
             self._by_id.clear()
             self._matrix = None
+            self._keywords = None

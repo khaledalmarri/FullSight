@@ -182,7 +182,21 @@ function Room() {
 
   const host = !!meeting && meeting.organizer === user?.account;
   const shared = meeting?.presentation.filename ? meeting.presentation : null;
-  const selected = following ? (shared ?? browse) : browse;
+  const mainDoc = meeting?.documents.find((d) => d.role === "main")?.filename ?? null;
+  const supportingDocs = meeting?.documents.filter((d) => d.role !== "main") ?? [];
+  // Until the organizer presents something, everyone sees the main document.
+  const fallback = mainDoc ? { filename: mainDoc, page: 1 } : null;
+  const selected = following ? (shared ?? browse ?? fallback) : browse;
+
+  // The organizer entering an unpresented meeting puts the main document on
+  // everyone's screen, so participants are never left waiting on a blank room.
+  const autoPresented = useRef(false);
+  useEffect(() => {
+    if (!host || !mainDoc || shared || autoPresented.current) return;
+    if (!meeting || ["ended", "cancelled"].includes(meeting.state)) return;
+    autoPresented.current = true;
+    api.present(id, mainDoc, 1).then(refresh).catch(() => undefined);
+  }, [host, mainDoc, shared, meeting, id, refresh]);
 
   const changePage = (filename: string, page: number) => {
     setBrowse({ filename, page });
@@ -276,10 +290,24 @@ function Room() {
             onChange={(e) => e.target.value && changePage(e.target.value, 1)}
           >
             <option value="">{t("Choose a document", "اختر مستنداً")}</option>
-            {meeting?.documents.map((d) => (
-              <option key={d.filename}>{d.filename}</option>
-            ))}
+            {mainDoc && (
+              <optgroup label={t("Main document", "المستند الرئيسي")}>
+                <option value={mainDoc}>{mainDoc}</option>
+              </optgroup>
+            )}
+            {supportingDocs.length > 0 && (
+              <optgroup label={t("Supporting documents", "المستندات الداعمة")}>
+                {supportingDocs.map((d) => (
+                  <option key={d.filename} value={d.filename}>{d.filename}</option>
+                ))}
+              </optgroup>
+            )}
           </select>
+          {selectedFile && selectedFile !== mainDoc && (
+            <span className="rounded-full bg-amber-400/90 px-2 py-0.5 text-xs font-semibold text-black">
+              {t("Supporting", "داعم")}
+            </span>
+          )}
           <select
             aria-label={t("Caption language", "لغة التعليقات")}
             className="room-select"

@@ -48,11 +48,26 @@ export interface ActionItem {
   citations: string[];
 }
 
+export interface SummaryFlag {
+  item: "decision" | "action";
+  index: number;
+  language: "en" | "ar" | "both";
+  code:
+    | "number_not_in_transcript"
+    | "number_not_at_citation"
+    | "language_mismatch"
+    | "citation_not_found";
+  values: string[];
+  detail: string;
+}
+
 export interface MeetingSummary {
   topics_ar: string[];
   topics_en: string[];
   decisions_ar: string[];
   decisions_en: string[];
+  decision_citations?: string[][];
+  flags?: SummaryFlag[];
   actions: ActionItem[];
   approved: boolean;
   audio_ar: string | null;

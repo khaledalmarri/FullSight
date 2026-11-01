@@ -1,0 +1,18 @@
+{
+  "model": "CohereLabs/cohere-transcribe-arabic-07-2026",
+  "condition": "cohere-arabic-ar",
+  "dtype": "float16",
+  "device": "mps",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "language": "ar",
+    "punctuation": false
+  },
+  "load_seconds_last_session": 8.119847666996066,
+  "peak_mps_driver_bytes_last_session": 4910022656,
+  "peak_process_rss_bytes_last_session": 8849489920,
+  "torch": "2.14.0",
+  "clips_in_manifest_test": 1584
+}

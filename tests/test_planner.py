@@ -261,3 +261,67 @@ def test_main_document_changes_require_agenda_review(api_client, scheduled):
     s.agenda_status = "approved"
     assert api_client.put(f"/api/sessions/{scheduled}/documents/support.txt/main").status_code == 200
     assert s.main_document == "support.txt" and s.agenda_status == "needs_review"
+
+
+def _add(client, sid, name, role=None, text=b"Some source text for the meeting."):
+    url = f"/api/sessions/{sid}/documents" + (f"?role={role}" if role else "")
+    return client.post(url, files={"files": (name, text, "text/plain")})
+
+
+def test_supporting_upload_never_becomes_the_shared_document(api_client, scheduled):
+    # Documents meant only for the AI must not land on everyone's screen.
+    res = _add(api_client, scheduled, "background.txt", role="supporting")
+    assert res.status_code == 200 and res.json()["documents"][0]["role"] == "supporting"
+    s = meeting.manager.get(scheduled)
+    assert s.main_document is None
+    _add(api_client, scheduled, "deck.txt", role="main")
+    assert s.main_document == "deck.txt"
+    roles = {d["filename"]: d["role"] for d in s.document_list()}
+    assert roles == {"background.txt": "supporting", "deck.txt": "main"}
+
+
+def test_only_one_main_document_per_upload(api_client, scheduled):
+    res = api_client.post(f"/api/sessions/{scheduled}/documents?role=main", files=[
+        ("files", ("a.txt", b"First document text", "text/plain")),
+        ("files", ("b.txt", b"Second document text", "text/plain"))])
+    assert res.status_code == 400
+    assert api_client.post(f"/api/sessions/{scheduled}/documents?role=lead",
+                           files={"files": ("a.txt", b"text", "text/plain")}).status_code == 400
+
+
+def test_role_can_change_both_ways_and_requires_agenda_review(api_client, scheduled):
+    _add(api_client, scheduled, "deck.txt", role="main")
+    _add(api_client, scheduled, "notes.txt", role="supporting")
+    s = meeting.manager.get(scheduled)
+    s.agenda = [AgendaItem("a", "خطة", "Plan")]
+    s.agenda_status = "approved"
+    url = f"/api/sessions/{scheduled}/documents"
+    assert api_client.put(f"{url}/notes.txt/role", json={"role": "main"}).status_code == 200
+    assert s.main_document == "notes.txt" and s.agenda_status == "needs_review"
+    assert api_client.put(f"{url}/notes.txt/role", json={"role": "supporting"}).status_code == 200
+    assert s.main_document is None
+    assert api_client.put(f"{url}/notes.txt/role", json={"role": "boss"}).status_code == 400
+
+
+def test_removing_the_main_document_does_not_promote_a_supporting_one(api_client, scheduled):
+    _add(api_client, scheduled, "deck.txt", role="main")
+    _add(api_client, scheduled, "notes.txt", role="supporting")
+    api_client.delete(f"/api/sessions/{scheduled}/documents/deck.txt")
+    assert meeting.manager.get(scheduled).main_document is None
+
+
+def test_participants_cannot_change_document_roles(member_client, api_client, scheduled):
+    _add(api_client, scheduled, "deck.txt", role="main")
+    res = member_client.put(f"/api/sessions/{scheduled}/documents/deck.txt/role", json={"role": "supporting"})
+    assert res.status_code in (403, 404)
+
+
+def test_no_main_document_survives_a_restart(api_client, scheduled):
+    from full_sight.session import persistence
+
+    _add(api_client, scheduled, "notes.txt", role="supporting")
+    s = meeting.manager.get(scheduled)
+    persistence.save_meeting(s)
+    restored = next(m for m in persistence.load_meetings(lambda **kw: meeting.MeetingSession(**kw))
+                    if m.id == scheduled)
+    assert restored.main_document is None

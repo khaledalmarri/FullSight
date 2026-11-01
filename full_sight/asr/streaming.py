@@ -135,6 +135,8 @@ class StreamingTranscriber:
     ) -> None:
         self.asr = asr or load_asr()
         self.on_update = on_update
+        self.terms: str | None = None
+        """Meeting vocabulary (asr/terms.py), used when asr_term_prompt is on."""
 
         self._buffer = np.zeros(0, dtype=np.float32)
         self._buffer_start = 0.0
@@ -314,7 +316,7 @@ class StreamingTranscriber:
     def _provisional(self) -> CaptionUpdate | None:
         with self._lock:
             buffer, audio_time, start = self._buffer.copy(), self._audio_time, self._buffer_start
-        result = self.asr.transcribe(buffer)
+        result = self.asr.transcribe(buffer, initial_prompt=self._utterance_prompt())
         text = normalise_whitespace(" ".join(
             (s.get("text") or "").strip() for s in result.segments if not self._is_hallucination(s)))
         if text == self._partial:
@@ -345,7 +347,7 @@ class StreamingTranscriber:
                 return CaptionUpdate(final=[], partial="", audio_time=audio_time)
             return None
 
-        result = self.asr.transcribe(audio)
+        result = self.asr.transcribe(audio, initial_prompt=self._utterance_prompt())
         text = normalise_whitespace(" ".join(
             (s.get("text") or "").strip() for s in result.segments if not self._is_hallucination(s)))
         self._partial = ""
@@ -406,10 +408,20 @@ class StreamingTranscriber:
         decoder toward English — so it is switchable
         (`FULL_SIGHT_ASR_CONTEXT_PROMPT=false`) and is a useful ablation.
         """
-        if not settings.asr_context_prompt or not self.segments:
-            return None
-        tail = " ".join(s.text for s in self.segments[-2:]).strip()
-        return tail[-200:] or None
+        terms = self.terms if settings.asr_term_prompt else None
+        tail = ""
+        if settings.asr_context_prompt and self.segments:
+            tail = " ".join(s.text for s in self.segments[-2:]).strip()
+        if not terms:
+            return tail[-200:] or None
+        # Vocabulary first, then the most recent speech: Whisper weighs the end
+        # of its prompt most, and continuity matters more than any single term.
+        return f"{terms}. {tail[-100:]}".strip() if tail else terms
+
+    def _utterance_prompt(self) -> str | None:
+        """Utterance mode decoded without a prompt before term prompting existed;
+        it stays that way unless the experiment is switched on."""
+        return self._context_prompt() if settings.asr_term_prompt else None
 
     def _decode_tick(self, buffer: np.ndarray) -> CaptionUpdate | None:
         with self._lock:

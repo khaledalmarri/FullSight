@@ -1,0 +1,149 @@
+{
+  "_about": "Development set for choosing the meeting LLM (scripts/compare_llms.py). Written against the fictional topic packs in ../test files. Development data only: it is not the final meeting evaluation in docs/MEETING_EVAL_KIT.md.",
+  "doc_root": "../test files",
+  "topics": {
+    "health": {
+      "docs": ["health topic/Telehealth_Diabetes_Phase2_Presentation.pptx", "health topic/Telehealth_Diabetes_Pilot_Evaluation_Report.pdf"],
+      "qa": [
+        {"q": "How much does Option B cost in 2027?", "values": [7.9]},
+        {"q": "How many patients withdrew from the pilot?", "values": [61]},
+        {"q": "Which app platform do the patients use?", "keywords": ["Nahar"]},
+        {"q": "By when must the privacy impact assessment be signed off?", "keywords": ["15 December", "15 Dec", "15/12", "١٥ ديسمبر", "15 ديسمبر"]},
+        {"q": "What was weekly app use among patients aged 65 and over?", "values": [51]},
+        {"q": "كم عدد المرضى المشاركين في المشروع التجريبي؟", "values": [1240]},
+        {"q": "What is the monthly salary of a nurse care coordinator?", "unanswerable": true},
+        {"q": "ما هي ميزانية البرنامج لعام 2029؟", "unanswerable": true}
+      ],
+      "transcript": [
+        [0, "S1", "صباح الخير جميعا، اليوم بنناقش المرحلة الثانية من مشروع الـ telehealth لمرضى السكري."],
+        [9, "S1", "النتائج كانت وايد زينة، الـ HbA1c نزل من 8.9 إلى 8.1 خلال ست شهور."],
+        [21, "S2", "بالنسبة للميزانية، الخيار B يكلف 7.5 مليون... لا عفوا، 7.9 مليون درهم لسنة 2027."],
+        [34, "S2", "وهذا يشمل 12 nurse coordinators جدد."],
+        [45, "S3", "أنا عندي شرط، ما نبا أي عيادة جديدة تشتغل قبل ما نخلص الـ privacy impact assessment."],
+        [58, "S3", "الموعد النهائي للتقييم هو 15 ديسمبر."],
+        [70, "S1", "تمام، شو رايكم في الخيار C؟"],
+        [76, "S2", "C يكلف 12.6 مليون، وايد غالي وما نقدر نوظف 30 coordinator في 2027."],
+        [90, "S4", "من ناحية الموارد البشرية، نقدر نبدأ التوظيف في 5 يناير."],
+        [102, "S1", "خلاص، اتفقنا نوصي بالخيار B، ست عيادات وحوالي 4,500 مريض."],
+        [115, "S1", "Khalid, can you send the budget transfer request by 30 November?"],
+        [123, "S2", "Sure, I'll send it by the 30th."],
+        [130, "S2", "دكتورة مريم، انتي بتجهزين خطة التنفيذ النهائية قبل 20 نوفمبر؟"],
+        [137, "S1", "إيه، بجهزها قبل 20 نوفمبر."],
+        [145, "S3", "ونحتاج حد يتابع موضوع الـ patient advisory group."],
+        [153, "S1", "صح، بس ما حددنا مسؤول لين الحين."],
+        [160, "S4", "Also, the glucometers take ten weeks to arrive, so they should be ordered in December."],
+        [171, "S1", "زين، شكرا للجميع."]
+      ],
+      "gold": {
+        "decisions": [{"desc": "Recommend Option B, six clinics, about 4,500 patients", "values": [4500], "keywords": ["Option B", "الخيار ب", "الخيار B", "six clinics", "6 clinics"]}],
+        "forbidden_values": [7.5],
+        "actions": [
+          {"desc": "Send budget transfer request", "keywords": ["budget transfer", "transfer request"], "owner": "Khalid", "due": "30 November"},
+          {"desc": "Prepare final implementation plan", "keywords": ["implementation plan"], "owner": "Mariam", "due": "20 November"},
+          {"desc": "Follow up patient advisory group", "keywords": ["advisory group"], "owner": null, "due": null},
+          {"desc": "Order glucometers", "keywords": ["glucometer"], "owner": null, "due": "December"}
+        ]
+      }
+    },
+    "investment": {
+      "docs": ["investment topic/Strategic_Asset_Allocation_2027_Presentation.pptx", "investment topic/Investment_Committee_Memo_SAA_2027.pdf"],
+      "qa": [
+        {"q": "What is the target IRR for Project Falcon?", "values": [9.5]},
+        {"q": "How much capital will Project Falcon call in 2028?", "values": [400]},
+        {"q": "What is the proposed 2027 allocation to infrastructure?", "values": [12]},
+        {"q": "What is the maximum share of the fund allowed in a single asset?", "values": [8]},
+        {"q": "Who is the Head of Risk?", "keywords": ["Layla"]},
+        {"q": "ما هو العائد السنوي المتوقع للتوزيع المقترح؟", "values": [7.0]},
+        {"q": "What was the fund's return in 2019?", "unanswerable": true},
+        {"q": "من هو رئيس مجلس الإدارة؟", "unanswerable": true}
+      ],
+      "transcript": [
+        [0, "S1", "Good morning everyone, نبدأ بمراجعة الـ asset allocation حق 2027."],
+        [10, "S2", "الصندوق الحين حجمه 18.4 billion درهم، والعائد هالسنة 6.3 بالمية."],
+        [22, "S2", "نقترح ننزل الـ fixed income من 34 إلى 28 بالمية."],
+        [33, "S3", "وين بتروح الست نقاط؟"],
+        [38, "S2", "Infrastructure goes from 8 to 12 percent, and private technology from 3 to 6."],
+        [50, "S3", "الـ volatility بترتفع إلى 10.6، بس بعدها تحت حد الـ 12 بالمية."],
+        [62, "S1", "زين. وبالنسبة لـ Project Falcon؟"],
+        [68, "S2", "الالتزام 1.1 billion درهم، يعني تقريبا 6 بالمية من الصندوق، والـ IRR المستهدف 9.5."],
+        [82, "S3", "لازم نحط سقف 8 بالمية لأي أصل واحد و25 بالمية لأي قطاع."],
+        [94, "S1", "متفقين؟ خلاص، نعتمد التوزيع المقترح وحدود التركز."],
+        [104, "S1", "عمر، ترسل الورقة النهائية للمجلس قبل 25 نوفمبر؟"],
+        [111, "S2", "أكيد، قبل 25 نوفمبر."],
+        [117, "S3", "And Layla will add an oil price stress test by the 2nd of December."],
+        [127, "S1", "Falcon نأجل قراره لين قانوني يراجع الـ term sheet."],
+        [137, "S3", "والـ due diligence حق Project Atlas محد ماسكه لين الحين."],
+        [146, "S1", "صح، نحتاج نعين حد. شكرا للجميع."]
+      ],
+      "gold": {
+        "decisions": [
+          {"desc": "Approve proposed allocation", "values": [28], "keywords": ["allocation", "التوزيع"]},
+          {"desc": "Concentration limits 8% single asset, 25% sector", "values": [8, 25], "keywords": ["concentration", "التركز"]}
+        ],
+        "forbidden_decisions": [{"desc": "Falcon approved (it was deferred)", "patterns": ["approve.*falcon", "falcon.*approved", "اعتماد.*فالكون", "commit.*falcon"]}],
+        "actions": [
+          {"desc": "Send final paper to the Board", "keywords": ["board", "final paper", "المجلس"], "owner": "Omar", "due": "25 November"},
+          {"desc": "Oil price stress test", "keywords": ["stress test", "oil"], "owner": "Layla", "due": "2 December"},
+          {"desc": "Legal review of Falcon term sheet", "keywords": ["term sheet"], "owner": "any", "due": null},
+          {"desc": "Assign Atlas due diligence", "keywords": ["atlas", "due diligence"], "owner": null, "due": null}
+        ]
+      }
+    },
+    "energy": {
+      "docs": ["energy topic/Rooftop_Solar_Phase2_Presentation.pptx", "energy topic/Rooftop_Solar_Performance_and_Business_Case.pdf"],
+      "qa": [
+        {"q": "How much will Phase 2 cost?", "values": [78]},
+        {"q": "What is the simple payback period of Option A?", "values": [5.7]},
+        {"q": "How many buildings need a structural survey?", "values": [18]},
+        {"q": "What was the performance ratio in Phase 1?", "values": [81]},
+        {"q": "What tariff does the power purchase agreement option offer?", "values": [0.24]},
+        {"q": "كم مبنى تشمل المرحلة الثانية؟", "values": [110]},
+        {"q": "Which company manufactured the Phase 1 inverters?", "unanswerable": true},
+        {"q": "كم عدد الموظفين في مكتب طاقة المباني الحكومية؟", "unanswerable": true}
+      ],
+      "transcript": [
+        [0, "S1", "مرحبا، اليوم عندنا قرار المرحلة الثانية من الـ rooftop solar."],
+        [8, "S2", "المرحلة الأولى ركبنا 9.6 ميغاواط على 42 مبنى، ووفرنا 5.1 مليون درهم في السنة."],
+        [21, "S2", "المرحلة الثانية 110 مباني، 26 ميغاواط، والتكلفة 78 مليون."],
+        [33, "S3", "الـ payback كم؟"],
+        [37, "S2", "Around 5.7 years with the current tariff."],
+        [44, "S3", "والـ PPA option؟ ما يحتاج capital."],
+        [51, "S2", "صح، بس التوفير بس 3.1 مليون في السنة، والعقد 25 سنة."],
+        [62, "S1", "أنا أشوف الشراء أحسن. متفقين نروح على Option A؟"],
+        [70, "S3", "متفقين."],
+        [74, "S4", "في 18 مبنى يحتاجون structural survey قبل التصميم."],
+        [84, "S1", "سعيد، تقدر ترسل لستة المباني قبل 30 نوفمبر؟"],
+        [91, "S4", "إن شاء الله، قبل 30 نوفمبر."],
+        [97, "S1", "Fatima will have the tender documents ready by 10 December."],
+        [106, "S2", "وطلب الربط مع شركة الكهرباء، منو بيقدمه؟"],
+        [113, "S1", "بنشوف، لين الحين محد."],
+        [119, "S1", "زين، شكرا."]
+      ],
+      "gold": {
+        "decisions": [{"desc": "Go with Option A (purchase)", "values": [], "keywords": ["Option A", "purchase", "الشراء", "الخيار أ", "الخيار A"]}],
+        "actions": [
+          {"desc": "Send list of buildings for structural survey", "keywords": ["survey", "list"], "owner": "Saeed", "due": "30 November"},
+          {"desc": "Tender documents", "keywords": ["tender"], "owner": "Fatima", "due": "10 December"},
+          {"desc": "Grid interconnection application", "keywords": ["interconnection", "grid", "connection", "الربط"], "owner": null, "due": null}
+        ]
+      }
+    }
+  },
+  "translation": [
+    {"src": "شو الوضع حق الميزانية؟ نبا نخلصها قبل باجر.", "en": "What is the status of the budget? We want to finish it before tomorrow.", "msa": "ما وضع الميزانية؟ نريد أن ننهيها قبل الغد."},
+    {"src": "الاجتماع الياي بيكون يوم الأحد الساعة عشر الصبح.", "en": "The next meeting will be on Sunday at ten in the morning.", "msa": "سيكون الاجتماع القادم يوم الأحد الساعة العاشرة صباحا."},
+    {"src": "التكلفة وايد عالية، تقريبا 14 مليون درهم.", "en": "The cost is very high, about 14 million dirhams.", "msa": "التكلفة مرتفعة جدا، حوالي 14 مليون درهم."},
+    {"src": "خلاص اتفقنا، فاطمة بترسل التقرير قبل 20 نوفمبر.", "en": "Okay, we agreed, Fatima will send the report before 20 November.", "msa": "اتفقنا، سترسل فاطمة التقرير قبل 20 نوفمبر."},
+    {"src": "ما عندنا موظفين وايد، نحتاج نوظف 12 شخص.", "en": "We don't have many employees, we need to hire 12 people.", "msa": "ليس لدينا موظفون كثيرون، نحتاج إلى توظيف 12 شخصا."},
+    {"src": "الـ project هذا بيوفر علينا 5.1 مليون كل سنة.", "en": "This project will save us 5.1 million every year.", "msa": "سيوفر علينا هذا المشروع 5.1 مليون كل سنة."},
+    {"src": "عقب ما نخلص الـ survey، نقدر نبدأ التصميم.", "en": "After we finish the survey, we can start the design.", "msa": "بعد أن ننتهي من المسح، يمكننا أن نبدأ التصميم."},
+    {"src": "منو المسؤول عن الطلب؟ لين الحين محد.", "en": "Who is responsible for the request? No one so far.", "msa": "من المسؤول عن الطلب؟ لا أحد حتى الآن."},
+    {"src": "الـ volatility بترتفع شوي بس بعدها تحت الحد.", "en": "The volatility will rise a little but it is still under the limit.", "msa": "سترتفع التقلبات قليلا لكنها ما زالت تحت الحد."},
+    {"src": "لازم نخلص الـ privacy assessment قبل 15 ديسمبر.", "en": "We must finish the privacy assessment before 15 December.", "msa": "يجب أن ننهي تقييم الخصوصية قبل 15 ديسمبر."},
+    {"src": "يبالنا نأجل القرار لين قانوني يراجع العقد.", "en": "We need to postpone the decision until Legal reviews the contract.", "msa": "علينا أن نؤجل القرار حتى تراجع الإدارة القانونية العقد."},
+    {"src": "العائد هالسنة 6.3 بالمية، أحسن من المؤشر.", "en": "The return this year is 6.3 percent, better than the benchmark.", "msa": "العائد هذا العام 6.3 بالمئة، أفضل من المؤشر."},
+    {"src": "الأجهزة تاخذ عشر أسابيع عشان توصل.", "en": "The devices take ten weeks to arrive.", "msa": "تستغرق الأجهزة عشرة أسابيع لتصل."},
+    {"src": "زين، بنرسل لك الإيميل اليوم العصر.", "en": "Good, we will send you the email this afternoon.", "msa": "حسنا، سنرسل لك البريد الإلكتروني اليوم بعد الظهر."},
+    {"src": "في 18 مبنى يبالهم فحص للسقف قبل التركيب.", "en": "There are 18 buildings that need a roof inspection before installation.", "msa": "هناك 18 مبنى تحتاج إلى فحص السقف قبل التركيب."}
+  ]
+}

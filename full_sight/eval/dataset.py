@@ -93,6 +93,12 @@ def load_manifest(path: str | Path, split: str | None = None) -> list[EvalUttera
         audio = Path(rec["audio"])
         if not audio.is_absolute():
             audio = (path.parent / audio) if (path.parent / audio).exists() else audio
+        elif not audio.exists():
+            # An absolute path from before the project folder moved: the same
+            # file under this manifest's own audio/<split>/ directory.
+            moved = path.parent / "audio" / str(rec.get("split", "")) / audio.name
+            if moved.exists():
+                audio = moved
 
         u = EvalUtterance(
             id=str(rec["id"]),

@@ -451,8 +451,13 @@ def create_app() -> FastAPI:
 
     @app.post("/api/sessions/{session_id}/documents")
     async def upload_documents(
-        session_id: str, files: list[UploadFile] = File(...), s=Depends(setup)
+        session_id: str, files: list[UploadFile] = File(...),
+        role: str | None = Query(default=None), s=Depends(setup),
     ) -> dict:
+        if role not in (None, "main", "supporting"):
+            raise HTTPException(400, "role must be 'main' or 'supporting'")
+        if role == "main" and len(files) != 1:
+            raise HTTPException(400, "exactly one main document can be uploaded")
         target = settings.uploads_dir / s.id
         target.mkdir(parents=True, exist_ok=True)
 
@@ -467,7 +472,7 @@ def create_app() -> FastAPI:
                 dest = Path(staging) / name
                 with dest.open("wb") as out:
                     shutil.copyfileobj(f.file, out)
-                doc = await run_blocking(s.add_document, dest)
+                doc = await run_blocking(s.add_document, dest, role)
                 if not doc.error:
                     final = target / name
                     shutil.move(str(dest), final)
@@ -475,6 +480,7 @@ def create_app() -> FastAPI:
                     s._emit({"type": "documents"})
             results.append({
                 "filename": doc.filename, "pages": doc.page_count,
+                "role": "main" if doc.filename == s.main_document else "supporting",
                 "units": len(doc.units), "chars": doc.chars,
                 "ocr_pages": doc.ocr_pages, "error": doc.error,
             })
@@ -724,6 +730,15 @@ def create_app() -> FastAPI:
         s.invalidate_agenda()
         s._emit({"type": "documents"})
         return {"documents": s.document_list()}
+
+    @app.put("/api/sessions/{session_id}/documents/{filename}/role")
+    async def document_role(filename: str, payload: dict = Body(...), s=Depends(setup)) -> dict:
+        document(s, filename)
+        try:
+            s.set_document_role(filename, str(payload.get("role", "")))
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        return {"documents": s.document_list(), "agenda_status": s.agenda_status}
 
     @app.delete("/api/sessions/{session_id}/documents/{filename}")
     async def remove_document(filename: str, s=Depends(setup)) -> dict:

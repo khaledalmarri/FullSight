@@ -4,8 +4,11 @@
  * Scheduling a meeting, as its own page: details and documents first, then the
  * agenda the model drafts from those documents.
  *
- * With documents attached, the meeting is created as a private draft, the
- * documents are read, and a short-title agenda is drafted. The organizer edits
+ * Documents come in two kinds. The main document is the one shown to everyone
+ * in the meeting room; supporting documents are read by the AI to answer
+ * participants' questions and stay off the shared screen unless someone opens
+ * them. With any documents attached, the meeting is created as a private draft,
+ * the documents are read, and a short-title agenda is drafted. The organizer edits
  * it by hand or asks the AI to rewrite it, and only "Confirm meeting" publishes
  * the meeting to invitees with that agenda approved. "Discard" cancels the
  * draft. Without documents there is nothing to review, so it is created directly.
@@ -46,8 +49,9 @@ function NewMeeting() {
   const [teams, setTeams] = useState<Team[]>([]);
   const [teamId, setTeamId] = useState("");
   const [invitees, setInvitees] = useState<Set<string>>(new Set());
-  const [files, setFiles] = useState<File[]>([]);
-  const [dragging, setDragging] = useState(false);
+  const [mainFile, setMainFile] = useState<File | null>(null);
+  const [supportFiles, setSupportFiles] = useState<File[]>([]);
+  const files = mainFile ? [mainFile, ...supportFiles] : supportFiles;
 
   const [step, setStep] = useState<Step>("details");
   const [draftId, setDraftId] = useState<string | null>(null);
@@ -98,12 +102,20 @@ function NewMeeting() {
     };
   };
 
-  const addFiles = (list: FileList | null) => {
-    if (!list) return;
-    const accepted = Array.from(list).filter((f) =>
-      ACCEPT.some((ext) => f.name.toLowerCase().endsWith(ext)),
-    );
-    setFiles((old) => [...old, ...accepted.filter((f) => !old.some((o) => o.name === f.name))]);
+  const accepted = (list: FileList | null) =>
+    Array.from(list ?? []).filter((f) => ACCEPT.some((ext) => f.name.toLowerCase().endsWith(ext)));
+
+  const chooseMain = (list: FileList | null) => {
+    const file = accepted(list)[0];
+    if (!file) return;
+    setMainFile(file);
+    // One file cannot be both: the main copy wins.
+    setSupportFiles((old) => old.filter((o) => o.name !== file.name));
+  };
+
+  const addSupporting = (list: FileList | null) => {
+    const add = accepted(list).filter((f) => f.name !== mainFile?.name);
+    setSupportFiles((old) => [...old, ...add.filter((f) => !old.some((o) => o.name === f.name))]);
   };
 
   const showAgenda = (items: AgendaItem[]) => {
@@ -140,9 +152,12 @@ function NewMeeting() {
       setDraftId(meeting.id);
       setStep("preparing");
       setProgress(t(`Reading ${files.length} document${files.length > 1 ? "s" : ""}…`, `جارٍ قراءة ${files.length} من المستندات…`));
-      const out = await api.uploadDocuments(meeting.id, files);
-      const failed = out.documents.filter((d) => d.error);
-      if (failed.length === out.documents.length) {
+      const results = [];
+      if (mainFile) results.push(...(await api.uploadDocuments(meeting.id, [mainFile], "main")).documents);
+      if (supportFiles.length)
+        results.push(...(await api.uploadDocuments(meeting.id, supportFiles, "supporting")).documents);
+      const failed = results.filter((d) => d.error);
+      if (failed.length === results.length) {
         setStep("agenda");
         setAgendaFailed(true);
         setError(t("None of the documents could be read: ", "تعذرت قراءة جميع المستندات: ") + failed.map((d) => `${d.filename} (${d.error})`).join(", "));
@@ -346,54 +361,27 @@ function NewMeeting() {
           </Panel>
 
           <Panel title={t("Documents", "المستندات")}>
-            <label
-              onDragOver={(e) => {
-                e.preventDefault();
-                setDragging(true);
-              }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setDragging(false);
-                addFiles(e.dataTransfer.files);
-              }}
-              className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl border-2 border-dashed px-4 py-8 text-center transition-colors ${dragging ? "border-accent bg-accent-soft" : "border-line hover:border-accent"}`}
-            >
-              <span className="text-sm font-medium">
-                {t("Drop files here or click to choose", "أفلت الملفات هنا أو انقر للاختيار")}
-              </span>
-              <span className="text-xs text-muted">PDF, Word, PowerPoint, TXT, Markdown</span>
-              <input
-                type="file"
-                multiple
-                accept={ACCEPT.join(",")}
-                className="sr-only"
-                onChange={(e) => {
-                  addFiles(e.target.files);
-                  e.target.value = "";
-                }}
+            <div className="grid gap-4 md:grid-cols-2">
+              <DropZone
+                title={t("Main document", "المستند الرئيسي")}
+                hint={t("Shown to everyone in the meeting room. One file.", "يُعرض على الجميع في غرفة الاجتماع. ملف واحد.")}
+                files={mainFile ? [mainFile] : []}
+                onAdd={chooseMain}
+                onRemove={() => setMainFile(null)}
               />
-            </label>
-            {files.length > 0 && (
-              <ul className="mt-3 flex flex-col gap-1.5">
-                {files.map((f) => (
-                  <li key={f.name} className="flex items-center gap-2 rounded-md border border-line px-3 py-2 text-sm">
-                    <span className="truncate" dir="auto">{f.name}</span>
-                    <span className="text-xs text-muted">{Math.max(1, Math.round(f.size / 1024))} KB</span>
-                    <button
-                      className="ms-auto text-xs text-muted underline hover:text-red-700"
-                      onClick={() => setFiles((old) => old.filter((o) => o !== f))}
-                    >
-                      {t("Remove", "إزالة")}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
+              <DropZone
+                multiple
+                title={t("Supporting documents", "المستندات الداعمة")}
+                hint={t("Used by the AI to answer questions. Anyone can open them during the meeting; they are not shown by default.", "يستخدمها الذكاء الاصطناعي للإجابة عن الأسئلة. يمكن لأي مشارك فتحها أثناء الاجتماع، ولا تُعرض تلقائياً.")}
+                files={supportFiles}
+                onAdd={addSupporting}
+                onRemove={(f) => setSupportFiles((old) => old.filter((o) => o !== f))}
+              />
+            </div>
             <p className="mt-3 text-xs text-muted">
               {t(
-                "An agenda is drafted from these documents for you to review before the meeting is confirmed.",
-                "يتم إعداد جدول أعمال من هذه المستندات لتراجعه قبل تأكيد الاجتماع.",
+                "An agenda is drafted from all the documents for you to review before the meeting is confirmed.",
+                "يتم إعداد جدول أعمال من جميع المستندات لتراجعه قبل تأكيد الاجتماع.",
               )}
             </p>
           </Panel>
@@ -493,6 +481,80 @@ function NewMeeting() {
             </Button>
           </div>
         </>
+      )}
+    </div>
+  );
+}
+
+function DropZone({
+  title,
+  hint,
+  files,
+  multiple = false,
+  onAdd,
+  onRemove,
+}: {
+  title: string;
+  hint: string;
+  files: File[];
+  multiple?: boolean;
+  onAdd: (list: FileList | null) => void;
+  onRemove: (file: File) => void;
+}) {
+  const { t } = useI18n();
+  const [dragging, setDragging] = useState(false);
+  const full = !multiple && files.length > 0;
+  return (
+    <div className="flex flex-col gap-2">
+      <div>
+        <h3 className="text-sm font-semibold">{title}</h3>
+        <p className="text-xs text-muted">{hint}</p>
+      </div>
+      <label
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          onAdd(e.dataTransfer.files);
+        }}
+        className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl border-2 border-dashed px-4 py-6 text-center transition-colors ${dragging ? "border-accent bg-accent-soft" : "border-line hover:border-accent"}`}
+      >
+        <span className="text-sm font-medium">
+          {full
+            ? t("Drop or click to replace", "أفلت أو انقر للاستبدال")
+            : t("Drop files here or click to choose", "أفلت الملفات هنا أو انقر للاختيار")}
+        </span>
+        <span className="text-xs text-muted">PDF, Word, PowerPoint, TXT, Markdown</span>
+        <input
+          type="file"
+          multiple={multiple}
+          accept={ACCEPT.join(",")}
+          className="sr-only"
+          onChange={(e) => {
+            onAdd(e.target.files);
+            e.target.value = "";
+          }}
+        />
+      </label>
+      {files.length > 0 && (
+        <ul className="flex flex-col gap-1.5">
+          {files.map((f) => (
+            <li key={f.name} className="flex items-center gap-2 rounded-md border border-line px-3 py-2 text-sm">
+              <span className="truncate" dir="auto">{f.name}</span>
+              <span className="text-xs text-muted">{Math.max(1, Math.round(f.size / 1024))} KB</span>
+              <button
+                className="ms-auto text-xs text-muted underline hover:text-red-700"
+                onClick={() => onRemove(f)}
+              >
+                {t("Remove", "إزالة")}
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

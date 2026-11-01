@@ -315,3 +315,20 @@ def test_qa_cannot_cite_a_store_passage_not_in_retrieved_context(stub):
     stub(['{"available":true,"answer":"unsupported","citations":["not-retrieved"]}'])
     answer = tasks.answer_question("What budget?", FakeStore([visible, hidden], hits=[visible]))
     assert not answer.available and answer.text == tasks._UNAVAILABLE["en"]
+
+
+@pytest.mark.parametrize("cited", ["<1>", "[1]", "passage 1", "#1"])
+def test_decorated_citation_ids_still_resolve(stub, cited):
+    # Qwen copies the template's "<passage id>" literally; that once turned a
+    # correct, cited answer into "not available".
+    stub([json.dumps({"available": True, "answer": "AED 7.9 million", "citations": [cited]})])
+    answer = tasks.answer_question("What budget?", FakeStore([_passage()]))
+    assert answer.available and answer.citations == ["brief.docx (§ 2)"]
+
+
+def test_citation_by_source_and_locator_resolves_to_retrieved_passage(stub):
+    # Gemma 4 cites "file, locator" from the passage header instead of the label.
+    stub([json.dumps({"available": True, "answer": "AED 7.9 million",
+                      "citations": ["brief.docx, § 2", "other.pdf, p. 9"]})])
+    answer = tasks.answer_question("What budget?", FakeStore([_passage()]))
+    assert answer.available and answer.citations == ["brief.docx (§ 2)"]

@@ -33,6 +33,8 @@ runner writes the relevant settings into `results.json`.
 | `chunk_seconds` | `1.0` | audio pulled per tick — the agreement interval |
 | `asr_context_seconds` | `2.0` | committed audio kept so word onsets are not clipped |
 | `asr_context_prompt` | `true` | feed settled text back as decoding context |
+| `asr_term_prompt` | `false` | experiment: prompt Whisper with glossary + agenda + document names/acronyms (`asr/terms.py`). Also enables prompting in utterance mode |
+| `asr_glossary_path` | `data/glossary.txt` | organisation terms, one per line, `#` comments; skipped if absent |
 | `max_segment_seconds` | `12.0` | force a caption break when a speaker runs on |
 | `vad_energy_threshold` | `0.0025` | RMS below this is silence, not decoded |
 
@@ -62,7 +64,9 @@ Arabic turn toward English. It is a genuine ablation for the report, not a detai
 | `chunk_tokens` | `220` | |
 | `chunk_overlap_tokens` | `40` | keeps a boundary-spanning fact retrievable |
 | `retrieval_top_k` | `6` | |
-| `retrieval_min_score` | `0.30` | **below this, QA must answer "unavailable"** |
+| `retrieval_min_score` | `0.30` | **below this, QA must answer "unavailable"**. multilingual-e5 scores unrelated text ≈ 0.70, so at 0.30 this never fires; calibrate with `scripts/eval_retrieval.py` |
+| `retrieval_hybrid` | `false` | fuse BM25 keyword ranking with dense ranking (RRF); turn on if `eval_retrieval.py` shows a gain |
+| `retrieval_keyword_coverage` | `0.6` | share of the query's IDF weight a passage needs to enter on keywords alone |
 
 `retrieval_min_score` is the honesty dial. Too low and the model gets weak evidence
 it will try to use; too high and answerable questions get declined. Tune it on the
