@@ -12,6 +12,10 @@ Three backends, all keyless:
                short reference clip (`tts_voice_reference`). The local backend
                on machines without `say`. Output carries Resemble's inaudible
                watermark, so the audio stays identifiable as synthetic.
+  omnivoice  : k2-fsa's OmniVoice (Apache 2.0), fully offline on a GPU, Arabic
+               and English in a voice cloned from a 3-10 s clip and its
+               transcript. Arabic words it misreads get tashkeel from
+               `tts_arabic_lexicon` first.
 
 `synthesise` refuses unapproved text. The gate lives here, at the boundary that
 leaves the device, rather than in the UI where it could be bypassed.
@@ -26,7 +30,7 @@ import subprocess
 from pathlib import Path
 
 from ..config import settings
-from ..device import empty_cache, resolve_tts_backend, torch_device
+from ..device import empty_cache, inference_dtype, resolve_tts_backend, torch_device
 from ..types import MeetingSummary
 
 log = logging.getLogger(__name__)
@@ -72,6 +76,8 @@ def synthesise(
     with tempfile.TemporaryDirectory(prefix="fullsight-tts-") as temp:
         if backend == "chatterbox":
             source = _synth_chatterbox(text, language, Path(temp) / "speech.wav")
+        elif backend == "omnivoice":
+            source = _synth_omnivoice(text, language, Path(temp) / "speech.wav")
         else:
             source = _synth_say(text, language, Path(temp) / "speech.aiff")
         import soundfile as sf
@@ -217,6 +223,73 @@ def _synth_chatterbox(text: str, language: str, out_path: Path) -> Path:
         if not parts:
             raise TTSError("nothing to synthesise")
         sf.write(out_path, np.concatenate(parts), model.sr)
+    finally:
+        del model
+        empty_cache()
+    return out_path
+
+
+def load_lexicon(path: str | Path | None) -> dict[str, str]:
+    """`word diacritised` pairs, one per line; # starts a comment."""
+    if path is None or not Path(path).exists():
+        return {}
+    pairs = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        fields = line.split("#", 1)[0].split()
+        if len(fields) == 2:
+            pairs[fields[0]] = fields[1]
+    return pairs
+
+
+def apply_lexicon(text: str, lexicon: dict[str, str]) -> str:
+    """Swap in each listed word's diacritised form, as a whole word, also after و or ف."""
+    import re
+
+    if not lexicon:
+        return text
+    words = "|".join(sorted(map(re.escape, lexicon), key=len, reverse=True))
+    pattern = re.compile(rf"(?<![\wً-ْ])([وف]?)({words})(?![\wً-ْ])")
+    return pattern.sub(lambda m: m.group(1) + lexicon[m.group(2)], text)
+
+
+def _reference_text(reference: str) -> str:
+    sidecar = Path(reference).with_suffix(".txt")
+    if not sidecar.exists():
+        raise TTSError(f"omnivoice needs the transcript of {reference} in {sidecar}")
+    return " ".join(sidecar.read_text(encoding="utf-8").split())
+
+
+def _synth_omnivoice(text: str, language: str, out_path: Path) -> Path:
+    """Local synthesis in a cloned voice; loaded per call like chatterbox."""
+    try:
+        import numpy as np
+        import soundfile as sf
+        import torch
+        from omnivoice import OmniVoice
+    except ImportError as exc:
+        raise TTSError("tts_backend='omnivoice' needs omnivoice: pip install omnivoice") from exc
+
+    reference = _voice_reference(language)
+    if reference is None:
+        raise TTSError("omnivoice needs a voice reference: set FULL_SIGHT_TTS_VOICE_REFERENCE(_AR)")
+    ref_text = _reference_text(reference)
+    if language == "ar":
+        text = apply_lexicon(text, load_lexicon(settings.tts_arabic_lexicon))
+    log.info("synthesising %s with omnivoice", language)
+    device = torch_device()
+    model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=device, dtype=inference_dtype(device))
+    sr = 24000
+    try:
+        prompt = model.create_voice_clone_prompt(ref_audio=reference, ref_text=ref_text)
+        gap = np.zeros(int(0.25 * sr), dtype=np.float32)
+        parts: list[np.ndarray] = []
+        for chunk in _speech_chunks(text):
+            torch.manual_seed(settings.tts_seed)
+            audio = model.generate(text=chunk, voice_clone_prompt=prompt)
+            parts += [np.asarray(audio[0], dtype=np.float32), gap]
+        if not parts:
+            raise TTSError("nothing to synthesise")
+        sf.write(out_path, np.concatenate(parts), sr)
     finally:
         del model
         empty_cache()

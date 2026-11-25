@@ -164,6 +164,31 @@ FULL_SIGHT_TTS_VOICE_REFERENCE=data/voice/me-en.wav
 FULL_SIGHT_TTS_VOICE_REFERENCE_AR=data/voice/me-ar.wav
 ```
 
+### OmniVoice (the default here since 2026-11-15)
+
+A zero-shot bake-off on your own recordings beat the fine-tuned Chatterbox
+adapter in both languages (`data/voice/bakeoff/`). OmniVoice (k2-fsa, Apache
+2.0) needs only additions to the main environment, no `--no-deps`:
+
+```powershell
+.\.venv\Scripts\python -m pip install omnivoice
+```
+
+It clones from a 3-10 s clip and must be given the clip's exact words, in a
+`.txt` with the same name beside it:
+
+```
+FULL_SIGHT_TTS_BACKEND=omnivoice
+FULL_SIGHT_TTS_VOICE_REFERENCE=data/voice/me-en-omni.wav      # + me-en-omni.txt
+FULL_SIGHT_TTS_VOICE_REFERENCE_AR=data/voice/me-ar-omni.wav   # + me-ar-omni.txt
+```
+
+Undiacritised Arabic is ambiguous, and OmniVoice sometimes guesses the wrong
+vowels (اتفق, المحدثة). Words listed in `full_sight/tts/tashkeel.txt` get their
+tashkeel before synthesis; add a line there when you hear a misread word.
+Diacritising only the ambiguous word sounded better than diacritising whole
+sentences. `FULL_SIGHT_TTS_SEED` (default 1) keeps the delivery reproducible.
+
 ### 3. Check how well each ASR model hears you
 
 The numbered recordings double as a personal ASR test:

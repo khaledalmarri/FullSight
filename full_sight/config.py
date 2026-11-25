@@ -142,17 +142,24 @@ class Settings(BaseSettings):
     ocr_dpi: int = 200
 
     # ---------------- TTS ----------------
-    tts_backend: Literal["auto", "edge", "say", "chatterbox"] = "auto"
-    """auto = macOS `say` on a Mac, chatterbox elsewhere. chatterbox is a local
-    multilingual (Arabic + English) model that can speak in a cloned voice;
-    install requirements-voice.txt."""
+    tts_backend: Literal["auto", "edge", "say", "chatterbox", "omnivoice"] = "auto"
+    """auto = macOS `say` on a Mac, chatterbox elsewhere. chatterbox and
+    omnivoice are local multilingual (Arabic + English) models that speak in a
+    cloned voice; install requirements-voice.txt. omnivoice (Apache 2.0) clones
+    from a 3-10 s clip and needs its transcript beside it (<clip>.txt)."""
+    tts_seed: int = 1
+    """omnivoice only: sampling seed, so a summary always sounds the same way."""
+    tts_arabic_lexicon: Path | None = Path(__file__).parent / "tts" / "tashkeel.txt"
+    """omnivoice only: words given tashkeel before Arabic synthesis, one
+    `word diacritised` pair per line. None = text is read as written."""
     external_tts_allowed: bool = False
     """Deployment opt-in for sending approved text to an external TTS provider."""
     tts_voice_ar: str = "ar-AE-HamdanNeural"
     tts_voice_en: str = "en-US-AndrewNeural"
     tts_voice_reference: Path | None = None
-    """chatterbox only: a 10-30 s clean WAV of the voice to speak in. Use only a
-    voice whose owner has consented — your own. None = the model's default voice."""
+    """A clean WAV of the voice to speak in (chatterbox: 10-30 s; omnivoice:
+    3-10 s plus a <clip>.txt transcript). Use only a voice whose owner has
+    consented — your own. None = the model's default voice."""
     tts_voice_reference_ar: Path | None = None
     """Optional Arabic-speech reference; the cloned accent follows the clip, so
     an Arabic sample sounds better for Arabic summaries. Falls back to the above."""

@@ -52,3 +52,5 @@ my voice/
 
 # Scratch
 tmp/
+.venv-omni/
+.venv-habibi/

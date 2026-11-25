@@ -1,0 +1,8 @@
+# Arabic pronunciation fixes for the omnivoice backend.
+# One entry per line: <word as written> <the same word with tashkeel>
+# Matched as a whole word, also after a و / ف prefix. Add a word here when
+# OmniVoice misreads it; diacritics on just the ambiguous word work best
+# (fully diacritised sentences changed the delivery more than they helped).
+اتفق اتَّفَقَ
+المحدثة المُحَدَّثة
+المحدثه المُحَدَّثة
