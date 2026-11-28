@@ -155,8 +155,8 @@ def _restore(row: MeetingRow, session_factory, record=None):  # noqa: ANN001
         )
         for d in row.documents
     ]
+    content = record.content if record else None
     if record:
-        content = record.content
         session.segments = [TranscriptSegment(**item) for item in content.get("segments", [])]
         session.documents = [
             ExtractedDocument(**{**d, "units": [Passage(**u) for u in d["units"]]})

@@ -128,3 +128,20 @@ class TestDirectoryPersistence:
         d2 = UserDirectory()
         d2.seed_default_admin()
         assert len(d2.list()) == 1
+
+
+def test_a_meeting_without_a_record_row_still_loads():
+    """Legacy meetings have no meeting_records row; restoring one must not drop
+    the whole catalogue."""
+    from full_sight.db import get_session
+    from full_sight.db.models import MeetingRecordRow
+
+    before = SessionManager()
+    legacy = before.create(title="Legacy")
+    kept = before.create(title="Current")
+    with get_session() as db:
+        db.delete(db.get(MeetingRecordRow, legacy.id))
+
+    after = _restart()
+    assert after.get(legacy.id).title == "Legacy"
+    assert after.get(kept.id).title == "Current"
