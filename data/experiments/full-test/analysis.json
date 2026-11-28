@@ -4,13 +4,13 @@
     "original-float32": {
       "overall": {
         "clips": 1584,
-        "reference_words": 40987,
-        "corpus_wer": 0.704296484251104,
-        "wer_substitutions": 15558,
-        "wer_deletions": 5576,
-        "wer_insertions": 7733,
-        "corpus_cer": 0.4407804668992036,
-        "mean_utterance_cer": 0.4193942224617117,
+        "reference_words": 40979,
+        "corpus_wer": 0.662583274360038,
+        "wer_substitutions": 13817,
+        "wer_deletions": 5585,
+        "wer_insertions": 7750,
+        "corpus_cer": 0.4288674786402472,
+        "mean_utterance_cer": 0.40552523470709073,
         "runaway_clips": 56,
         "empty_hypotheses": 0,
         "rtf": 0.02930704065988564,
@@ -22,61 +22,61 @@
         "dataset_label": {
           "code_switched": {
             "clips": 816,
-            "reference_words": 22030,
-            "corpus_wer": 0.8050385837494326,
-            "corpus_cer": 0.5544317804581166,
-            "mean_utterance_cer": 0.5426029360254073
+            "reference_words": 22024,
+            "corpus_wer": 0.7709317108608791,
+            "corpus_cer": 0.5468848473935356,
+            "mean_utterance_cer": 0.5336510472033231
           },
           "emirati": {
             "clips": 768,
-            "reference_words": 18957,
-            "corpus_wer": 0.5872237168328323,
-            "corpus_cer": 0.30848103874690846,
-            "mean_utterance_cer": 0.2884849643002851
+            "reference_words": 18955,
+            "corpus_wer": 0.5366921656554998,
+            "corpus_cer": 0.29120172237246306,
+            "mean_utterance_cer": 0.2693915589298439
           }
         },
         "script_composition": {
           "arabic_heavy": {
-            "clips": 1455,
-            "reference_words": 37885,
-            "corpus_wer": 0.6777352514187673,
-            "corpus_cer": 0.4071732538451139,
-            "mean_utterance_cer": 0.3857136107116107
+            "clips": 1454,
+            "reference_words": 37845,
+            "corpus_wer": 0.6343242172017439,
+            "corpus_cer": 0.3945600104993766,
+            "mean_utterance_cer": 0.37102055519527627
           },
           "english_heavy": {
             "clips": 2,
             "reference_words": 38,
-            "corpus_wer": 0.2631578947368421,
-            "corpus_cer": 0.2119205298013245,
-            "mean_utterance_cer": 0.18858225108225107
+            "corpus_wer": 0.23684210526315788,
+            "corpus_cer": 0.2052980132450331,
+            "mean_utterance_cer": 0.1829004329004329
           },
           "mixed": {
-            "clips": 127,
-            "reference_words": 3064,
-            "corpus_wer": 1.0381853785900783,
-            "corpus_cer": 0.8603481315873522,
-            "mean_utterance_cer": 0.8088974826125457
+            "clips": 128,
+            "reference_words": 3096,
+            "corpus_wer": 1.0132428940568476,
+            "corpus_cer": 0.8501881655857154,
+            "mean_utterance_cer": 0.8009553410648376
           }
         },
         "contains_number": {
           "no": {
             "clips": 951,
-            "reference_words": 24131,
-            "corpus_wer": 0.6929261116406282,
-            "corpus_cer": 0.4302039576901665,
-            "mean_utterance_cer": 0.4064136321164549
+            "reference_words": 24128,
+            "corpus_wer": 0.650323275862069,
+            "corpus_cer": 0.41527807833802205,
+            "mean_utterance_cer": 0.38860037130096137
           },
           "yes": {
             "clips": 633,
-            "reference_words": 16856,
-            "corpus_wer": 0.7205742762221168,
-            "corpus_cer": 0.45587874058982475,
-            "mean_utterance_cer": 0.43889586767235816
+            "reference_words": 16851,
+            "corpus_wer": 0.6801376772891816,
+            "corpus_cer": 0.44826368971451264,
+            "mean_utterance_cer": 0.4309526361276737
           }
         },
         "token_recall": {
-          "arabic_tokens": 0.5150294391075302,
-          "english_tokens": 0.1018590240123935
+          "arabic_tokens": 0.560699481865285,
+          "english_tokens": 0.10379550735863671
         }
       },
       "meta": {
@@ -105,13 +105,13 @@
     "adapted-float32": {
       "overall": {
         "clips": 1584,
-        "reference_words": 40987,
-        "corpus_wer": 0.3414497279625247,
-        "wer_substitutions": 10913,
-        "wer_deletions": 2268,
-        "wer_insertions": 814,
-        "corpus_cer": 0.12731396054808872,
-        "mean_utterance_cer": 0.12457051180212857,
+        "reference_words": 40979,
+        "corpus_wer": 0.27628785475487444,
+        "wer_substitutions": 8226,
+        "wer_deletions": 2269,
+        "wer_insertions": 827,
+        "corpus_cer": 0.10876810276919348,
+        "mean_utterance_cer": 0.10576423088303935,
         "runaway_clips": 1,
         "empty_hypotheses": 0,
         "rtf": 0.028980833081560638,
@@ -123,26 +123,26 @@
         "dataset_label": {
           "code_switched": {
             "clips": 816,
-            "reference_words": 22030,
-            "corpus_wer": 0.3530186109850204,
-            "corpus_cer": 0.13907270111762754,
-            "mean_utterance_cer": 0.1369681300284955
+            "reference_words": 22024,
+            "corpus_wer": 0.2923628768616055,
+            "corpus_cer": 0.12183757990456469,
+            "mean_utterance_cer": 0.11959512157907912
           },
           "emirati": {
             "clips": 768,
-            "reference_words": 18957,
-            "corpus_wer": 0.3280054861001213,
-            "corpus_cer": 0.11362582440230833,
-            "mean_utterance_cer": 0.11139804243661366
+            "reference_words": 18955,
+            "corpus_wer": 0.25761012925349513,
+            "corpus_cer": 0.09352272428912753,
+            "mean_utterance_cer": 0.09106890951849711
           }
         },
         "script_composition": {
           "arabic_heavy": {
-            "clips": 1455,
-            "reference_words": 37885,
-            "corpus_wer": 0.34491223439355945,
-            "corpus_cer": 0.12840652301274086,
-            "mean_utterance_cer": 0.12563291880991595
+            "clips": 1454,
+            "reference_words": 37845,
+            "corpus_wer": 0.2783987316686484,
+            "corpus_cer": 0.10945600104993766,
+            "mean_utterance_cer": 0.10628619695605197
           },
           "english_heavy": {
             "clips": 2,
@@ -152,32 +152,32 @@
             "mean_utterance_cer": 0.005681818181818182
           },
           "mixed": {
-            "clips": 127,
-            "reference_words": 3064,
-            "corpus_wer": 0.30221932114882505,
-            "corpus_cer": 0.11521877994251038,
-            "mean_utterance_cer": 0.11427110385653784
+            "clips": 128,
+            "reference_words": 3096,
+            "corpus_wer": 0.2532299741602067,
+            "corpus_cer": 0.10160941628633197,
+            "mean_utterance_cer": 0.10139881022086808
           }
         },
         "contains_number": {
           "no": {
             "clips": 951,
-            "reference_words": 24131,
-            "corpus_wer": 0.34594504993576725,
-            "corpus_cer": 0.13223341262209626,
-            "mean_utterance_cer": 0.12926110403868488
+            "reference_words": 24128,
+            "corpus_wer": 0.2793020557029178,
+            "corpus_cer": 0.11330262466380189,
+            "mean_utterance_cer": 0.11002210252004559
           },
           "yes": {
             "clips": 633,
-            "reference_words": 16856,
-            "corpus_wer": 0.3350142382534409,
-            "corpus_cer": 0.12029130001300446,
-            "mean_utterance_cer": 0.11752350829981408
+            "reference_words": 16851,
+            "corpus_wer": 0.2719719897928906,
+            "corpus_cer": 0.10229595964053008,
+            "mean_utterance_cer": 0.09936733368431434
           }
         },
         "token_recall": {
-          "arabic_tokens": 0.6813862204317735,
-          "english_tokens": 0.6638264910921766
+          "arabic_tokens": 0.7470984455958549,
+          "english_tokens": 0.725406661502711
         }
       },
       "meta": {
@@ -206,13 +206,13 @@
     "original-float16": {
       "overall": {
         "clips": 1584,
-        "reference_words": 40987,
-        "corpus_wer": 0.7042476882914095,
-        "wer_substitutions": 15551,
-        "wer_deletions": 5592,
-        "wer_insertions": 7722,
-        "corpus_cer": 0.4412090332257949,
-        "mean_utterance_cer": 0.4206664439416078,
+        "reference_words": 40979,
+        "corpus_wer": 0.6627540935601162,
+        "wer_substitutions": 13821,
+        "wer_deletions": 5600,
+        "wer_insertions": 7738,
+        "corpus_cer": 0.4293885960128461,
+        "mean_utterance_cer": 0.40686423063985644,
         "runaway_clips": 56,
         "empty_hypotheses": 0,
         "rtf": 0.02818729782377507,
@@ -224,61 +224,61 @@
         "dataset_label": {
           "code_switched": {
             "clips": 816,
-            "reference_words": 22030,
-            "corpus_wer": 0.8051747616886065,
-            "corpus_cer": 0.555206373796614,
-            "mean_utterance_cer": 0.5450979509281324
+            "reference_words": 22024,
+            "corpus_wer": 0.7712949509625863,
+            "corpus_cer": 0.5477401638606284,
+            "mean_utterance_cer": 0.5362102267191851
           },
           "emirati": {
             "clips": 768,
-            "reference_words": 18957,
-            "corpus_wer": 0.5869599620193069,
-            "corpus_cer": 0.3085068013190437,
-            "mean_utterance_cer": 0.28845796776842536
+            "reference_words": 18955,
+            "corpus_wer": 0.5366394091268795,
+            "corpus_cer": 0.29133300076141466,
+            "mean_utterance_cer": 0.26943410980556987
           }
         },
         "script_composition": {
           "arabic_heavy": {
-            "clips": 1455,
-            "reference_words": 37885,
-            "corpus_wer": 0.6810083146363997,
-            "corpus_cer": 0.4100832437374056,
-            "mean_utterance_cer": 0.38924437562356795
+            "clips": 1454,
+            "reference_words": 37845,
+            "corpus_wer": 0.6378385519883736,
+            "corpus_cer": 0.3976113918236105,
+            "mean_utterance_cer": 0.37461615763314704
           },
           "english_heavy": {
             "clips": 2,
             "reference_words": 38,
-            "corpus_wer": 0.2631578947368421,
-            "corpus_cer": 0.2119205298013245,
-            "mean_utterance_cer": 0.18858225108225107
+            "corpus_wer": 0.23684210526315788,
+            "corpus_cer": 0.2052980132450331,
+            "mean_utterance_cer": 0.1829004329004329
           },
           "mixed": {
-            "clips": 127,
-            "reference_words": 3064,
-            "corpus_wer": 0.9970626631853786,
-            "corpus_cer": 0.8300063877355478,
-            "mean_utterance_cer": 0.7843143005437067
+            "clips": 128,
+            "reference_words": 3096,
+            "corpus_wer": 0.9725452196382429,
+            "corpus_cer": 0.819841460485227,
+            "mean_utterance_cer": 0.7766816192901248
           }
         },
         "contains_number": {
           "no": {
             "clips": 951,
-            "reference_words": 24131,
-            "corpus_wer": 0.6979404086030417,
-            "corpus_cer": 0.4344045751303204,
-            "mean_utterance_cer": 0.4111948777605463
+            "reference_words": 24128,
+            "corpus_wer": 0.6556283156498673,
+            "corpus_cer": 0.4196576704691831,
+            "mean_utterance_cer": 0.39346756083627155
           },
           "yes": {
             "clips": 633,
-            "reference_words": 16856,
-            "corpus_wer": 0.7132771713336498,
-            "corpus_cer": 0.45092259453523487,
-            "mean_utterance_cer": 0.4348962376828234
+            "reference_words": 16851,
+            "corpus_wer": 0.672957094534449,
+            "corpus_cer": 0.4432775890217535,
+            "mean_utterance_cer": 0.4269909810082756
           }
         },
         "token_recall": {
-          "arabic_tokens": 0.5148486726577833,
-          "english_tokens": 0.1018590240123935
+          "arabic_tokens": 0.5602849740932643,
+          "english_tokens": 0.10379550735863671
         }
       },
       "meta": {
@@ -304,13 +304,13 @@
     "adapted-float16": {
       "overall": {
         "clips": 1584,
-        "reference_words": 40987,
-        "corpus_wer": 0.3414497279625247,
-        "wer_substitutions": 10912,
-        "wer_deletions": 2268,
-        "wer_insertions": 815,
-        "corpus_cer": 0.12748657754074355,
-        "mean_utterance_cer": 0.12470743425131389,
+        "reference_words": 40979,
+        "corpus_wer": 0.27621464652626954,
+        "wer_substitutions": 8222,
+        "wer_deletions": 2269,
+        "wer_insertions": 828,
+        "corpus_cer": 0.10891353087317457,
+        "mean_utterance_cer": 0.10586924998995154,
         "runaway_clips": 1,
         "empty_hypotheses": 0,
         "rtf": 0.026473672518555875,
@@ -322,26 +322,26 @@
         "dataset_label": {
           "code_switched": {
             "clips": 816,
-            "reference_words": 22030,
-            "corpus_wer": 0.3528824330458466,
-            "corpus_cer": 0.1392386854044484,
-            "mean_utterance_cer": 0.13709060378572832
+            "reference_words": 22024,
+            "corpus_wer": 0.2921812568107519,
+            "corpus_cer": 0.12197262987305303,
+            "mean_utterance_cer": 0.11968757735559958
           },
           "emirati": {
             "clips": 768,
-            "reference_words": 18957,
-            "corpus_wer": 0.32816373898823653,
-            "corpus_cer": 0.11380616240725475,
-            "mean_utterance_cer": 0.11155031662099855
+            "reference_words": 18955,
+            "corpus_wer": 0.25766288578211555,
+            "corpus_cer": 0.09368025835586946,
+            "mean_utterance_cer": 0.09118727716395052
           }
         },
         "script_composition": {
           "arabic_heavy": {
-            "clips": 1455,
-            "reference_words": 37885,
-            "corpus_wer": 0.3449386300646694,
-            "corpus_cer": 0.12857391181185499,
-            "mean_utterance_cer": 0.12576269652683697
+            "clips": 1454,
+            "reference_words": 37845,
+            "corpus_wer": 0.2783458845289999,
+            "corpus_cer": 0.10959380536780629,
+            "mean_utterance_cer": 0.10638123152000839
           },
           "english_heavy": {
             "clips": 2,
@@ -351,32 +351,32 @@
             "mean_utterance_cer": 0.005681818181818182
           },
           "mixed": {
-            "clips": 127,
-            "reference_words": 3064,
-            "corpus_wer": 0.30189295039164493,
-            "corpus_cer": 0.11545832002555094,
-            "mean_utterance_cer": 0.1144920375682661
+            "clips": 128,
+            "reference_words": 3096,
+            "corpus_wer": 0.25290697674418605,
+            "corpus_cer": 0.10184962767235167,
+            "mean_utterance_cer": 0.10161888841896427
           }
         },
         "contains_number": {
           "no": {
             "clips": 951,
-            "reference_words": 24131,
-            "corpus_wer": 0.34586216899423977,
-            "corpus_cer": 0.1324662179260084,
-            "mean_utterance_cer": 0.12943365924701217
+            "reference_words": 24128,
+            "corpus_wer": 0.2792191644562334,
+            "corpus_cer": 0.11349841819437145,
+            "mean_utterance_cer": 0.11016042045687213
           },
           "yes": {
             "clips": 633,
-            "reference_words": 16856,
-            "corpus_wer": 0.3351328903654485,
-            "corpus_cer": 0.12037799644544626,
-            "mean_utterance_cer": 0.11760689717246868
+            "reference_words": 16851,
+            "corpus_wer": 0.2719126461337606,
+            "corpus_cer": 0.10236950094868287,
+            "mean_utterance_cer": 0.0994223256391751
           }
         },
         "token_recall": {
-          "arabic_tokens": 0.6814378679888441,
-          "english_tokens": 0.6638264910921766
+          "arabic_tokens": 0.747279792746114,
+          "english_tokens": 0.7242447714949651
         }
       },
       "meta": {
@@ -402,13 +402,13 @@
     "whisper-large-v3-turbo-float16": {
       "overall": {
         "clips": 1584,
-        "reference_words": 40987,
-        "corpus_wer": 0.3349110693634567,
-        "wer_substitutions": 10018,
-        "wer_deletions": 2708,
-        "wer_insertions": 1001,
-        "corpus_cer": 0.16237306698729778,
-        "mean_utterance_cer": 0.15824246936440006,
+        "reference_words": 40979,
+        "corpus_wer": 0.2794114058420166,
+        "wer_substitutions": 7739,
+        "wer_deletions": 2705,
+        "wer_insertions": 1006,
+        "corpus_cer": 0.1482154759740653,
+        "mean_utterance_cer": 0.14350976908268376,
         "runaway_clips": 7,
         "empty_hypotheses": 0,
         "rtf": 0.05039561397987769,
@@ -420,26 +420,26 @@
         "dataset_label": {
           "code_switched": {
             "clips": 816,
-            "reference_words": 22030,
-            "corpus_wer": 0.38415796640944166,
-            "corpus_cer": 0.22285050348567,
-            "mean_utterance_cer": 0.2221359489140634
+            "reference_words": 22024,
+            "corpus_wer": 0.33463494369778424,
+            "corpus_cer": 0.21052039254524174,
+            "mean_utterance_cer": 0.20948908881197717
           },
           "emirati": {
             "clips": 768,
-            "reference_words": 18957,
-            "corpus_wer": 0.27768106767948514,
-            "corpus_cer": 0.09197238252267106,
-            "mean_utterance_cer": 0.09035564734288276
+            "reference_words": 18955,
+            "corpus_wer": 0.21524663677130046,
+            "corpus_cer": 0.07553758500275684,
+            "mean_utterance_cer": 0.0734067418703095
           }
         },
         "script_composition": {
           "arabic_heavy": {
-            "clips": 1455,
-            "reference_words": 37885,
-            "corpus_wer": 0.3197043684835687,
-            "corpus_cer": 0.1450617085245965,
-            "mean_utterance_cer": 0.14037797032554594
+            "clips": 1454,
+            "reference_words": 37845,
+            "corpus_wer": 0.26254458977407846,
+            "corpus_cer": 0.13013321084060633,
+            "mean_utterance_cer": 0.12488016965641989
           },
           "english_heavy": {
             "clips": 2,
@@ -449,32 +449,32 @@
             "mean_utterance_cer": 0.22835497835497837
           },
           "mixed": {
-            "clips": 127,
-            "reference_words": 3064,
-            "corpus_wer": 0.5234986945169713,
-            "corpus_cer": 0.37591823698498883,
-            "mean_utterance_cer": 0.3618064149041765
+            "clips": 128,
+            "reference_words": 3096,
+            "corpus_wer": 0.48546511627906974,
+            "corpus_cer": 0.36752342061013693,
+            "mean_utterance_cer": 0.35380466867052046
           }
         },
         "contains_number": {
           "no": {
             "clips": 951,
-            "reference_words": 24131,
-            "corpus_wer": 0.33612365836475905,
-            "corpus_cer": 0.16204261349258567,
-            "mean_utterance_cer": 0.15645152585567396
+            "reference_words": 24128,
+            "corpus_wer": 0.2800895225464191,
+            "corpus_cer": 0.14773137127605857,
+            "mean_utterance_cer": 0.14140778514157945
           },
           "yes": {
             "clips": 633,
-            "reference_words": 16856,
-            "corpus_wer": 0.3331751305173232,
-            "corpus_cer": 0.16284479893652376,
-            "mean_utterance_cer": 0.16093312856945305
+            "reference_words": 16851,
+            "corpus_wer": 0.278440448638063,
+            "corpus_cer": 0.14890644074776802,
+            "mean_utterance_cer": 0.14666772599893999
           }
         },
         "token_recall": {
-          "arabic_tokens": 0.7177202768309059,
-          "english_tokens": 0.23818745158791635
+          "arabic_tokens": 0.7780569948186529,
+          "english_tokens": 0.24632068164213788
         }
       },
       "meta": {
@@ -500,13 +500,13 @@
     "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16": {
       "overall": {
         "clips": 1584,
-        "reference_words": 40987,
-        "corpus_wer": 0.2742576914631468,
-        "wer_substitutions": 9157,
-        "wer_deletions": 1075,
-        "wer_insertions": 1009,
-        "corpus_cer": 0.08486803728527041,
-        "mean_utterance_cer": 0.0841325519956752,
+        "reference_words": 40979,
+        "corpus_wer": 0.20151785060640817,
+        "wer_substitutions": 6174,
+        "wer_deletions": 1071,
+        "wer_insertions": 1013,
+        "corpus_cer": 0.06554565836514573,
+        "mean_utterance_cer": 0.06445557306942225,
         "runaway_clips": 2,
         "empty_hypotheses": 0,
         "rtf": 0.05059637361626197,
@@ -518,61 +518,61 @@
         "dataset_label": {
           "code_switched": {
             "clips": 816,
-            "reference_words": 22030,
-            "corpus_wer": 0.2961416250567408,
-            "corpus_cer": 0.09867212570543323,
-            "mean_utterance_cer": 0.09951702215857768
+            "reference_words": 22024,
+            "corpus_wer": 0.22756992371957865,
+            "corpus_cer": 0.08036598541460341,
+            "mean_utterance_cer": 0.08090125595462191
           },
           "emirati": {
             "clips": 768,
-            "reference_words": 18957,
-            "corpus_wer": 0.24882629107981222,
-            "corpus_cer": 0.06879894888705688,
-            "mean_utterance_cer": 0.0677865524475913
+            "reference_words": 18955,
+            "corpus_wer": 0.17124769190187286,
+            "corpus_cer": 0.04825793577861213,
+            "mean_utterance_cer": 0.04698203500389761
           }
         },
         "script_composition": {
           "arabic_heavy": {
-            "clips": 1455,
-            "reference_words": 37885,
-            "corpus_wer": 0.27628348950772075,
-            "corpus_cer": 0.08497556767336008,
-            "mean_utterance_cer": 0.0841540548884071
+            "clips": 1454,
+            "reference_words": 37845,
+            "corpus_wer": 0.20206103844629408,
+            "corpus_cer": 0.0652864361178555,
+            "mean_utterance_cer": 0.06397427090401558
           },
           "english_heavy": {
             "clips": 2,
             "reference_words": 38,
-            "corpus_wer": 0.02631578947368421,
-            "corpus_cer": 0.006622516556291391,
-            "mean_utterance_cer": 0.007936507936507936
+            "corpus_wer": 0.0,
+            "corpus_cer": 0.0,
+            "mean_utterance_cer": 0.0
           },
           "mixed": {
-            "clips": 127,
-            "reference_words": 3064,
-            "corpus_wer": 0.2522845953002611,
-            "corpus_cer": 0.08447780261897157,
-            "mean_utterance_cer": 0.08508613765861556
+            "clips": 128,
+            "reference_words": 3096,
+            "corpus_wer": 0.1973514211886305,
+            "corpus_cer": 0.06950116102169909,
+            "mean_utterance_cer": 0.0709299831837982
           }
         },
         "contains_number": {
           "no": {
             "clips": 951,
-            "reference_words": 24131,
-            "corpus_wer": 0.2805105465998094,
-            "corpus_cer": 0.08821296624323094,
-            "mean_utterance_cer": 0.0874198338895133
+            "reference_words": 24128,
+            "corpus_wer": 0.20623342175066314,
+            "corpus_cer": 0.06862048000329758,
+            "mean_utterance_cer": 0.0674173685822693
           },
           "yes": {
             "clips": 633,
-            "reference_words": 16856,
-            "corpus_wer": 0.2653061224489796,
-            "corpus_cer": 0.08009305417082087,
-            "mean_utterance_cer": 0.07919383938739713
+            "reference_words": 16851,
+            "corpus_wer": 0.19476588926473207,
+            "corpus_cer": 0.061156951859859685,
+            "mean_utterance_cer": 0.06000586132737243
           }
         },
         "token_recall": {
-          "arabic_tokens": 0.7560427641772545,
-          "english_tokens": 0.6758326878388846
+          "arabic_tokens": 0.8304404145077721,
+          "english_tokens": 0.7285050348567003
         }
       },
       "meta": {
@@ -631,11 +631,11 @@
         },
         "script_composition": {
           "arabic_heavy": {
-            "clips": 1455,
-            "reference_words": 37885,
-            "corpus_wer": 0.5478685495578726,
-            "corpus_cer": 0.33354793435783864,
-            "mean_utterance_cer": 0.31306297202276856
+            "clips": 1454,
+            "reference_words": 37852,
+            "corpus_wer": 0.5475800486103772,
+            "corpus_cer": 0.3332087532541176,
+            "mean_utterance_cer": 0.31278844159374203
           },
           "english_heavy": {
             "clips": 2,
@@ -645,11 +645,11 @@
             "mean_utterance_cer": 0.9386724386724387
           },
           "mixed": {
-            "clips": 127,
-            "reference_words": 3064,
-            "corpus_wer": 0.7216057441253264,
-            "corpus_cer": 0.551980198019802,
-            "mean_utterance_cer": 0.5448123112391517
+            "clips": 128,
+            "reference_words": 3097,
+            "corpus_wer": 0.7232805941233452,
+            "corpus_cer": 0.5537392403064045,
+            "mean_utterance_cer": 0.546120263618747
           }
         },
         "contains_number": {
@@ -669,7 +669,7 @@
           }
         },
         "token_recall": {
-          "arabic_tokens": 0.5038735667802913,
+          "arabic_tokens": 0.5509326424870467,
           "english_tokens": 0.006971340046475601
         }
       },
@@ -729,11 +729,11 @@
         },
         "script_composition": {
           "arabic_heavy": {
-            "clips": 1455,
-            "reference_words": 37885,
-            "corpus_wer": 0.2734063613567375,
-            "corpus_cer": 0.11265266180380745,
-            "mean_utterance_cer": 0.10912899115259096
+            "clips": 1454,
+            "reference_words": 37852,
+            "corpus_wer": 0.273354116030857,
+            "corpus_cer": 0.11265690646183983,
+            "mean_utterance_cer": 0.10912982699996912
           },
           "english_heavy": {
             "clips": 2,
@@ -743,11 +743,11 @@
             "mean_utterance_cer": 0.11363636363636363
           },
           "mixed": {
-            "clips": 127,
-            "reference_words": 3064,
-            "corpus_wer": 0.32343342036553524,
-            "corpus_cer": 0.18213030980517406,
-            "mean_utterance_cer": 0.19498119668527158
+            "clips": 128,
+            "reference_words": 3097,
+            "corpus_wer": 0.32353890862124635,
+            "corpus_cer": 0.18131564400221117,
+            "mean_utterance_cer": 0.19430098162573625
           }
         },
         "contains_number": {
@@ -767,8 +767,8 @@
           }
         },
         "token_recall": {
-          "arabic_tokens": 0.7680249974176222,
-          "english_tokens": 0.4066615027110767
+          "arabic_tokens": 0.832979274611399,
+          "english_tokens": 0.42099147947327653
         }
       },
       "meta": {
@@ -798,31 +798,31 @@
       "b": "original-float32",
       "purpose": "adaptation effect, float32 (as in 64-clip sample)",
       "wer": {
-        "difference": -0.3628467562885793,
+        "difference": -0.3862954196051636,
         "ci95_clip": [
-          -0.417726099632528,
-          -0.31148144757482515
+          -0.4417463340048994,
+          -0.33471946629303245
         ],
         "ci95_episode": [
-          -0.456599771641964,
-          -0.2663478173710903
+          -0.4787047732754251,
+          -0.29137284304236477
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": -0.3134665063511149,
+        "difference": -0.32009937587105375,
         "ci95_clip": [
-          -0.3593155122789443,
-          -0.269107835018436
+          -0.3668419720363665,
+          -0.2750475517091209
         ],
         "ci95_episode": [
-          -0.40086170697452445,
-          -0.22124086092699866
+          -0.41063811017058877,
+          -0.2244228980187893
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 1274,
-      "clips_more_errors": 220,
+      "clips_fewer_errors": 1328,
+      "clips_more_errors": 161,
       "identical_hypotheses": 0
     },
     {
@@ -830,31 +830,31 @@
       "b": "original-float16",
       "purpose": "adaptation effect, float16 (deployed precision)",
       "wer": {
-        "difference": -0.3627979603288848,
+        "difference": -0.38653944703384663,
         "ci95_clip": [
-          -0.41768913574709743,
-          -0.3119104381935084
+          -0.441762544639961,
+          -0.3356070713171657
         ],
         "ci95_episode": [
-          -0.4560394644955277,
-          -0.267826490266026
+          -0.4783357116395897,
+          -0.29320257616237216
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": -0.31372245568505136,
+        "difference": -0.32047506513967156,
         "ci95_clip": [
-          -0.3603252667871717,
-          -0.26940731412427216
+          -0.36763633872603185,
+          -0.2755512183846558
         ],
         "ci95_episode": [
-          -0.40006093201562687,
-          -0.22310545733139706
+          -0.41005333153060675,
+          -0.2265226732754919
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 1272,
-      "clips_more_errors": 219,
+      "clips_fewer_errors": 1327,
+      "clips_more_errors": 160,
       "identical_hypotheses": 0
     },
     {
@@ -862,31 +862,31 @@
       "b": "adapted-float32",
       "purpose": "precision effect, adapted model",
       "wer": {
-        "difference": 0.0,
+        "difference": -7.32082286048952e-05,
         "ci95_clip": [
-          -0.00036320865942656414,
-          0.0003446374443455142
+          -0.0004144827590470634,
+          0.00024561198913403256
         ],
         "ci95_episode": [
-          -0.0003841552444271105,
-          0.00035980521277944
+          -0.00043891513282678517,
+          0.0002527476878047691
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": 0.00017261699265484935,
+        "difference": 0.00014542810398109434,
         "ci95_clip": [
-          0.0,
-          0.0003715284990755222
+          -1.8153803611260764e-05,
+          0.0003381366347825024
         ],
         "ci95_episode": [
-          3.250259983016005e-05,
-          0.00030507394432601387
+          0.0,
+          0.00028808950098730833
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 18,
-      "clips_more_errors": 20,
+      "clips_fewer_errors": 16,
+      "clips_more_errors": 16,
       "identical_hypotheses": 1525
     },
     {
@@ -894,30 +894,30 @@
       "b": "original-float32",
       "purpose": "precision effect, original model",
       "wer": {
-        "difference": -4.8795959694537296e-05,
+        "difference": 0.0001708192000780888,
         "ci95_clip": [
-          -0.0088660142526169,
-          0.008503134279053326
+          -0.008637306892640213,
+          0.008709658115292075
         ],
         "ci95_episode": [
-          -0.009465889273226044,
-          0.008007609260562633
+          -0.009309184495056596,
+          0.008266016817509941
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": 0.0004285663265913501,
+        "difference": 0.0005211173725989214,
         "ci95_clip": [
-          -0.005975220438798456,
-          0.00731429592597797
+          -0.0059622645856232965,
+          0.007512184930805572
         ],
         "ci95_episode": [
-          -0.006222128266107598,
-          0.007297126454719436
+          -0.006248197820370029,
+          0.007497596657157659
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 28,
+      "clips_fewer_errors": 29,
       "clips_more_errors": 26,
       "identical_hypotheses": 1497
     },
@@ -926,31 +926,31 @@
       "b": "whisper-large-v3-turbo-float16",
       "purpose": "adaptation effect, Large-v3 Turbo (decoder, joined clean clips)",
       "wer": {
-        "difference": -0.060653377900309856,
+        "difference": -0.07789355523560848,
         "ci95_clip": [
-          -0.08131130847303492,
-          -0.034035598711727795
+          -0.09836304607937464,
+          -0.051467981954392755
         ],
         "ci95_episode": [
-          -0.09031859632636714,
-          -0.022935407475837017
+          -0.10494074506970846,
+          -0.043888717851865766
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": -0.07750502970202736,
+        "difference": -0.08266981760891959,
         "ci95_clip": [
-          -0.09482891519677598,
-          -0.06047760939493446
+          -0.10020947118595243,
+          -0.06533665670021016
         ],
         "ci95_episode": [
-          -0.1010795177870473,
-          -0.051441449765136496
+          -0.10648151035265664,
+          -0.05703897184133936
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 925,
-      "clips_more_errors": 429,
+      "clips_fewer_errors": 987,
+      "clips_more_errors": 275,
       "identical_hypotheses": 2
     },
     {
@@ -958,31 +958,31 @@
       "b": "adapted-float16",
       "purpose": "adapted Turbo vs adapted Small",
       "wer": {
-        "difference": -0.06719203649937786,
+        "difference": -0.07469679591986139,
         "ci95_clip": [
-          -0.08251653855826653,
-          -0.04321308906082217
+          -0.0900994005957667,
+          -0.05054660089357456
         ],
         "ci95_episode": [
-          -0.08166368894903607,
-          -0.04458638323748023
+          -0.09105307015599046,
+          -0.05098650921401234
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": -0.042618540255473146,
+        "difference": -0.04336787250802884,
         "ci95_clip": [
-          -0.05276447813310697,
-          -0.030173523892414806
+          -0.05362734002254766,
+          -0.03076102960309752
         ],
         "ci95_episode": [
-          -0.055318149563161355,
-          -0.026086766374846138
+          -0.05638833989174389,
+          -0.026363073728123458
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 1046,
-      "clips_more_errors": 320,
+      "clips_fewer_errors": 1076,
+      "clips_more_errors": 259,
       "identical_hypotheses": 12
     },
     {
@@ -990,31 +990,31 @@
       "b": "adapted-float16",
       "purpose": "unadapted Turbo vs adapted Small",
       "wer": {
-        "difference": -0.006538658599067997,
+        "difference": 0.00319675931574709,
         "ci95_clip": [
-          -0.02054690541779258,
-          0.008828386325243113
+          -0.010981887122555658,
+          0.018631265793561468
         ],
         "ci95_episode": [
-          -0.026577779785243068,
-          0.015400681693602883
+          -0.013154467849841206,
+          0.02123536627825097
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": 0.03488648944655421,
+        "difference": 0.039301945100890745,
         "ci95_clip": [
-          0.019964017490404596,
-          0.051526508174905034
+          0.024026251053903144,
+          0.05626151987897484
         ],
         "ci95_episode": [
-          0.02090000542540063,
-          0.052439190599846905
+          0.02566508037626795,
+          0.05639188963397436
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 798,
-      "clips_more_errors": 601,
+      "clips_fewer_errors": 752,
+      "clips_more_errors": 616,
       "identical_hypotheses": 1
     },
     {
@@ -1022,31 +1022,31 @@
       "b": "whisper-large-v3-turbo-float16",
       "purpose": "Cohere Transcribe Arabic vs unadapted Turbo",
       "wer": {
-        "difference": -0.05784761021787396,
+        "difference": -0.002293410105643253,
         "ci95_clip": [
-          -0.07303960077066743,
-          -0.04422509251527894
+          -0.01799245055113349,
+          0.011877249526806409
         ],
         "ci95_episode": [
-          -0.08093044078620008,
-          -0.04060645003556414
+          -0.026380033742885278,
+          0.021722076181114172
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": -0.04452327948476804,
+        "difference": -0.02774371733669837,
         "ci95_clip": [
-          -0.06068041048106367,
-          -0.030251451166308067
+          -0.04392847185928155,
+          -0.013434156690720275
         ],
         "ci95_episode": [
-          -0.06499447300827517,
-          -0.0310336110226209
+          -0.0477213550467501,
+          -0.013598717635147911
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 909,
-      "clips_more_errors": 449,
+      "clips_fewer_errors": 636,
+      "clips_more_errors": 770,
       "identical_hypotheses": 25
     },
     {
@@ -1054,31 +1054,31 @@
       "b": "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16",
       "purpose": "Cohere Transcribe Arabic vs adapted Turbo",
       "wer": {
-        "difference": 0.0028057676824358945,
+        "difference": 0.07558494156683826,
         "ci95_clip": [
-          -0.021941982063791915,
-          0.01899221984148169
+          0.051052631452519086,
+          0.09164483118761454
         ],
         "ci95_episode": [
-          -0.031375415512474795,
-          0.028003603827040608
+          0.0425367294491488,
+          0.10035257791184057
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": 0.03298175021725932,
+        "difference": 0.05346364924227093,
         "ci95_clip": [
-          0.02013997896486317,
-          0.043328485342664876
+          0.04069286026659139,
+          0.0637483534468518
         ],
         "ci95_episode": [
-          0.012169253383705253,
-          0.049782554935684786
+          0.03329801507830965,
+          0.06953142459041832
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 707,
-      "clips_more_errors": 683,
+      "clips_fewer_errors": 344,
+      "clips_more_errors": 1055,
       "identical_hypotheses": 1
     },
     {
@@ -1118,31 +1118,31 @@
       "b": "whisper-large-v3-turbo-float16",
       "purpose": "general Cohere vs unadapted Turbo",
       "wer": {
-        "difference": 0.22631566106326395,
+        "difference": 0.2818698611754947,
         "ci95_clip": [
-          0.20752715247640277,
-          0.24676322057317338
+          0.26259054862178455,
+          0.302388482308113
         ],
         "ci95_episode": [
-          0.19187358481651215,
-          0.2519000082559173
+          0.2459327331267064,
+          0.3099451232705612
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": 0.18799776193140558,
+        "difference": 0.20477732407947524,
         "ci95_clip": [
-          0.17028185647730457,
-          0.20445536366071546
+          0.18697702142790548,
+          0.2212973930489951
         ],
         "ci95_episode": [
-          0.15685858979510972,
-          0.21161908167876736
+          0.17302817447284213,
+          0.22900177045454628
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 153,
-      "clips_more_errors": 1338,
+      "clips_fewer_errors": 100,
+      "clips_more_errors": 1421,
       "identical_hypotheses": 2
     }
   ],
@@ -1152,6 +1152,6 @@
     "dataset_label comes from the release's language field (Arabic → 'emirati'); it is not a dialect annotation. No MSA-specific or pure-English test clips exist, so no claims are made for those varieties.",
     "contains_number uses digits and a small number-word list; names and technical terms need manual annotation.",
     "Timing is single-stream on an otherwise idle machine; it is not live caption latency or concurrent capacity.",
-    "Peak MPS memory is the driver allocation sampled after each clip in the final session, not an exact peak."
+    "Peak GPU memory: on MPS, the driver allocation sampled after each clip in the final session, not an exact peak; on CUDA, the allocator's own peak."
   ]
 }

@@ -9,6 +9,8 @@ same order. Then:
 Each model is scored with scripts/benchmark_mixat.py (same greedy decoding as the
 Mixat benchmarks), and a WER/CER table plus per-sentence hypotheses is printed.
 A model whose results already exist is not re-run; pass --rerun to force it.
+Models that are not on this machine are skipped; pass --download to fetch the
+Hugging Face ones first.
 """
 from __future__ import annotations
 
@@ -18,6 +20,8 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+
+from huggingface_hub import try_to_load_from_cache
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO = {".wav", ".m4a", ".mp3", ".flac", ".ogg", ".webm"}
@@ -35,11 +39,12 @@ def main():
     ap.add_argument("folder", type=Path)
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--rerun", action="store_true")
+    ap.add_argument("--download", action="store_true", help="fetch missing Hugging Face models")
     args = ap.parse_args()
 
     folder = args.folder.resolve()
     clips = sorted(p for p in folder.iterdir() if p.suffix.lower() in AUDIO)
-    lines = [l.strip() for l in (folder / "script.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+    lines = [s.strip() for s in (folder / "script.txt").read_text(encoding="utf-8").splitlines() if s.strip()]
     if len(clips) != len(lines):
         raise SystemExit(f"{len(clips)} recordings but {len(lines)} sentences in script.txt; they must match")
 
@@ -49,12 +54,18 @@ def main():
             f.write(json.dumps({"id": clip.stem, "meeting": "voice-test", "audio": str(clip),
                                 "reference": text, "split": "test"}, ensure_ascii=False) + "\n")
 
-    env = dict(os.environ, HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
+    env = dict(os.environ, TOKENIZERS_PARALLELISM="false")
+    if not args.download:
+        env["HF_HUB_OFFLINE"] = "1"
     results = {}
     for name in args.models.split(","):
         model = MODELS[name]
-        if model.startswith("/") and not Path(model).is_dir():
-            print(f"skip {name}: {model} not found")
+        if Path(model).is_absolute():
+            if not Path(model).is_dir():
+                print(f"skip {name}: {model} not found")
+                continue
+        elif not args.download and not isinstance(try_to_load_from_cache(model, "config.json"), str):
+            print(f"skip {name}: {model} not downloaded (pass --download)")
             continue
         out = folder / "results" / f"{name}.json"
         if args.rerun or not out.exists():

@@ -1,0 +1,18 @@
+{
+  "model": "/Users/khaledalmarri/Desktop/MAAI/S4/NLP/Project/Project code/models/whisper-small-mixat",
+  "condition": "adapted",
+  "dtype": "float16",
+  "device": "mps",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_length": 448,
+    "task": "transcribe",
+    "language": "auto-detect"
+  },
+  "load_seconds_last_session": 0.35014158400008455,
+  "peak_mps_driver_bytes_last_session": 1312964608,
+  "peak_process_rss_bytes_last_session": 1997684736,
+  "torch": "2.14.0",
+  "clips_in_manifest_test": 1584
+}

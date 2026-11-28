@@ -166,7 +166,7 @@ class StreamingTranscriber:
 
         mode = settings.streaming_mode
         if mode == "auto":
-            mode = "utterance" if self.asr.backend == "transformers" else "agreement"
+            mode = "utterance" if self.asr.backend in ("transformers", "cohere") else "agreement"
         self.mode = mode
         self.partials = True
         """Utterance mode only: decode provisional captions while speech runs on.
@@ -652,6 +652,8 @@ class StreamingTranscriber:
         "شكرا لكم على المشاهدة", "please subscribe", "subscribe",
         "thanks for listening", "الترجمة", "ترجمة نانسي قنقر",
         "اشتركوا في القناة", "لا تنسى الاشتراك في القناة", "شكرا للمشاهدة",
+        # Cohere Transcribe labels music-only audio rather than staying silent.
+        "موسيقى", "music",
     }
 
     _HALLUCINATION_SPANS = (

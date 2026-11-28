@@ -39,25 +39,44 @@ class Settings(BaseSettings):
     runtime state is never written here — see full_sight/db/engine.py."""
 
     # ---------------- ASR ----------------
-    asr_backend: Literal["mlx", "transformers"] = "mlx"
-    """mlx = fast Metal inference for the *unmodified* baseline.
-    transformers = required to run a locally fine-tuned (Emirati-adapted) model."""
+    asr_backend: Literal["auto", "mlx", "transformers", "faster_whisper", "cohere"] = "auto"
+    """auto = mlx on Apple silicon, faster_whisper where installed (the fast path
+    on an NVIDIA GPU), transformers otherwise; see full_sight/device.py.
+    mlx = fast Metal inference for the *unmodified* baseline.
+    faster_whisper = CTranslate2 inference with word timings, on CUDA or CPU; runs
+    an adapted checkpoint once it is converted (scripts/convert_ct2.py).
+    transformers = runs any checkpoint unconverted, on CUDA, MPS or CPU.
+    cohere = Cohere Transcribe (Conformer encoder-decoder, no word timings); chosen
+    automatically when the adapted checkpoint is one (full_sight.finetune.train_cohere)."""
 
     asr_model_baseline: str = "mlx-community/whisper-small-mlx"
     asr_model_baseline_hf: str = "openai/whisper-small"
+    asr_model_baseline_ct2: str = "Systran/faster-whisper-small"
+    asr_model_baseline_cohere: str = "CohereLabs/cohere-transcribe-arabic-07-2026"
+    """The same unmodified baseline, per runtime, so the arm does not change
+    with the machine."""
     asr_model_adapted: Path | None = None
-    """Path to the Emirati-adapted checkpoint produced by full_sight.finetune."""
+    """Path to the Emirati-adapted checkpoint produced by full_sight.finetune.
+    A CTranslate2 conversion in <path>/ct2 is used by the faster_whisper backend.
+    A Cohere Transcribe checkpoint selects the cohere backend by itself."""
 
     asr_condition: Literal["baseline", "adapted"] = "baseline"
     """Which arm of the experiment is live. Logged with every transcript."""
 
     asr_language: str | None = None
-    """None lets Whisper detect per window, which is what code-switched
-    Emirati/English speech needs. Set 'ar'/'en' only for controlled ablations."""
+    """Spoken language of the meeting. None (the default) detects it per
+    utterance among `asr_allowed_languages`, which handles Arabic meetings,
+    English meetings and code-switched Emirati/English alike. 'ar' or 'en' pins
+    it for a meeting known to be monolingual, which avoids misdetections on
+    short turns but transcribes the other language poorly."""
     asr_allowed_languages: list[str] = ["ar", "en"]
     """When detecting, choose only among these. Whisper labels noise as an
-    arbitrary language ("Obrigado.") — this keeps it to ones a meeting uses.
-    Empty = unrestricted. transformers backend only."""
+    arbitrary language ("Obrigado.") and Gulf Arabic sometimes as Persian or
+    Urdu — this keeps it to ones a meeting uses. Empty = unrestricted."""
+    asr_beam_size: int = 1
+    """Beam search width. 1 = greedy (lowest latency, what the reported
+    benchmarks used); 5 usually lowers WER at some latency cost. Not supported
+    by mlx-whisper, which stays greedy."""
 
     # ---------------- streaming ----------------
     sample_rate: int = 16_000
@@ -104,7 +123,8 @@ class Settings(BaseSettings):
     hf_token: str | None = None
 
     # ---------------- LLM ----------------
-    llm_backend: Literal["mlx", "transformers", "vllm"] = "mlx"
+    llm_backend: Literal["auto", "mlx", "transformers", "vllm"] = "auto"
+    """auto = mlx on Apple silicon, transformers (CUDA or CPU) elsewhere."""
     llm_vllm_url: str = "http://127.0.0.1:8020/v1"
     llm_vllm_model: str = "fullsight-qwen"
     llm_vllm_timeout: float = 120.0
@@ -136,15 +156,36 @@ class Settings(BaseSettings):
     ocr_dpi: int = 200
 
     # ---------------- TTS ----------------
-    tts_backend: Literal["edge", "say"] = "say"
+    tts_backend: Literal["auto", "edge", "say", "chatterbox", "omnivoice"] = "auto"
+    """auto = macOS `say` on a Mac, chatterbox elsewhere. chatterbox and
+    omnivoice are local multilingual (Arabic + English) models that speak in a
+    cloned voice; install requirements-voice.txt. omnivoice (Apache 2.0) clones
+    from a 3-10 s clip and needs its transcript beside it (<clip>.txt)."""
+    tts_seed: int = 1
+    """omnivoice only: sampling seed, so a summary always sounds the same way."""
+    tts_arabic_lexicon: Path | None = Path(__file__).parent / "tts" / "tashkeel.txt"
+    """omnivoice only: words given tashkeel before Arabic synthesis, one
+    `word diacritised` pair per line. None = text is read as written."""
     external_tts_allowed: bool = False
     """Deployment opt-in for sending approved text to an external TTS provider."""
     tts_voice_ar: str = "ar-AE-HamdanNeural"
     tts_voice_en: str = "en-US-AndrewNeural"
+    tts_voice_reference: Path | None = None
+    """A clean WAV of the voice to speak in (chatterbox: 10-30 s; omnivoice:
+    3-10 s plus a <clip>.txt transcript). Use only a voice whose owner has
+    consented — your own. None = the model's default voice."""
+    tts_voice_reference_ar: Path | None = None
+    """Optional Arabic-speech reference; the cloned accent follows the clip, so
+    an Arabic sample sounds better for Arabic summaries. Falls back to the above."""
+    tts_voice_adapter: Path | None = None
+    """chatterbox only: a voice fine-tune from full_sight.finetune.train_chatterbox
+    (a step-N folder), which carries the speaker's accent and delivery beyond what
+    the reference clip gives. Use it with the references it was trained with."""
 
     # ---------------- resources ----------------
     sequential_models: bool = True
-    """36 GB unified memory: hold one large model at a time (proposal §2)."""
+    """Hold one large model at a time: 36 GB unified memory on the Mac, 12 GB
+    of VRAM on the PC (proposal §2)."""
 
     # ---------------- server ----------------
     host: str = "127.0.0.1"

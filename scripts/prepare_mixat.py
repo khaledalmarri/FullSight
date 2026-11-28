@@ -79,7 +79,8 @@ def main():
                                  "source_filename": source, "duration": duration, "pcm_sha256": digest})
                     counts[split] += 1
                     durations[split] += duration
-    (args.output / "manifest.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    (args.output / "manifest.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
+                                                encoding="utf-8")
     provenance = {"dataset": REPO, "revision": REVISION, "license": "CC-BY-NC-SA-4.0",
                   "publisher": "https://github.com/mbzuai-nlp/mixat",
                   "updated_release_link": "https://github.com/mbzuai-nlp/PolyWER",
@@ -88,7 +89,8 @@ def main():
                   "targets": "transcript; square bracket delimiters removed, whitespace collapsed; no translation",
                   "split_policy": "official train/test; no dev; fixed training budget",
                   "limitation": "No utterance speaker IDs; speaker-disjointness cannot be independently audited."}
-    (args.output / "provenance.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2))
+    (args.output / "provenance.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2),
+                                                 encoding="utf-8")
     print(json.dumps({"counts": dict(counts), "seconds": dict(durations), "excluded": len(excluded)}), flush=True)
 
 

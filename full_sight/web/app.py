@@ -44,9 +44,11 @@ from fastapi import (
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
+from ..asr.whisper_backend import resolve_backend
 from ..audio.sources import list_input_devices, open_source
 from ..config import settings
 from ..db import init_db
+from ..device import resolve_llm_backend, torch_device
 from ..directory import directory
 from ..directory.auth import AuthError, auth
 from ..directory.passwords import WeakPasswordError
@@ -56,6 +58,14 @@ from ..ingest.extract import SUPPORTED_SUFFIXES, ocr_available
 from ..session.meeting import MeetingSession, manager
 
 log = logging.getLogger(__name__)
+
+
+def _asr_backend_in_use() -> str:
+    """The runtime the live arm resolves to, e.g. 'cohere' for a Cohere fine-tune."""
+    try:
+        return resolve_backend(settings.asr_condition, settings.asr_backend)
+    except (ValueError, FileNotFoundError) as exc:
+        return f"misconfigured: {exc}"
 
 
 def _as_epoch(value) -> float | None:
@@ -122,9 +132,11 @@ def create_app() -> FastAPI:
     async def health() -> dict:
         return {
             "status": "ok",
-            "asr_backend": settings.asr_backend,
+            "asr_backend": _asr_backend_in_use(),
             "asr_condition": settings.asr_condition,
-            "llm_backend": settings.llm_backend,
+            "asr_language": settings.asr_language or "auto",
+            "device": torch_device(),
+            "llm_backend": resolve_llm_backend(settings.llm_backend),
             "llm_model": settings.llm_model,
             "ocr_available": ocr_available(),
             "supported_uploads": sorted(SUPPORTED_SUFFIXES),

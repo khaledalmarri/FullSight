@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from urllib.parse import urlparse
 
 from ..config import settings
+from ..device import empty_cache, resolve_llm_backend, torch_device
 from ..model_cache import local_model_path
 from ..utils import dtype_kwarg
 
@@ -115,12 +116,14 @@ class LLM:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        device = "mps" if torch.backends.mps.is_available() else "cpu"
+        device = torch_device()
         log.info("loading LLM (transformers/%s): %s", device, self.model_id)
         self._tokenizer = AutoTokenizer.from_pretrained(local_model_path(self.model_id), local_files_only=True)
+        # bfloat16 on a GPU: Qwen3-4B is ~8 GB there, inside 12 GB of VRAM once
+        # sequential_models has evicted Whisper.
         self._model = AutoModelForCausalLM.from_pretrained(
             local_model_path(self.model_id), local_files_only=True,
-            **dtype_kwarg(torch.bfloat16 if device == "mps" else torch.float32),
+            **dtype_kwarg(torch.bfloat16 if device in ("cuda", "mps") else torch.float32),
         ).to(device).eval()
         self._device = device
 
@@ -128,16 +131,7 @@ class LLM:
         with self._lock:
             self._model = None
             self._tokenizer = None
-        try:
-            import gc
-
-            import torch
-
-            gc.collect()
-            if torch.backends.mps.is_available():
-                torch.mps.empty_cache()
-        except Exception:
-            pass
+        empty_cache()
 
     # ---------------- generation ----------------
 
@@ -207,9 +201,10 @@ def load_llm() -> LLM:
     global _INSTANCE
     with _LOCK:
         if _INSTANCE is None:
-            model_id = settings.llm_vllm_model if settings.llm_backend == "vllm" else (
-                settings.llm_model if settings.llm_backend == "mlx" else settings.llm_model_hf)
-            _INSTANCE = LLM(model_id, settings.llm_backend)
+            backend = resolve_llm_backend(settings.llm_backend)
+            model_id = settings.llm_vllm_model if backend == "vllm" else (
+                settings.llm_model if backend == "mlx" else settings.llm_model_hf)
+            _INSTANCE = LLM(model_id, backend)
         return _INSTANCE
 
 

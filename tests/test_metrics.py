@@ -28,6 +28,10 @@ class TestWer:
     def test_punctuation_and_case_ignored(self):
         assert wer("The Budget, approved!", "the budget approved").rate == 0.0
 
+    def test_arabic_punctuation_ignored(self):
+        assert wer("نعم، تمت الموافقة؛ متى؟", "نعم تمت الموافقة متى").rate == 0.0
+        assert cer("فلانة، وفلان", "فلانه وفلان") == 0.0
+
     def test_arabic_orthography_folded(self):
         # Same words, different alef and ta-marbuta conventions: not an error.
         assert wer("أحمد راجع المنصة", "احمد راجع المنصه").rate == 0.0

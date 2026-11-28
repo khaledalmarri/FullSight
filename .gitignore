@@ -44,8 +44,14 @@ frontend/out/
 data/mixat/audio/
 data/mixat-probe/audio/
 data/english/*/audio/
+data/english-train/audio/
 data/voice-test/
+# Voice-cloning reference recordings are personal biometric data.
+data/voice/
+my voice/
 
 # Scratch
 tmp/
 *.log
+.venv-omni/
+.venv-habibi/

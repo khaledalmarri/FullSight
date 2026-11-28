@@ -47,7 +47,7 @@ recorded in `data/experiments/mixat-whisper-small/activation.json`.
 
 The earlier 64-clip benchmark used float32 evaluation. Production inference uses
 float16 on MPS. On the full 1,584-clip test set (2026-10-02), float16 and float32
-gave the same corpus WER (34.14%, episode CI of the difference ±0.04 pp); see
+gave the same corpus WER (27.62% vs 27.63%, episode CI of the difference within ±0.04 pp); see
 `data/experiments/full-test/RESULTS.md`. Live caption latency has not been benchmarked.
 The API and generation smoke checks do not establish multi-user capacity.
 

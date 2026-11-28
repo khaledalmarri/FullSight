@@ -1,0 +1,19 @@
+{
+  "model": "openai/whisper-small",
+  "condition": "whisper-small",
+  "dtype": "float16",
+  "device": "cuda",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_length": 448,
+    "task": "transcribe",
+    "language": "auto-detect"
+  },
+  "load_seconds_last_session": 0.8711229000000458,
+  "peak_mps_driver_bytes_last_session": 0,
+  "peak_cuda_allocated_bytes_last_session": 590598656,
+  "peak_process_rss_bytes_last_session": 2268889088,
+  "torch": "2.11.0+cu128",
+  "clips_in_manifest_test": 1584
+}

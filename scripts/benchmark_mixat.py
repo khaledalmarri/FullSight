@@ -12,6 +12,7 @@ import torch
 from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from full_sight.device import torch_device  # noqa: E402
 from full_sight.eval.dataset import load_manifest  # noqa: E402
 from full_sight.eval.metrics import ErrorRate, cer, wer  # noqa: E402
 from full_sight.utils import dtype_kwarg  # noqa: E402
@@ -44,7 +45,8 @@ def main():
     # (fp16 for Large-v3), which mismatches the fp32 features and the other runs.
     model = WhisperForConditionalGeneration.from_pretrained(
         args.model, local_files_only=True, **dtype_kwarg(torch.float32))
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    # fp32 everywhere, including CUDA, so scores stay comparable with the frozen sample.
+    device = torch_device()
     model.to(device).eval()
     model.generation_config.language = None
     model.generation_config.task = "transcribe"
@@ -71,7 +73,7 @@ def main():
               "mean_utterance_cer": float(np.mean([r['cer'] for r in records])),
               "seconds": time.monotonic() - started, "records": records}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k != 'records'}), flush=True)
 
 

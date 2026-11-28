@@ -1,0 +1,15 @@
+# ---- NVIDIA GPU (Windows / Linux) backends — the PC counterpart of requirements-apple.txt ----
+# Install the CUDA build of torch FIRST, or pip installs the CPU-only build:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
+faster-whisper>=1.1    # CTranslate2 Whisper: fast GPU decoding with word timings
+ctranslate2>=4.5       # also converts fine-tuned checkpoints (scripts/convert_ct2.py)
+bitsandbytes>=0.45     # optional 8-bit AdamW for full fine-tunes on 12 GB (--optim adamw_bnb_8bit)
+psutil>=6.0            # peak-memory reporting where POSIX `resource` does not exist
+# Cohere Transcribe Arabic (scripts/benchmark_asr_full.py): its processor needs these.
+librosa>=0.10
+sentencepiece>=0.2
+protobuf>=5.0
+# Windows Smart App Control blocks an unsigned DLL in scikit-learn 1.9.1
+# (sklearn/metrics/cluster/_expected_mutual_info_fast), which transformers imports
+# during generate(); 1.8.0 loads. scikit-learn comes in via sentence-transformers.
+scikit-learn==1.8.0; sys_platform == "win32"

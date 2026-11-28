@@ -102,7 +102,7 @@ External search provider and the handling of confidential content in queries are
 - [ ] Missing owners/deadlines are **Not specified**, rather than invented.
 - [x] Users can copy extracted action items; no status tracking or action-management workflow.
 - [x] Organizer can edit both text summaries and must approve them before downloads or audio generation.
-- [ ] Generate Arabic and English spoken summaries through a TTS API using approved summary text.
+- [ ] Generate Arabic and English spoken summaries from approved summary text: locally with Chatterbox Multilingual, optionally in the organizer's own consented cloned voice, or through an approved external TTS API.
 - [x] Editing summary text after approval requires renewed approval and regeneration of affected audio; outdated MP3s must not appear current.
 - [x] Approved outputs download as **PDF and MP3**.
 
@@ -110,11 +110,12 @@ Audio editing means editing summary text and regenerating speech, not trimming o
 
 ## 7. Agreed model architecture and research evaluation
 
-Planned components: local ASR (Whisper Small baseline, Emirati adaptation experiment), local LLM (Qwen3-4B starting candidate) for agenda, translation, questions and summaries, and external TTS API. Target development machine: Apple M4 Max with 36 GB unified memory. Model choices and concurrent performance require validation on that machine.
+Planned components: local ASR (Whisper Small baseline, Emirati adaptation experiment), local LLM (Qwen3-4B starting candidate) for agenda, translation, questions and summaries, and TTS (local Chatterbox Multilingual with optional own-voice cloning; an external TTS API only after approval). Development machines: Apple M4 Max with 36 GB unified memory, and a Windows PC with an NVIDIA RTX 4070 SUPER (12 GB, CUDA). Model choices and concurrent performance require validation on that machine.
 
 - [ ] Verify document extraction on Arabic/English Word, PDF and PowerPoint, including tables and slide reading order.
 - [ ] Evaluate agenda coverage and source grounding against human references.
 - [ ] Compare base and adapted ASR on identical held-out meetings and speakers, with no training/test leakage.
+- [ ] Benchmark **Cohere Transcribe Arabic** (2B, Apache 2.0, open weights) on the Mixat test set against the adapted Whisper Large-v3 Turbo (20.15% WER / 6.55% CER after the 25 October scoring correction). Falcon-ASR (TII) is excluded until its weights are published; in October 2026 it was demo-only.
 - [ ] Report transcription error separately for Emirati, MSA, English and mixed-language speech.
 - [ ] Measure stable original-caption and translated-caption delay from the end of a spoken phrase.
 - [ ] Assess translation meaning and bilingual summary factual accuracy/coverage with bilingual human review.
@@ -122,6 +123,7 @@ Planned components: local ASR (Whisper Small baseline, Emirati adaptation experi
 - [ ] Evaluate decisions and action extraction, including owners/deadlines and invented commitments.
 - [ ] Evaluate speaker attribution, evidence-supported Q&A, and refusal to invent unsupported answers.
 - [ ] Check Arabic/English TTS intelligibility and faithfulness to approved text.
+- [ ] Record the organizer's own voice from the scripted English and Arabic sentences in `docs/voice-scripts/`, and compare cloned-voice summaries with the stock voice for intelligibility, accent and faithfulness.
 - [ ] Measure multi-user performance and memory under the intended demo load.
 
 Numeric acceptance targets, participant capacity, meeting length, and maximum file size remain to be set from initial measurements, not assumed.
@@ -188,7 +190,7 @@ Gap log template:
 | Local ASR | Multilingual **openai/whisper-small** (not small.en) | Original-language Emirati/MSA/English transcription | Compare original model with fine-tuned version using permitted Mixat audio/transcripts and consented meeting training data |
 | Local LLM | **Qwen/Qwen3-4B**, quantized for inference where appropriate | Document-grounded agendas, MSA/English translation, private Q&A, structured bilingual summaries and actions | Prompting first; optional LoRA only after baseline evaluation and sufficient labeled examples |
 | Local speaker diarization | **pyannote speaker-diarization-community-1**, provisional candidate from earlier proposal | Speaker 1/2 labels for mixed audio | No custom training planned; test local compatibility and label quality before adoption |
-| TTS | External Arabic/English TTS API; provider not selected | Read approved summaries and export MP3 | No voice-model training; validate voices and approved-text handling |
+| TTS | Local **Chatterbox Multilingual** (MIT); external Arabic/English TTS API optional, provider not selected | Read approved summaries and export MP3, optionally in the organizer's own voice | Zero-shot cloning from a short consented reference first; fine-tune on the organizer's own scripted recordings (30–60 min per language) only if cloning falls short. Habibi-TTS's UAE checkpoint is a non-commercial (CC-BY-NC-SA) Emirati-accent alternative. Only the owner's own, consented voice |
 
 These are planned components, not proof that the existing platform already uses them. Whisper transcribes; the LLM translates into the requested caption language. Speaker diarization and document extraction are separate supporting components.
 
@@ -310,8 +312,9 @@ These checks record completed implementation and bounded verification, not gener
 
 ### 2. Complete the ASR benchmark
 
-- [x] Evaluate original and adapted Whisper on all **1,584 prepared official test clips**, using identical audio, decoding and normalization. Do not tune on this test set. Corpus WER **70.43% → 34.14%** (float32), ΔWER −36.28 pp, episode-bootstrap 95% CI [−45.66, −26.63]; corpus CER 44.08% → 12.73%. Adaptation meets the predeclared improvement criterion. Evidence: `data/experiments/full-test/RESULTS.md`.
-- [x] Compare deployed **float16 MPS** inference with the earlier **float32** configuration on identical clips. Adapted ΔWER 0.00 pp, CI [−0.04, 0.04]; original −0.00 pp, CI [−0.95, 0.80]. Both are within the predeclared ±1 pp equivalence margin.
+- [x] Evaluate original and adapted Whisper on all **1,584 prepared official test clips**, using identical audio, decoding and normalization. Do not tune on this test set. Corpus WER **66.26% → 27.63%** (float32), ΔWER −38.63 pp, episode-bootstrap 95% CI [−47.87, −29.14]; corpus CER 42.89% → 10.88%. Adaptation meets the predeclared improvement criterion. Evidence: `data/experiments/full-test/RESULTS.md`.
+- [x] Compare deployed **float16 MPS** inference with the earlier **float32** configuration on identical clips. Adapted ΔWER −0.01 pp, CI [−0.04, 0.03]; original 0.02 pp, CI [−0.93, 0.83]. Both are within the predeclared ±1 pp equivalence margin.
+- [x] *Scoring correction, 25 October 2026:* `normalise_for_scoring` kept Arabic punctuation (، ؛ ؟), which sits inside the Arabic Unicode block it preserved, so a comma attached to a word counted as a substitution. The protocol already required punctuation removal; the code now does it. All saved runs were rescored from their stored hypotheses (`scripts/rescore_asr.py`, no model re-run) and both RESULTS.md files regenerated. Every condition's WER fell 4–7 pp; rankings, adaptation conclusions and the precision equivalence are unchanged. Earlier figures (e.g. 70.43% → 34.14%) are superseded.
 - [x] Save per-clip references/predictions, substitutions/deletions/insertions, corpus WER, corpus CER and mean utterance CER; label aggregation explicitly. Per-clip JSONL per condition in `data/experiments/full-test/`. The 64 sample clips reproduce the earlier float32 hypotheses exactly (64/64 for both models).
 - [x] Report paired confidence intervals, runtime, real-time factor (processing time / audio duration) and peak memory. Resample whole meeting/source groups when known; document independence limitations when metadata is unavailable. Clip and 14-episode bootstrap CIs; adapted float16 RTF 0.026, median/p95 0.35/0.47 s per clip, sampled MPS driver memory 1.31 GB (single stream, idle machine).
 - [ ] Analyze Arabic-heavy, English-heavy and code-switched speech, names, technical terms, numbers and dates. Do not claim dialect-specific performance without suitable reference labels. *Partial:* label/script/number breakdowns and token recall done (English-token recall 10.2% → 66.4%; runaway clips 56 → 1). Names, technical terms and dates need manual annotation. Only 2 English-heavy clips exist; no MSA/pure-English test clips.

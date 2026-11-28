@@ -220,6 +220,12 @@ class TestHallucinationFilter:
         assert self._t()._is_hallucination(
             {"text": "na na na na na na na", "no_speech_prob": 0.1, "avg_logprob": -0.3})
 
+    def test_cohere_music_label_rejected_without_scores(self):
+        # Cohere segments carry neither a silence score nor a log-probability.
+        assert self._t()._is_hallucination({"text": "موسيقى", "avg_logprob": None, "words": None})
+        assert not self._t()._is_hallucination(
+            {"text": "أهلاً حياكم الله في حلقة جديدة.", "avg_logprob": None, "words": None})
+
     def test_real_speech_kept(self):
         assert not self._t()._is_hallucination(
             {"text": "The allocation is fourteen million dirhams.",
@@ -264,6 +270,14 @@ class ScriptedSource:
             for _ in range(int(seconds / 0.5)):
                 level = 0.1 if kind == "speech" else 0.0
                 yield np.full(block, level, dtype=np.float32)
+
+
+def test_backends_without_word_timings_use_utterance_mode(monkeypatch):
+    monkeypatch.setattr(settings, "streaming_mode", "auto")
+    for backend, mode in (("transformers", "utterance"), ("cohere", "utterance"), ("fake", "agreement")):
+        asr = SegmentASR()
+        asr.backend = backend
+        assert StreamingTranscriber(asr=asr).mode == mode
 
 
 class TestUtteranceMode:
