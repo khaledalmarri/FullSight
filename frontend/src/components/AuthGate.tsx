@@ -14,6 +14,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
 import { useAuth } from "@/lib/auth";
+import { LogoMark } from "./Logo";
 
 const PUBLIC_ROUTES = ["/login"];
 
@@ -31,7 +32,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-muted">
+      <div role="status" className="flex min-h-screen flex-col items-center justify-center gap-4 text-sm text-muted">
+        <span className="brand-mark animate-pulse"><LogoMark size={25} /></span>
         Loading…
       </div>
     );
@@ -41,7 +43,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
     // The redirect above is in flight; rendering the app here would flash
     // signed-in chrome at someone who is not signed in.
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-muted">
+      <div role="status" className="flex min-h-screen flex-col items-center justify-center gap-4 text-sm text-muted">
+        <span className="brand-mark animate-pulse"><LogoMark size={25} /></span>
         Redirecting to sign in…
       </div>
     );

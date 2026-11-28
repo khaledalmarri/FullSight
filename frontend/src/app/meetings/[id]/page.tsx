@@ -3,7 +3,7 @@
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { useAsyncEffect } from "@/lib/useLoader";
@@ -21,7 +21,11 @@ import {
   Field,
   inputClass,
   formatWhen,
+  ErrorState,
+  PageSkeleton,
+  Spinner,
 } from "@/components/ui";
+import { Icon } from "@/components/Icon";
 import { AgendaRewrite } from "@/components/meeting/AgendaRewrite";
 import { Chat } from "@/components/meeting/Chat";
 import { endMeeting, type Run } from "@/components/meeting/run";
@@ -42,6 +46,8 @@ export default function MeetingPage() {
   const { t, language } = useI18n();
   const [meeting, setMeeting] = useState<MeetingDetail | null>(null);
   const [error, setError] = useState("");
+  // 404/403 on the first load: the page shows a full message and stops polling.
+  const [blocked, setBlocked] = useState<number | null>(null);
   const [busy, setBusy] = useState("");
   const [segments, setSegments] = useState<TranscriptSegment[]>([]);
   const [captionLang, setCaptionLang] = useState("original");
@@ -57,16 +63,21 @@ export default function MeetingPage() {
       await refresh();
       await loadTranscript("original");
     } catch (e) {
+      if (e instanceof ApiError && (e.status === 404 || e.status === 403)) setBlocked(e.status);
       setError((e as Error).message);
     }
   }, [refresh, loadTranscript]);
   useEffect(() => {
+    if (blocked) return;
     const timer = setInterval(
-      () => refresh().catch((e) => setError(e.message)),
+      () => refresh().catch((e) => {
+        if (e instanceof ApiError && (e.status === 404 || e.status === 403)) setBlocked(e.status);
+        setError(e.message);
+      }),
       5000,
     );
     return () => clearInterval(timer);
-  }, [refresh]);
+  }, [refresh, blocked]);
   const run: Run = async (label, action) => {
     setBusy(label);
     setError("");
@@ -79,9 +90,34 @@ export default function MeetingPage() {
       setBusy("");
     }
   };
-  if (!meeting)
+  if (blocked === 404)
     return (
-      <Panel>{error || t("Loading meeting…", "جار تحميل الاجتماع…")}</Panel>
+      <ErrorState
+        title={t("Meeting not found", "الاجتماع غير موجود")}
+        message={t(
+          "This meeting may have been deleted, or the link is wrong.",
+          "ربما حُذف هذا الاجتماع أو أن الرابط غير صحيح.",
+        )}
+      />
+    );
+  if (blocked === 403)
+    return (
+      <ErrorState
+        title={t("You don't have access to this meeting", "ليس لديك صلاحية الوصول إلى هذا الاجتماع")}
+        message={t(
+          "Only the organizer and invited accounts can open it. Ask the organizer to invite you.",
+          "يمكن فتحه للمنظم والحسابات المدعوة فقط. اطلب من المنظم دعوتك.",
+        )}
+      />
+    );
+  if (!meeting)
+    return error ? (
+      <ErrorState
+        title={t("The meeting could not be loaded", "تعذر تحميل الاجتماع")}
+        message={error}
+      />
+    ) : (
+      <PageSkeleton label={t("Loading meeting…", "جار تحميل الاجتماع…")} />
     );
   const host = meeting.organizer === user?.account;
   const editable = host && meeting.state === "prepared";
@@ -102,7 +138,10 @@ export default function MeetingPage() {
     <>
       <Panel>
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/dashboard">{t("← Dashboard", "لوحة الاجتماعات ←")}</Link>
+          <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-accent">
+            <Icon name="back" width={16} height={16} className="rtl:rotate-180" />
+            {t("Dashboard", "لوحة الاجتماعات")}
+          </Link>
           <StatusBadge status={meeting.status} />
           <span className="ms-auto text-xs text-muted">
             {t(
@@ -114,18 +153,33 @@ export default function MeetingPage() {
         <h1 className="page-heading mt-5" dir="auto">
           {meeting.title}
         </h1>
-        <p className="text-sm text-muted">{formatWhen(meeting, language)}</p>
-        <p className="text-sm text-muted">
-          {t("Organizer: ", "المنظم: ")}
-          {meeting.organizer}
-        </p>
-        <p className="text-sm text-muted" dir="auto">
-          {meeting.place}
-        </p>
-        <p className="mt-1 text-xs text-muted">
-          {t("Invited: ", "المدعوون: ")}
-          {meeting.invitees.join(", ")}
-        </p>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+          <li className="flex items-center gap-2">
+            <Icon name="clock" width={16} height={16} />
+            {formatWhen(meeting, language)}
+          </li>
+          {meeting.place && (
+            <li className="flex min-w-0 items-center gap-2" dir="auto">
+              <Icon name="pin" width={16} height={16} />
+              <span className="truncate">{meeting.place}</span>
+            </li>
+          )}
+          <li className="flex items-center gap-2">
+            <Icon name="user" width={16} height={16} />
+            <span className="sr-only">{t("Organizer: ", "المنظم: ")}</span>
+            {meeting.organizer}
+          </li>
+        </ul>
+        {meeting.invitees.length > 0 && (
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-medium text-muted">{t("Invited", "المدعوون")}</span>
+            {meeting.invitees.map((a) => (
+              <span key={a} className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-xs text-ink">
+                {a}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="mt-4 flex flex-wrap gap-2">
           {canEnter && (
             <Link
@@ -187,7 +241,8 @@ export default function MeetingPage() {
         </div>
       )}
       {busy && (
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="flex items-center gap-2 text-sm text-muted">
+          <Spinner className="text-accent" />
           {t("Working…", "جار التنفيذ…")}
         </p>
       )}

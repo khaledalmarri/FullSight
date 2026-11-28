@@ -3,6 +3,8 @@
 import { useI18n } from "@/lib/i18n";
 import type { ReactNode } from "react";
 import type { MeetingRow, MeetingStatus } from "@/lib/types";
+import Link from "next/link";
+import { Icon } from "./Icon";
 
 export function Panel({
   title,
@@ -165,5 +167,69 @@ export function EmptyState({ children }: { children: ReactNode }) {
     <p className="rounded-xl border border-dashed border-line bg-canvas/60 px-5 py-8 text-center text-sm leading-6 text-muted">
       {typeof children === "string" ? t(children.trim()) : children}
     </p>
+  );
+}
+
+/** A small inline activity indicator for buttons and status lines. */
+export function Spinner({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-block h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent ${className}`}
+    />
+  );
+}
+
+/** Full-panel message for a page that could not load: missing, forbidden or offline. */
+export function ErrorState({
+  title,
+  message,
+  backHref = "/dashboard",
+  backLabel,
+}: {
+  title: string;
+  message: string;
+  backHref?: string;
+  backLabel?: string;
+}) {
+  const { t } = useI18n();
+  return (
+    <section
+      role="alert"
+      className="surface flex flex-col items-center gap-4 rounded-2xl border border-line bg-panel px-6 py-14 text-center"
+    >
+      <span className="stat-icon bg-amber-50 text-amber-700">
+        <Icon name="alert" />
+      </span>
+      <div className="max-w-md space-y-2">
+        <h1 className="text-xl font-semibold">{title}</h1>
+        <p className="text-sm leading-6 text-muted">{message}</p>
+      </div>
+      <Link
+        href={backHref}
+        className="inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-medium text-accent hover:bg-accent-soft"
+      >
+        <Icon name="back" width={16} height={16} className="rtl:rotate-180" />
+        {backLabel ?? t("Back to overview", "العودة إلى النظرة العامة")}
+      </Link>
+    </section>
+  );
+}
+
+/** Placeholder blocks shown while a page's data loads, sized like the real layout. */
+export function PageSkeleton({ label }: { label: string }) {
+  return (
+    <div role="status" aria-label={label} className="flex flex-col gap-6">
+      <div className="surface space-y-4 rounded-2xl border border-line bg-panel p-6">
+        <div className="h-4 w-28 animate-pulse rounded bg-canvas" />
+        <div className="h-8 w-2/3 animate-pulse rounded bg-canvas" />
+        <div className="h-4 w-1/2 animate-pulse rounded bg-canvas" />
+      </div>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {[1, 2].map((n) => (
+          <div key={n} className="h-56 animate-pulse rounded-2xl border border-line bg-panel" />
+        ))}
+      </div>
+    </div>
   );
 }

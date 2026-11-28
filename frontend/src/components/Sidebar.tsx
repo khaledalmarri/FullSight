@@ -35,12 +35,12 @@ export function Sidebar({ onSchedule }: { onSchedule: () => void }) {
       <button className="icon-button mobile-nav-toggle" aria-label={t("Toggle navigation", "إظهار التنقل")} aria-expanded={expanded} aria-controls="workspace-navigation" onClick={() => setExpanded(!expanded)}><Icon name={expanded ? "close" : "menu"} /></button>
     </div>
     <div id="workspace-navigation" className={`${expanded ? "flex" : "hidden"} min-h-0 flex-1 flex-col gap-7 md:flex`}>
-      <button onClick={() => { onSchedule(); setExpanded(false); }} className="schedule-button"><Icon name="plus" />{t("Schedule meeting", "جدولة اجتماع")}</button>
+      <button onClick={() => { onSchedule(); setExpanded(false); }} className="schedule-button" aria-current={pathname === "/meetings/new" ? "page" : undefined}><Icon name="plus" />{t("Schedule meeting", "جدولة اجتماع")}</button>
       <div>
         <p className="nav-label">{t("Workspace", "مساحة العمل")}</p>
         <nav aria-label={t("Workspace navigation", "التنقل في مساحة العمل")} className="space-y-1">
           {nav.map(({ href, label, icon }) => {
-            const active = pathname === href || (href === "/dashboard" && pathname.startsWith("/meetings/"));
+            const active = pathname === href || (href === "/dashboard" && pathname.startsWith("/meetings/") && pathname !== "/meetings/new");
             return <Link key={href} href={href} className={`nav-link ${active ? "nav-link-active" : ""}`} aria-current={active ? "page" : undefined} onClick={() => setExpanded(false)}><Icon name={icon} />{label}</Link>;
           })}
         </nav>

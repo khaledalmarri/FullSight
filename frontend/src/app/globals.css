@@ -42,7 +42,8 @@ h1 { letter-spacing: -.035em; line-height: 1.2; }
 .workspace-sidebar { display: flex; flex-direction: column; gap: 32px; padding: 28px 20px; background: #fff; border-inline-end: 1px solid var(--color-line); flex-shrink: 0; }
 .brand-mark { display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 13px; background: var(--color-accent); color: white; }
 .schedule-button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 16px; border-radius: 10px; background: var(--color-accent); color: white; font-size: 14px; font-weight: 600; box-shadow: 0 3px 6px #12665714; transition: background .15s; }
-.schedule-button:hover { background: #0c5145; }
+.schedule-button:hover, .schedule-button[aria-current="page"] { background: #0c5145; }
+.schedule-button[aria-current="page"] { box-shadow: 0 0 0 3px var(--color-accent-soft); }
 .nav-label { margin: 0 12px 12px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); font-weight: 650; }
 .nav-link { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--color-muted); transition: background .15s; }
 .nav-link:hover { background: var(--color-canvas); color: var(--color-ink); }
@@ -50,7 +51,7 @@ h1 { letter-spacing: -.035em; line-height: 1.2; }
 .icon-button { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; border-radius: 8px; color: var(--color-muted); }
 .icon-button:hover { background: var(--color-canvas); color: var(--color-accent); }
 .avatar { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border: 1px solid #d0e5de; border-radius: 50%; background: #e9f3ef; color: var(--color-accent); font-size: 12px; font-weight: 650; flex-shrink: 0; }
-.workspace-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 32px; border-bottom: 1px solid var(--color-line); background: #ffffffc9; }
+.workspace-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 32px; border-bottom: 1px solid var(--color-line); background: #ffffffd9; position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
 .page-heading { font-size: clamp(26px, 3vw, 34px); font-weight: 650; letter-spacing: -.035em; }
 .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 650; color: var(--color-accent); }
 .surface { box-shadow: 0 2px 4px #192b3503; }
