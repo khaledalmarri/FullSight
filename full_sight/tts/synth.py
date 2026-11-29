@@ -277,7 +277,10 @@ def _synth_omnivoice(text: str, language: str, out_path: Path) -> Path:
         text = apply_lexicon(text, load_lexicon(settings.tts_arabic_lexicon))
     log.info("synthesising %s with omnivoice", language)
     device = torch_device()
-    model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=device, dtype=inference_dtype(device))
+    # float16 on Apple's MPS stalls in a dtype-cast loop once text passes a
+    # sentence or two (40+ CPU-minutes, no audio); float32 runs at about real time.
+    dtype = torch.float32 if device == "mps" else inference_dtype(device)
+    model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map=device, dtype=dtype)
     sr = 24000
     try:
         prompt = model.create_voice_clone_prompt(ref_audio=reference, ref_text=ref_text)
