@@ -1,0 +1,43 @@
+{
+  "_status": "DRAFT written from the ASR transcripts; check every item against the audio, then delete this line",
+  "key_facts": [
+    "There are 8 A100 GPUs",
+    "Average GPU utilisation is about 45%",
+    "Target: raise utilisation to 75% next month and cut operating cost by 20% without hurting user experience",
+    "Some GPUs are overloaded while others sit idle, which delays some users",
+    "Average time to first token is about 1.5 seconds; target is under 800 ms under the agreed test conditions"
+  ],
+  "decisions": [
+    "The proposal to buy 4 more GPUs is suspended until current resources are used efficiently",
+    "Production rollout of the new scheduler moves from 20 December to 28 December, conditional on tests passing and technical-team approval",
+    "The scheduler must not be applied directly to production; test it in a separate environment first",
+    "NVIDIA Dynamo is NOT decided; needs further study of benefits and compatibility"
+  ],
+  "actions": [
+    {
+      "description": "Analyse GPU usage over the last 7 days: peak times, request counts, average memory and compute use",
+      "owner": "Abdullah",
+      "due": "10 December"
+    },
+    {
+      "description": "Evaluate the KAI Scheduler and run a before/after comparison in a separate test environment",
+      "owner": "Khaled",
+      "due": null
+    },
+    {
+      "description": "Study routing requests to a smaller or larger model by question type and difficulty; initial results",
+      "owner": "Ibrahim",
+      "due": "17 December"
+    },
+    {
+      "description": "Test batching settings and measure throughput, time to first token and inter-token latency",
+      "owner": "Mohammed",
+      "due": null
+    },
+    {
+      "description": "Build a dashboard: resource use, request counts, latency, errors, estimated cost per million tokens (with the infrastructure team)",
+      "owner": "Sara",
+      "due": "22 December"
+    }
+  ]
+}

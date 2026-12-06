@@ -1,0 +1,102 @@
+{
+  "topics_ar": [
+    "تحسين استخدام موارد البنية التحتية للذكاء الاصطناعي وتقليل التكاليف",
+    "توزيع الطلبات بين وحدات معالجة الرسومات (GPUs)",
+    "نظام الجدولة (Scheduling)",
+    "توجيه الطلبات (Routing) بين النماذج المختلفة",
+    "تجميع الطلبات (Batching) والموازنة بين الإنتاجية ووقت الاستجابة",
+    "ميزانية شراء وحدات معالجة رسومات إضافية",
+    "إمكانية استخدام Nvidia Dynamo"
+  ],
+  "topics_en": [
+    "Optimizing AI infrastructure resource usage and reducing costs",
+    "Request distribution among GPUs",
+    "Scheduling systems",
+    "Request routing between different models",
+    "Batching and balancing throughput vs latency",
+    "Budget for purchasing additional GPUs",
+    "Possibility of using Nvidia Dynamo"
+  ],
+  "decisions_ar": [
+    "إيقاف اقتراح شراء أربعة GPUs للتأكد من كفاءة استخدام الموارد الحالية أولاً.",
+    "تغيير موعد تطبيق نظام الجدولة من 20 ديسمبر إلى 28 ديسمبر بشرط نجاح الاختبارات وموافقة الفريق التقني."
+  ],
+  "decisions_en": [
+    "Stopping the proposal to purchase four GPUs to ensure current resource efficiency first.",
+    "Changing the scheduling system implementation date from cis 20 December to 28 December, subject to successful testing and technical team approval."
+  ],
+  "decision_citations": [
+    [
+      "03:10"
+    ],
+    [
+      "03:26"
+    ]
+  ],
+  "actions": [
+    {
+      "description_ar": "تحليل استخدام الـ GPUs خلال آخر سبعة أيام وتحديد أوقات الذروة، عدد الطلبات، ومتوسط استخدام الذاكرة والمعالج.",
+      "description_en": "Analyze GPU usage over the last seven days and determine peak times, request counts, and average memory and processor usage.",
+      "owner": "عبدالله",
+      "due": "10 ديسمبر",
+      "citations": [
+        "01:10"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تقييم نظام الكاي سكاجولر وتحديد مدى ملاءمته لبيئة العمل الحالية، وتجهيز تجربة في بيئة اختبار ومقارنة النتائج.",
+      "description_en": "Evaluate the K-scheduler system, determine its suitability for the current environment, and prepare an experiment in a test environment to compare results.",
+      "owner": "خالد",
+      "due": null,
+      "citations": [
+        "01:33"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "دراسة إمكانية استخدام نظام توجيه الطلبات (Routing) لتوجيه الطلبات للنموذج المناسب حسب نوع السؤال وصعوبته.",
+      "description_en": "Study the possibility of using a routing system to direct requests to the appropriate model based on question type and difficulty.",
+      "owner": "إبراهيم",
+      "due": "17 ديسمبر",
+      "citations": [
+        "02:04"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجربة إعدادات مختلفة للبوتشنج (Batching) وقياس الثروبوت ووقت ظهور أول توكن.",
+      "description_en": "Test different batching settings and measure throughput and time to first token.",
+      "owner": "محمد",
+      "due": null,
+      "citations": [
+        "02:44"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجهيز لوحة البيانات (Dashboard) لعرض استخدام الموارد، عدد الطلبات، وقت الاستجابة، الأخطاء، والتكلفة التقديرية لكل مليون توكن.",
+      "description_en": "Prepare a dashboard to display resource usage, request counts, response time, errors, and estimated cost per million tokens.",
+      "owner": "سارة",
+      "due": "22 ديسمبر",
+      "citations": [
+        "03:41"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "إجراء دراسة إضافية حول إمكانية استخدام Nvidia Dynamo لتوضيح فوائده وتوافقه مع الأنظمة الحالية.",
+      "description_en": "Conduct an additional study on the possibility of using Nvidia Dynamo to clarify its benefits and compatibility with current systems.",
+      "owner": null,
+      "due": null,
+      "citations": [
+        "04:04"
+      ],
+      "done": false
+    }
+  ],
+  "flags": [],
+  "approved": false,
+  "audio_ar": null,
+  "audio_en": null
+}

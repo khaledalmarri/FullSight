@@ -1,0 +1,24 @@
+{
+  "_status": "DRAFT from script; check against the audio",
+  "key_facts": [
+    "Training budget for 2027 is 450,000 AED",
+    "120 employees in the first round",
+    "Vendor price is 2,800 AED per person",
+    "Courses: AI literacy and cybersecurity"
+  ],
+  "decisions": [
+    "Approve the AI literacy course first; cybersecurity moves to Q2"
+  ],
+  "actions": [
+    {
+      "description": "Send the course schedule to HR",
+      "owner": "S02",
+      "due": "15 January"
+    },
+    {
+      "description": "Check the room bookings",
+      "owner": null,
+      "due": null
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "_status": "DRAFT written from the ASR transcripts; check every item against the audio, then delete this line",
+  "key_facts": [
+    "Launch date is 5 January 2027",
+    "The product is an AI platform that analyses company documents, summarises them and answers questions about company data",
+    "About 80% of development is done",
+    "Average response time is about 8 seconds; the target is under 3 seconds",
+    "Users struggle to upload files and cannot tell when analysis has finished",
+    "Proposed subscription is 499 AED per month, with a 14-day free trial proposed",
+    "Post-launch targets: 100 users in the first month, 5 company customers, user satisfaction of at least 85%"
+  ],
+  "decisions": [
+    "Total budget cut from 100,000 AED to 80,000 AED; marketing budget is 25,000 AED (originally 30,000 for online campaigns)",
+    "The privacy review goes to Abdullah instead of Ahmed, because Ahmed is busy with performance",
+    "The product will not launch until data privacy is confirmed",
+    "Final price NOT decided; to be discussed at the next meeting after the user-testing results"
+  ],
+  "actions": [
+    {
+      "description": "Improve performance with the technical team and write a report on current problems and proposed solutions",
+      "owner": "Ahmed",
+      "due": "12 December"
+    },
+    {
+      "description": "Run user-testing sessions with 20 users (not all with AI experience) and collect their feedback",
+      "owner": "Sara",
+      "due": "18 December"
+    },
+    {
+      "description": "Prepare the first version of the marketing plan: launch announcement, LinkedIn content, outreach to target companies",
+      "owner": "Mohammed",
+      "due": "15 December"
+    },
+    {
+      "description": "Deliver a full security / data-privacy report",
+      "owner": "Abdullah",
+      "due": "22 December"
+    },
+    {
+      "description": "Add a clear indicator of file-processing status",
+      "owner": null,
+      "due": null
+    }
+  ]
+}

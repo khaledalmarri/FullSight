@@ -1,0 +1,143 @@
+{
+  "clips": 1584,
+  "episodes": 14,
+  "arms": {
+    "whisper-large-v3-turbo-float16": {
+      "chrf": 65.57767167410282,
+      "chrf_ci95": [
+        63.84370532234522,
+        67.41537208480001
+      ],
+      "chrf_by_variety": {
+        "emirati": 68.85139329366577,
+        "code_switched": 62.496521914514155
+      },
+      "numbers_kept": 0.88,
+      "numbers_total": 25,
+      "english_terms_kept": 0.6137303556658396,
+      "english_terms_total": 2418
+    },
+    "whisper-large-v3-turbo-mixat-decoder-joined-float16": {
+      "chrf": 69.46690255889476,
+      "chrf_ci95": [
+        68.53713803755257,
+        70.5478566113729
+      ],
+      "chrf_by_variety": {
+        "emirati": 70.13981143484516,
+        "code_switched": 68.83357655800026
+      },
+      "numbers_kept": 0.96,
+      "numbers_total": 25,
+      "english_terms_kept": 0.772125723738627,
+      "english_terms_total": 2418
+    },
+    "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16": {
+      "chrf": 69.46809552492999,
+      "chrf_ci95": [
+        68.28732291966016,
+        70.7748640462276
+      ],
+      "chrf_by_variety": {
+        "emirati": 70.24497576243094,
+        "code_switched": 68.73691412492911
+      },
+      "numbers_kept": 0.92,
+      "numbers_total": 25,
+      "english_terms_kept": 0.7783291976840364,
+      "english_terms_total": 2418
+    },
+    "original-float16": {
+      "chrf": 51.728192455317846,
+      "chrf_ci95": [
+        48.53054398566575,
+        54.6554308981737
+      ],
+      "chrf_by_variety": {
+        "emirati": 56.47063182878441,
+        "code_switched": 47.2647201038199
+      },
+      "numbers_kept": 0.72,
+      "numbers_total": 25,
+      "english_terms_kept": 0.44747725392886684,
+      "english_terms_total": 2418
+    },
+    "adapted-float16": {
+      "chrf": 62.888828540225205,
+      "chrf_ci95": [
+        61.51082509670031,
+        64.37656334167373
+      ],
+      "chrf_by_variety": {
+        "emirati": 63.77262510029754,
+        "code_switched": 62.05702001309829
+      },
+      "numbers_kept": 0.64,
+      "numbers_total": 25,
+      "english_terms_kept": 0.7361455748552522,
+      "english_terms_total": 2418
+    },
+    "cohere-arabic-ar-float16": {
+      "chrf": 70.20306458580035,
+      "chrf_ci95": [
+        68.8554687159805,
+        71.84467604075732
+      ],
+      "chrf_by_variety": {
+        "emirati": 72.49229019561369,
+        "code_switched": 68.04849930597604
+      },
+      "numbers_kept": 0.84,
+      "numbers_total": 25,
+      "english_terms_kept": 0.7018196856906534,
+      "english_terms_total": 2418
+    }
+  },
+  "paired_vs_whisper-large-v3-turbo-float16": {
+    "whisper-large-v3-turbo-mixat-decoder-joined-float16": {
+      "delta_chrf": 3.8892308847919477,
+      "ci95": [
+        2.7349633050134505,
+        4.913427202600708
+      ],
+      "clips_better": 961,
+      "clips_worse": 585
+    },
+    "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16": {
+      "delta_chrf": 3.8904238508271916,
+      "ci95": [
+        3.051872446709853,
+        4.6386252924730575
+      ],
+      "clips_better": 957,
+      "clips_worse": 588
+    },
+    "original-float16": {
+      "delta_chrf": -13.849479218784964,
+      "ci95": [
+        -15.624067288528547,
+        -12.170732281049819
+      ],
+      "clips_better": 311,
+      "clips_worse": 1253
+    },
+    "adapted-float16": {
+      "delta_chrf": -2.688843133877611,
+      "ci95": [
+        -3.5146432314926934,
+        -1.9553779934795124
+      ],
+      "clips_better": 695,
+      "clips_worse": 873
+    },
+    "cohere-arabic-ar-float16": {
+      "delta_chrf": 4.62539291169754,
+      "ci95": [
+        3.766868739090092,
+        5.443067349318871
+      ],
+      "clips_better": 964,
+      "clips_worse": 532
+    }
+  }
+}

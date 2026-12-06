@@ -1,0 +1,25 @@
+{
+  "_status": "DRAFT from script; check against the audio",
+  "key_facts": [
+    "The RFP received 5 bids",
+    "Two bids are non-compliant with TDRA data residency",
+    "Lowest compliant bid is 4.9 million AED including VAT (4.6 million before VAT)",
+    "Contract term is five years",
+    "SLA uptime is 99.95 percent"
+  ],
+  "decisions": [
+    "Shortlist the top 3 compliant bidders"
+  ],
+  "actions": [
+    {
+      "description": "Schedule technical interviews",
+      "owner": "S02",
+      "due": "20 December"
+    },
+    {
+      "description": "Legal review of the contract template",
+      "owner": null,
+      "due": null
+    }
+  ]
+}

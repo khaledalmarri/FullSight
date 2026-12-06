@@ -1,0 +1,23 @@
+{
+  "_status": "DRAFT from script; check against the audio",
+  "key_facts": [
+    "Call volume drops about 25 percent in Ramadan",
+    "12 agents on the night shift",
+    "Overtime budget is 60,000 AED for the month"
+  ],
+  "decisions": [
+    "Branches open 9 to 2; call centre until 10 pm"
+  ],
+  "actions": [
+    {
+      "description": "Publish the hours on the website",
+      "owner": "S03",
+      "due": "one week before Ramadan"
+    },
+    {
+      "description": "Confirm the night-shift roster",
+      "owner": "S02",
+      "due": null
+    }
+  ]
+}

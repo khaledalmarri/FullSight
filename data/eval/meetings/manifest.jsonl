@@ -1,0 +1,3 @@
+{"meeting": "m01", "split": "test", "audio": "m01/audio.wav", "reference": "m01/reference.txt", "facts": "m01/facts.json", "topic": "AI document platform launch, 5 Jan 2027", "source": "New Recording 6.m4a"}
+{"meeting": "m02", "split": "test", "audio": "m02/audio.wav", "reference": "m02/reference.txt", "facts": "m02/facts.json", "topic": "GPU cost optimisation", "source": "New Recording 5.m4a"}
+{"meeting": "m03", "split": "test", "audio": "m03/audio.wav", "reference": "m03/reference.txt", "facts": "m03/facts.json", "topic": "Customer growth and revenue", "source": "New Recording 7.m4a"}

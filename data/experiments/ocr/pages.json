@@ -1,0 +1,2120 @@
+[
+  {
+    "document": "AI_Assistant_Pilot_Evaluation_Report.pdf",
+    "page": 1,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 1341,
+    "cer": 0.10365398956002983,
+    "word_recall": 0.967032967032967,
+    "word_f1": 0.9705882352941176,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "AI_Assistant_Pilot_Evaluation_Report.pdf",
+    "page": 2,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 1533,
+    "cer": 0.14677103718199608,
+    "word_recall": 0.9554896142433235,
+    "word_f1": 0.9498525073746313,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "AI_Assistant_Pilot_Evaluation_Report.pdf",
+    "page": 1,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 1341,
+    "cer": 0.10141685309470544,
+    "word_recall": 0.9743589743589743,
+    "word_f1": 0.9797421731123389,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "AI_Assistant_Pilot_Evaluation_Report.pdf",
+    "page": 2,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 1533,
+    "cer": 0.14546640574037834,
+    "word_recall": 0.9554896142433235,
+    "word_f1": 0.9526627218934911,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 1,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 211,
+    "cer": 0.44075829383886256,
+    "word_recall": 0.9090909090909091,
+    "word_f1": 0.8955223880597014,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 2,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 293,
+    "cer": 0.6313993174061433,
+    "word_recall": 0.8983050847457628,
+    "word_f1": 0.9298245614035089,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 3,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 77,
+    "cer": 0.8181818181818182,
+    "word_recall": 0.875,
+    "word_f1": 0.9333333333333333,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 4,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 241,
+    "cer": 0.4066390041493776,
+    "word_recall": 0.9423076923076923,
+    "word_f1": 0.9607843137254902,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 5,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 347,
+    "cer": 0.7348703170028819,
+    "word_recall": 0.8571428571428571,
+    "word_f1": 0.9166666666666667,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 6,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 302,
+    "cer": 0.847682119205298,
+    "word_recall": 0.9315068493150684,
+    "word_f1": 0.8831168831168831,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 7,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 89,
+    "cer": 0.797752808988764,
+    "word_recall": 0.8125,
+    "word_f1": 0.8666666666666666,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 8,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 451,
+    "cer": 0.7073170731707317,
+    "word_recall": 0.896551724137931,
+    "word_f1": 0.9285714285714286,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 9,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 318,
+    "cer": 0.3553459119496855,
+    "word_recall": 0.8490566037735849,
+    "word_f1": 0.8490566037735849,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 10,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 352,
+    "cer": 0.7159090909090909,
+    "word_recall": 0.7368421052631579,
+    "word_f1": 0.7466666666666667,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 11,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 427,
+    "cer": 0.5035128805620609,
+    "word_recall": 0.9634146341463414,
+    "word_f1": 0.9634146341463414,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 12,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 223,
+    "cer": 0.5964125560538116,
+    "word_recall": 0.9318181818181818,
+    "word_f1": 0.9534883720930233,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 13,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 84,
+    "cer": 0.8809523809523809,
+    "word_recall": 0.8666666666666667,
+    "word_f1": 0.9285714285714286,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 14,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 326,
+    "cer": 0.5950920245398773,
+    "word_recall": 0.9571428571428572,
+    "word_f1": 0.9781021897810218,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 15,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 424,
+    "cer": 0.7075471698113207,
+    "word_recall": 0.9342105263157895,
+    "word_f1": 0.9659863945578232,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 16,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 267,
+    "cer": 0.4344569288389513,
+    "word_recall": 0.9019607843137255,
+    "word_f1": 0.9292929292929293,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 17,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 217,
+    "cer": 0.7557603686635944,
+    "word_recall": 0.8775510204081632,
+    "word_f1": 0.9347826086956522,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 18,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 271,
+    "cer": 0.7896678966789668,
+    "word_recall": 0.803030303030303,
+    "word_f1": 0.8688524590163934,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 19,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 357,
+    "cer": 0.7619047619047619,
+    "word_recall": 0.9066666666666666,
+    "word_f1": 0.918918918918919,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 20,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 225,
+    "cer": 0.4622222222222222,
+    "word_recall": 0.9534883720930233,
+    "word_f1": 0.9534883720930233,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 1,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 211,
+    "cer": 0.41706161137440756,
+    "word_recall": 0.9393939393939394,
+    "word_f1": 0.9393939393939394,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 2,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 293,
+    "cer": 0.6313993174061433,
+    "word_recall": 0.8983050847457628,
+    "word_f1": 0.9298245614035089,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 3,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 77,
+    "cer": 0.8181818181818182,
+    "word_recall": 0.875,
+    "word_f1": 0.9333333333333333,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 4,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 241,
+    "cer": 0.4066390041493776,
+    "word_recall": 0.9423076923076923,
+    "word_f1": 0.9607843137254902,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 5,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 347,
+    "cer": 0.7348703170028819,
+    "word_recall": 0.9090909090909091,
+    "word_f1": 0.9523809523809523,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 6,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 302,
+    "cer": 0.8377483443708609,
+    "word_recall": 0.8767123287671232,
+    "word_f1": 0.8888888888888888,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 7,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 89,
+    "cer": 0.797752808988764,
+    "word_recall": 0.8125,
+    "word_f1": 0.8666666666666666,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 8,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 451,
+    "cer": 0.7073170731707317,
+    "word_recall": 0.8850574712643678,
+    "word_f1": 0.9166666666666666,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 9,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 318,
+    "cer": 0.6069182389937107,
+    "word_recall": 0.8490566037735849,
+    "word_f1": 0.8653846153846154,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 10,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 352,
+    "cer": 0.6846590909090909,
+    "word_recall": 0.9342105263157895,
+    "word_f1": 0.922077922077922,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 11,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 427,
+    "cer": 0.5035128805620609,
+    "word_recall": 0.9634146341463414,
+    "word_f1": 0.9634146341463414,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 12,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 223,
+    "cer": 0.5964125560538116,
+    "word_recall": 0.9318181818181818,
+    "word_f1": 0.9534883720930233,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 13,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 84,
+    "cer": 0.8571428571428571,
+    "word_recall": 0.8,
+    "word_f1": 0.8571428571428571,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 14,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 326,
+    "cer": 0.598159509202454,
+    "word_recall": 0.9428571428571428,
+    "word_f1": 0.9635036496350364,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 15,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 424,
+    "cer": 0.7075471698113207,
+    "word_recall": 0.9342105263157895,
+    "word_f1": 0.9530201342281879,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 16,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 267,
+    "cer": 0.45318352059925093,
+    "word_recall": 0.9019607843137255,
+    "word_f1": 0.92,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 17,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 217,
+    "cer": 0.7557603686635944,
+    "word_recall": 0.8775510204081632,
+    "word_f1": 0.9347826086956522,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 18,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 271,
+    "cer": 0.7380073800738007,
+    "word_recall": 0.803030303030303,
+    "word_f1": 0.8091603053435115,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 19,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 357,
+    "cer": 0.7675070028011205,
+    "word_recall": 0.8933333333333333,
+    "word_f1": 0.8993288590604026,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "AI_at_Work_Responsible_Adoption_Presentation.pdf",
+    "page": 20,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 225,
+    "cer": 0.39111111111111113,
+    "word_recall": 1.0,
+    "word_f1": 1.0,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Employee_Guide_to_Using_AI_at_Work.pdf",
+    "page": 1,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 1590,
+    "cer": 0.07610062893081761,
+    "word_recall": 0.9907407407407407,
+    "word_f1": 0.9697885196374623,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "Employee_Guide_to_Using_AI_at_Work.pdf",
+    "page": 2,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 804,
+    "cer": 0.22761194029850745,
+    "word_recall": 0.9691358024691358,
+    "word_f1": 0.9691358024691359,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "Employee_Guide_to_Using_AI_at_Work.pdf",
+    "page": 1,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 1590,
+    "cer": 0.07547169811320754,
+    "word_recall": 0.9876543209876543,
+    "word_f1": 0.9696969696969696,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "Employee_Guide_to_Using_AI_at_Work.pdf",
+    "page": 2,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 804,
+    "cer": 0.30845771144278605,
+    "word_recall": 0.9567901234567902,
+    "word_f1": 0.9567901234567902,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "Responsible_AI_Policy_v1.pdf",
+    "page": 1,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 1749,
+    "cer": 0.07375643224699828,
+    "word_recall": 0.96,
+    "word_f1": 0.9425981873111782,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "Responsible_AI_Policy_v1.pdf",
+    "page": 2,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 1626,
+    "cer": 0.12238622386223862,
+    "word_recall": 0.954248366013072,
+    "word_f1": 0.9573770491803278,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "Responsible_AI_Policy_v1.pdf",
+    "page": 1,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 1749,
+    "cer": 0.07375643224699828,
+    "word_recall": 0.9507692307692308,
+    "word_f1": 0.939209726443769,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "Responsible_AI_Policy_v1.pdf",
+    "page": 2,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 1626,
+    "cer": 0.12300123001230012,
+    "word_recall": 0.9509803921568627,
+    "word_f1": 0.9540983606557377,
+    "ocr_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 1,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 221,
+    "cer": 0.40271493212669685,
+    "word_recall": 0.9722222222222222,
+    "word_f1": 0.9722222222222222,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 2,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 290,
+    "cer": 0.6551724137931034,
+    "word_recall": 0.9365079365079365,
+    "word_f1": 0.9672131147540983,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 3,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 241,
+    "cer": 0.5186721991701245,
+    "word_recall": 0.9795918367346939,
+    "word_f1": 0.9896907216494846,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 4,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 315,
+    "cer": 0.8507936507936508,
+    "word_recall": 0.9506172839506173,
+    "word_f1": 0.9625,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 5,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 366,
+    "cer": 0.639344262295082,
+    "word_recall": 0.9375,
+    "word_f1": 0.967741935483871,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 6,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 420,
+    "cer": 0.5738095238095238,
+    "word_recall": 0.9878048780487805,
+    "word_f1": 0.9938650306748467,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 7,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 231,
+    "cer": 0.70995670995671,
+    "word_recall": 0.8541666666666666,
+    "word_f1": 0.9213483146067416,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 8,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 258,
+    "cer": 0.6201550387596899,
+    "word_recall": 0.8064516129032258,
+    "word_f1": 0.8928571428571428,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 9,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 367,
+    "cer": 0.7057220708446866,
+    "word_recall": 0.9452054794520548,
+    "word_f1": 0.9517241379310345,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 10,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 212,
+    "cer": 0.41509433962264153,
+    "word_recall": 1.0,
+    "word_f1": 1.0,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 1,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 221,
+    "cer": 0.35294117647058826,
+    "word_recall": 0.9166666666666666,
+    "word_f1": 0.9295774647887323,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 2,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 290,
+    "cer": 0.6551724137931034,
+    "word_recall": 0.9365079365079365,
+    "word_f1": 0.9672131147540983,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 3,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 241,
+    "cer": 0.5186721991701245,
+    "word_recall": 0.9795918367346939,
+    "word_f1": 0.9896907216494846,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 4,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 315,
+    "cer": 0.7428571428571429,
+    "word_recall": 0.9135802469135802,
+    "word_f1": 0.8809523809523809,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 5,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 366,
+    "cer": 0.639344262295082,
+    "word_recall": 0.9375,
+    "word_f1": 0.967741935483871,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 6,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 420,
+    "cer": 0.5738095238095238,
+    "word_recall": 0.9878048780487805,
+    "word_f1": 0.9938650306748467,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 7,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 231,
+    "cer": 0.70995670995671,
+    "word_recall": 0.8541666666666666,
+    "word_f1": 0.9213483146067416,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 8,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 258,
+    "cer": 0.6201550387596899,
+    "word_recall": 0.8064516129032258,
+    "word_f1": 0.8928571428571428,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 9,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 367,
+    "cer": 0.3787465940054496,
+    "word_recall": 0.958904109589041,
+    "word_f1": 0.958904109589041,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Phase2_Presentation.pdf",
+    "page": 10,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 212,
+    "cer": 0.20754716981132076,
+    "word_recall": 0.8421052631578947,
+    "word_f1": 0.9142857142857143,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf",
+    "page": 1,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 1641,
+    "cer": 0.09079829372333943,
+    "word_recall": 0.9946380697050938,
+    "word_f1": 0.9893333333333334,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf",
+    "page": 2,
+    "condition": "clean",
+    "script": "latin",
+    "ref_chars": 1828,
+    "cer": 0.1274617067833698,
+    "word_recall": 0.9973614775725593,
+    "word_f1": 0.988235294117647,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf",
+    "page": 3,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 638,
+    "cer": 0.3275862068965517,
+    "word_recall": 0.9565217391304348,
+    "word_f1": 0.9635036496350365,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf",
+    "page": 1,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 1641,
+    "cer": 0.08897014015843997,
+    "word_recall": 0.9839142091152815,
+    "word_f1": 0.9839142091152815,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf",
+    "page": 2,
+    "condition": "degraded",
+    "script": "latin",
+    "ref_chars": 1828,
+    "cer": 0.49398249452954046,
+    "word_recall": 0.9762532981530343,
+    "word_f1": 0.9827357237715804,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf",
+    "page": 3,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 638,
+    "cer": 0.329153605015674,
+    "word_recall": 0.9565217391304348,
+    "word_f1": 0.9635036496350365,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 1,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 59,
+    "cer": 0.711864406779661,
+    "word_recall": 0.15384615384615385,
+    "word_f1": 0.2666666666666667,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 2,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 433,
+    "cer": 0.3533487297921478,
+    "word_recall": 0.7604166666666666,
+    "word_f1": 0.802197802197802,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 3,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 330,
+    "cer": 0.6363636363636364,
+    "word_recall": 0.7761194029850746,
+    "word_f1": 0.8062015503875968,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 4,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 328,
+    "cer": 0.5426829268292683,
+    "word_recall": 0.42028985507246375,
+    "word_f1": 0.5420560747663552,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 5,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 459,
+    "cer": 0.22440087145969498,
+    "word_recall": 0.6823529411764706,
+    "word_f1": 0.725,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 6,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 507,
+    "cer": 0.611439842209073,
+    "word_recall": 0.82,
+    "word_f1": 0.82,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 7,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 273,
+    "cer": 0.5787545787545788,
+    "word_recall": 0.7321428571428571,
+    "word_f1": 0.7522935779816513,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 8,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 369,
+    "cer": 0.4823848238482385,
+    "word_recall": 0.7976190476190477,
+    "word_f1": 0.8271604938271606,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 9,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 427,
+    "cer": 0.2529274004683841,
+    "word_recall": 0.7671232876712328,
+    "word_f1": 0.7671232876712328,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 10,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 83,
+    "cer": 0.060240963855421686,
+    "word_recall": 0.6666666666666666,
+    "word_f1": 0.7,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 12,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 59,
+    "cer": 0.7457627118644068,
+    "word_recall": 0.15384615384615385,
+    "word_f1": 0.2666666666666667,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 13,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 445,
+    "cer": 0.22247191011235956,
+    "word_recall": 0.7326732673267327,
+    "word_f1": 0.8131868131868133,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 14,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 452,
+    "cer": 0.45353982300884954,
+    "word_recall": 0.5,
+    "word_f1": 0.6289308176100629,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 15,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 348,
+    "cer": 0.514367816091954,
+    "word_recall": 0.5945945945945946,
+    "word_f1": 0.7040000000000001,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 16,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 384,
+    "cer": 0.6875,
+    "word_recall": 0.6444444444444445,
+    "word_f1": 0.6987951807228916,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 17,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 374,
+    "cer": 0.12299465240641712,
+    "word_recall": 0.7654320987654321,
+    "word_f1": 0.8104575163398693,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 18,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 334,
+    "cer": 0.6976047904191617,
+    "word_recall": 0.8378378378378378,
+    "word_f1": 0.8794326241134752,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 19,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 68,
+    "cer": 0.22058823529411764,
+    "word_recall": 0.6,
+    "word_f1": 0.7058823529411764,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 21,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 60,
+    "cer": 0.6333333333333333,
+    "word_recall": 0.1875,
+    "word_f1": 0.3,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 22,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 335,
+    "cer": 0.5223880597014925,
+    "word_recall": 0.417910447761194,
+    "word_f1": 0.5333333333333332,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 23,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 323,
+    "cer": 0.07739938080495357,
+    "word_recall": 0.8676470588235294,
+    "word_f1": 0.874074074074074,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 24,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 346,
+    "cer": 0.315028901734104,
+    "word_recall": 0.9253731343283582,
+    "word_f1": 0.9323308270676692,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 25,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 270,
+    "cer": 0.3592592592592593,
+    "word_recall": 0.8269230769230769,
+    "word_f1": 0.8349514563106797,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 26,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 391,
+    "cer": 0.05370843989769821,
+    "word_recall": 0.9285714285714286,
+    "word_f1": 0.9285714285714286,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 27,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 65,
+    "cer": 0.03076923076923077,
+    "word_recall": 0.9166666666666666,
+    "word_f1": 0.9166666666666666,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 28,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 102,
+    "cer": 0.00980392156862745,
+    "word_recall": 0.6551724137931034,
+    "word_f1": 0.7169811320754716,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 29,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 65,
+    "cer": 0.6307692307692307,
+    "word_recall": 0.25,
+    "word_f1": 0.4,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 30,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 344,
+    "cer": 0.08139534883720931,
+    "word_recall": 0.7272727272727273,
+    "word_f1": 0.7567567567567568,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 31,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 420,
+    "cer": 0.08333333333333333,
+    "word_recall": 0.7717391304347826,
+    "word_f1": 0.7593582887700535,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 32,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 455,
+    "cer": 0.6879120879120879,
+    "word_recall": 0.76,
+    "word_f1": 0.7835051546391754,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 33,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 329,
+    "cer": 0.16109422492401215,
+    "word_recall": 0.6666666666666666,
+    "word_f1": 0.7042253521126761,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 34,
+    "condition": "clean",
+    "script": "arabic",
+    "ref_chars": 52,
+    "cer": 0.09615384615384616,
+    "word_recall": 0.6666666666666666,
+    "word_f1": 0.6666666666666666,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 1,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 59,
+    "cer": 0.711864406779661,
+    "word_recall": 0.15384615384615385,
+    "word_f1": 0.2666666666666667,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 2,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 433,
+    "cer": 0.43187066974595845,
+    "word_recall": 0.7916666666666666,
+    "word_f1": 0.8085106382978724,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 3,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 330,
+    "cer": 0.6272727272727273,
+    "word_recall": 0.7313432835820896,
+    "word_f1": 0.7596899224806203,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 4,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 328,
+    "cer": 0.6280487804878049,
+    "word_recall": 0.5652173913043478,
+    "word_f1": 0.6842105263157895,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 5,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 459,
+    "cer": 0.355119825708061,
+    "word_recall": 0.5411764705882353,
+    "word_f1": 0.6133333333333333,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 6,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 507,
+    "cer": 0.1755424063116371,
+    "word_recall": 0.77,
+    "word_f1": 0.7512195121951218,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 7,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 273,
+    "cer": 0.5311355311355311,
+    "word_recall": 0.5535714285714286,
+    "word_f1": 0.6595744680851064,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 8,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 369,
+    "cer": 0.4742547425474255,
+    "word_recall": 0.8095238095238095,
+    "word_f1": 0.8395061728395062,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 9,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 427,
+    "cer": 0.5597189695550351,
+    "word_recall": 0.4520547945205479,
+    "word_f1": 0.540983606557377,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 10,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 83,
+    "cer": 0.3855421686746988,
+    "word_recall": 0.42857142857142855,
+    "word_f1": 0.375,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 12,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 59,
+    "cer": 0.7457627118644068,
+    "word_recall": 0.15384615384615385,
+    "word_f1": 0.2666666666666667,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 13,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 445,
+    "cer": 0.3101123595505618,
+    "word_recall": 0.7425742574257426,
+    "word_f1": 0.8152173913043479,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 14,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 452,
+    "cer": 0.5730088495575221,
+    "word_recall": 0.37,
+    "word_f1": 0.513888888888889,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 15,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 348,
+    "cer": 0.8448275862068966,
+    "word_recall": 0.17567567567567569,
+    "word_f1": 0.2988505747126437,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 16,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 384,
+    "cer": 0.6692708333333334,
+    "word_recall": 0.43333333333333335,
+    "word_f1": 0.5531914893617021,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 17,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 374,
+    "cer": 0.12032085561497326,
+    "word_recall": 0.7654320987654321,
+    "word_f1": 0.8104575163398693,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 18,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 334,
+    "cer": 0.6137724550898204,
+    "word_recall": 0.8513513513513513,
+    "word_f1": 0.881118881118881,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 19,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 68,
+    "cer": 0.45588235294117646,
+    "word_recall": 0.45,
+    "word_f1": 0.3913043478260869,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 21,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 60,
+    "cer": 0.55,
+    "word_recall": 0.25,
+    "word_f1": 0.4,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 22,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 335,
+    "cer": 0.5373134328358209,
+    "word_recall": 0.3880597014925373,
+    "word_f1": 0.5148514851485149,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 23,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 323,
+    "cer": 0.28792569659442724,
+    "word_recall": 0.6764705882352942,
+    "word_f1": 0.7863247863247864,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 24,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 346,
+    "cer": 0.33815028901734107,
+    "word_recall": 0.9253731343283582,
+    "word_f1": 0.9253731343283582,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 25,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 270,
+    "cer": 0.36666666666666664,
+    "word_recall": 0.5384615384615384,
+    "word_f1": 0.6292134831460674,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 26,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 391,
+    "cer": 0.03580562659846547,
+    "word_recall": 0.9428571428571428,
+    "word_f1": 0.9428571428571428,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 27,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 65,
+    "cer": 0.3230769230769231,
+    "word_recall": 0.9166666666666666,
+    "word_f1": 0.7857142857142857,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 28,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 102,
+    "cer": 0.12745098039215685,
+    "word_recall": 0.6206896551724138,
+    "word_f1": 0.6545454545454545,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 29,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 65,
+    "cer": 1.4307692307692308,
+    "word_recall": 0.25,
+    "word_f1": 0.13953488372093023,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 30,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 344,
+    "cer": 0.10755813953488372,
+    "word_recall": 0.7012987012987013,
+    "word_f1": 0.7152317880794701,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 31,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 420,
+    "cer": 0.8357142857142857,
+    "word_recall": 0.15217391304347827,
+    "word_f1": 0.25688073394495414,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 32,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 455,
+    "cer": 0.7472527472527473,
+    "word_recall": 0.21,
+    "word_f1": 0.33070866141732286,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 33,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 329,
+    "cer": 0.12158054711246201,
+    "word_recall": 0.68,
+    "word_f1": 0.7234042553191491,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "document": "الذكاء الاصطناعي -.pdf",
+    "page": 34,
+    "condition": "degraded",
+    "script": "arabic",
+    "ref_chars": 52,
+    "cer": 0.17307692307692307,
+    "word_recall": 0.6,
+    "word_f1": 0.6428571428571429,
+    "ocr_pages": [
+      1,
+      2,
+      3
+    ]
+  }
+]

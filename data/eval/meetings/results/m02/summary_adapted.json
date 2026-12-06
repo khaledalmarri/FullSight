@@ -1,0 +1,104 @@
+{
+  "topics_ar": [
+    "تحسين استخدام موارد البنية التحتية للذكاء الاصطناعي وتقليل تكاليف التشغيل.",
+    "توزيع الطلبات بين وحدات معالجة الرسومات (GPUs).",
+    "دراسة أنظمة الجدولة (Scheduling).",
+    "استراتيجيات التوجيه (Routing) بين النماذج المختلفة.",
+    "تجميع الطلبات (Batching) والموازنة بين الإنتاجية ووقت الاستجابة.",
+    "الميزانية وشراء موارد جديدة.",
+    "تطوير لوحة بيانات (Dashboard) لمراقبة الموارد.",
+    "إمكانية استخدام الـ vLLM."
+  ],
+  "topics_en": [
+    "Optimizing AI infrastructure resource utilization and reducing operational costs.",
+    "Request distribution across GPUs.",
+    "Studying scheduling systems.",
+    "Routing strategies between different models.",
+    "Batching and balancing throughput vs. latency.",
+    "Budget and purchasing new resources.",
+    "Developing a dashboard for resource monitoring.",
+    "Possibility of using vLLM."
+  ],
+  "decisions_ar": [
+    "إيقاف اقتراح شراء أربع وحدات GPU إضافية للتأكد من كفاءة استخدام الموارد الحالية أولاً.",
+    "تأجيل موعد تطبيق نظام الجدولة الجديد من عشرين ديسمبر إلى ثمانية وعشرين ديسمبر، بشرط نجاح الاختبارات وموافقة الفريق التقني."
+  ],
+  "decisions_en": [
+    "Stopping the proposal to purchase four additional GPUs to ensure efficient use of current resources first.",
+    "Postponing the implementation date of the new scheduling system from 20 December to 28 December, subject to successful testing and technical team approval."
+  ],
+  "decision_citations": [
+    [
+      "03:14"
+    ],
+    [
+      "03:26"
+    ]
+  ],
+  "actions": [
+    {
+      "description_ar": "تحليل استخدام الـ GPU خلال آخر سبعة أيام، وتحديد أوقات الذروة، وعدد الطلبات، ومتوسط استخدام الذاكرة والمعالج.",
+      "description_en": "Analyze GPU usage over the last seven days, determining peak times, request counts, and average memory and CPU usage.",
+      "owner": "عبد الله",
+      "due": "10 ديسمبر",
+      "citations": [
+        "01:10"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تقييم نظام الجدولة (scheduler)، وتطبيق النظام مباشرة، وتجهيز تجربة في بيئة اختبار منفصلة لمقارنة النتائج قبل وبعد الاستخدام.",
+      "description_en": "Evaluate the scheduler, apply the system directly, and prepare an experiment in a separate test environment to compare results before and after use.",
+      "owner": "خالد",
+      "due": null,
+      "citations": [
+        "01:33"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "دراسة إمكانية استخدام نظام التوجيه (Routing) لتوجيه الطلبات للنموذج المناسب حسب نوع السؤال وصعوبته.",
+      "description_en": "Study the possibility of using a routing system to direct requests to the appropriate model based on question type and difficulty.",
+      "owner": "إبراهيم",
+      "due": "17 ديسمبر",
+      "citations": [
+        "02:04"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجربة إعدادات مختلفة للـ Batching وقياس الـ Throughput والـ Time to the first token والـ Inter-token latency.",
+      "description_en": "Experiment with different batching settings and measure throughput, time to the first token, and inter-token latency.",
+      "owner": "محمد",
+      "due": null,
+      "citations": [
+        "02:44"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجهيز لوحة البيانات (Dashboard) لعرض استخدام الموارد، وعدد الطلبات، ووقت الاستجابة، والأخطاء، والتكلفة التقديرية لكل مليون token.",
+      "description_en": "Prepare the dashboard to display resource usage, request counts, response time, errors, and estimated cost per million tokens.",
+      "owner": "ساره",
+      "due": "20 ديسمبر",
+      "citations": [
+        "03:49"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "إجراء دراسة إضافية حول إمكانية استخدام vLLM، توضح فوائده ومدى توافقه مع الأنظمة الحالية.",
+      "description_en": "Conduct an additional study on the possibility of using vLLM, outlining its benefits and compatibility with current systems.",
+      "owner": null,
+      "due": null,
+      "citations": [
+        "04:04"
+      ],
+      "done": false
+    }
+  ],
+  "flags": [],
+  "approved": false,
+  "audio_ar": null,
+  "audio_en": null
+}

@@ -1,0 +1,106 @@
+{
+  "topics_ar": [
+    "مراجعة أداء المبيعات وتجربة العملاء الحالية",
+    "تحليل أسباب عدم تجديد بعض الشركات للاشتراكات",
+    "استراتيجيات تحسين رضا العملاء وتوسيع قاعدة العملاء",
+    "تحسين عملية تقديم العروض التجارية",
+    "سياسة التسعير والخصومات الجديدة",
+    "التدريب للعملاء الجدد",
+    "مؤشرات الأداء المستهدفة",
+    "يقترح التوسع في السوق السعودي"
+  ],
+  "topics_en": [
+    "Review of sales performance and current customer experience",
+    "Analysis of reasons for non-renewal of some companies",
+    "Strategies to improve customer satisfaction and expand customer base",
+    "Improving the commercial proposal process",
+    "New pricing and discount policy",
+    "Training for new customers",
+    "Targeted KPIs",
+    "Potential expansion into the Saudi market"
+  ],
+  "decisions_ar": [
+    "يجب الرد على أي طلب عرض سعر خلال 48 ساعة كحد أقصى.",
+    "عدم تغيير الأسعار الأساسية وتوفير خصم 10% فقط للعملاء الذين يوقعون عقداً سنوياً، يبدأ التطبيق من شهر واحد."
+  ],
+  "decisions_en": [
+    "Any price quote request must be responded to within a maximum of 48 hours.",
+    "Do not change base prices and provide a 10% discount only for customers who sign an annual contract, starting from month one."
+  ],
+  "decision_citations": [
+    [
+      "02:15"
+    ],
+    [
+      "02:41",
+      "02:52"
+    ]
+  ],
+  "actions": [
+    {
+      "description_ar": "التواصل مع الشركات الثلاث التي لم تجدد اشتراكها لفهم الأسباب وتوفير تقرير يوضح سبب مغادرة كل عميل وفرصة استرجاعه.",
+      "description_en": "Contact the three companies that did not renew to understand the reasons and provide a report showing the reason for each customer's departure and the opportunity to win them back.",
+      "owner": "يوسف",
+      "due": "12 ديسمبر",
+      "citations": [
+        "01:04"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "إعداد استبيان رضا العملاء والحصول على ردود من 10 شركات على الأقل.",
+      "description_en": "Prepare a customer satisfaction survey and collect responses from at least 10 companies.",
+      "owner": "سارة",
+      "due": "18 ديسمبر",
+      "citations": [
+        "01:25"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "التواصل مع 15 شركة وترتيب خمسة اجتماعات على الأقل لعرض المنتج.",
+      "description_en": "Contact 15 companies and arrange at least five meetings to present the product.",
+      "owner": "مريم",
+      "due": "خلال الأسبوعين القادمين",
+      "citations": [
+        "01:44"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجهيز نموذج موحد للعروض التجارية لسهولة التعديل من قبل فريق المبيعات.",
+      "description_en": "Prepare a unified template for commercial proposals for easy editing by the sales team.",
+      "owner": "أحمد",
+      "due": null,
+      "citations": [
+        "02:22"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "توفير جلسة تدريبية مدتها ساعة للعملاء الجدد خلال أول سبع أيام من بداية اشتراكهم.",
+      "description_en": "Provide a one-hour training session for new customers within the first seven days of their subscription.",
+      "owner": null,
+      "due": "أول سبع أيام من بداية اشتراكهم",
+      "citations": [
+        "03:02",
+        "03:23"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجهيز دراسة أولية عن السوق السعودي.",
+      "description_en": "Prepare a preliminary study on the Saudi market.",
+      "owner": "محمد",
+      "due": "28 ديسمبر",
+      "citations": [
+        "03:53"
+      ],
+      "done": false
+    }
+  ],
+  "flags": [],
+  "approved": false,
+  "audio_ar": null,
+  "audio_en": null
+}

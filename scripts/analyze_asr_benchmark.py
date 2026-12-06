@@ -25,20 +25,27 @@ from full_sight.eval.metrics import normalise_for_scoring  # noqa: E402
 
 TURBO = "whisper-large-v3-turbo-float16"
 TURBO_CLEAN = "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16"
+# Accepted by the development-set gate (scripts/run_mixat_large_experiment.py --clean-dev);
+# the headline adapted Turbo result. TURBO_CLEAN and TURBO_DECODER were not selected on dev.
+TURBO_JOINED = "whisper-large-v3-turbo-mixat-decoder-joined-float16"
+TURBO_DECODER = "whisper-large-v3-turbo-mixat-decoder-float16"
 COHERE = "cohere-ar-float16"
 COHERE_AR = "cohere-arabic-ar-float16"
-RUNS = ("original-float32", "adapted-float32", "original-float16", "adapted-float16", TURBO, TURBO_CLEAN,
-        COHERE, COHERE_AR)
+RUNS = ("original-float32", "adapted-float32", "original-float16", "adapted-float16", TURBO, TURBO_JOINED,
+        TURBO_CLEAN, TURBO_DECODER, COHERE, COHERE_AR)
 COMPARISONS = (
     ("adapted-float32", "original-float32", "adaptation effect, float32 (as in 64-clip sample)"),
     ("adapted-float16", "original-float16", "adaptation effect, float16 (deployed precision)"),
     ("adapted-float16", "adapted-float32", "precision effect, adapted model"),
     ("original-float16", "original-float32", "precision effect, original model"),
+    (TURBO_JOINED, TURBO, "adaptation effect, Large-v3 Turbo (dev-selected: decoder, joined clips)"),
+    (TURBO_CLEAN, TURBO_JOINED, "post-hoc variant: joined clean clips vs dev-selected"),
+    (TURBO_DECODER, TURBO_JOINED, "dev-rejected variant: decoder on single clips vs dev-selected"),
     (TURBO_CLEAN, TURBO, "adaptation effect, Large-v3 Turbo (decoder, joined clean clips)"),
     (TURBO_CLEAN, "adapted-float16", "adapted Turbo vs adapted Small"),
     (TURBO, "adapted-float16", "unadapted Turbo vs adapted Small"),
     (COHERE_AR, TURBO, "Cohere Transcribe Arabic vs unadapted Turbo"),
-    (COHERE_AR, TURBO_CLEAN, "Cohere Transcribe Arabic vs adapted Turbo"),
+    (COHERE_AR, TURBO_JOINED, "Cohere Transcribe Arabic vs adapted Turbo (dev-selected)"),
     (COHERE_AR, COHERE, "Cohere Arabic model vs general Cohere model"),
     (COHERE, TURBO, "general Cohere vs unadapted Turbo"),
 )
@@ -245,7 +252,9 @@ def main():
                   "dataset_label comes from the release's language field (Arabic → 'emirati'); it is not a dialect annotation. "
                   "No MSA-specific or pure-English test clips exist, so no claims are made for those varieties.",
                   "contains_number uses digits and a small number-word list; names and technical terms need manual annotation.",
-                  "Timing is single-stream on an otherwise idle machine; it is not live caption latency or concurrent capacity.",
+                  "Timing is single-stream on an otherwise idle machine; it is not live caption latency or concurrent capacity. "
+                  "Exception: the decoder and decoder-joined Turbo runs (5 Dec) shared the GPU with another job, so their "
+                  "RTF and latency are inflated; accuracy is unaffected. Same architecture as the other Turbo runs.",
                   "Peak GPU memory: on MPS, the driver allocation sampled after each clip in the final session, not an exact "
                   "peak; on CUDA, the allocator's own peak.",
               ]}

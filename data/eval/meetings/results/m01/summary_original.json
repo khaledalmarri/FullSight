@@ -1,0 +1,94 @@
+{
+  "topics_ar": [
+    "إطلاق منتج الذكاء الاصطناعي الجديد",
+    "الأداء التقني للمنتج",
+    "تجربة المستخدم",
+    "التسويق والميزانية",
+    "التسعير وخصوصية البيانات"
+  ],
+  "topics_en": [
+    "Launch of the new AI product",
+    "Technical product performance",
+    "User experience",
+    "Marketing and budget",
+    "Pricing and data privacy"
+  ],
+  "decisions_ar": [
+    "تقليص الميزانية الإجمالية إلى 80 ألف درهم وميزانية التسويق إلى 25 ألف درهم."
+  ],
+  "decisions_en": [
+    "Reducing the total budget to 80,000 dirhams and the marketing budget to 25,000 dirhams."
+  ],
+  "decision_citations": [
+    [
+      "02:13"
+    ]
+  ],
+  "actions": [
+    {
+      "description_ar": "التركيز مع الفريق التقني على تحسين الأداء وتجهيز تقرير يوضح المشاكل الحالية والحلول المقترحة.",
+      "description_en": "Focus with the technical team on performance improvement and prepare a report outlining current problems and proposed solutions.",
+      "owner": "أحمد",
+      "due": "12 ديسمبر",
+      "citations": [
+        "01:11"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تنظيم جلسات مع عشرين مستخدم وجمع ملاحظاتهم.",
+      "description_en": "Organize sessions with twenty users and collect their feedback.",
+      "owner": "سارة",
+      "due": "18 ديسمبر",
+      "citations": [
+        "01:42"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجهيز النسخة الأولى من الخطة التسويقية (تشمل الإعلان عن المنتج، محتوى لنكدن، وطريقة الوصول للشركات).",
+      "description_en": "Prepare the first version of the marketing plan (including product announcement, LinkedIn content, and target company outreach methods).",
+      "owner": "محمد",
+      "due": "15 ديسمبر",
+      "citations": [
+        "02:26"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تقديم تقرير أمني كامل.",
+      "description_en": "Provide a full security report.",
+      "owner": "عبد الله",
+      "due": "22 ديسمبر",
+      "citations": [
+        "03:33"
+      ],
+      "done": false
+    }
+  ],
+  "flags": [
+    {
+      "item": "action",
+      "index": 2,
+      "language": "en",
+      "code": "number_not_at_citation",
+      "values": [
+        "15"
+      ],
+      "detail": "said in the meeting, but not at the cited time"
+    },
+    {
+      "item": "action",
+      "index": 2,
+      "language": "ar",
+      "code": "number_not_at_citation",
+      "values": [
+        "15"
+      ],
+      "detail": "said in the meeting, but not at the cited time"
+    }
+  ],
+  "approved": false,
+  "audio_ar": null,
+  "audio_en": null
+}

@@ -1,0 +1,44 @@
+{
+  "_status": "DRAFT written from the ASR transcripts; check every item against the audio, then delete this line",
+  "key_facts": [
+    "15 companies use the product; monthly revenue is about 120,000 AED",
+    "Target within 3 months: 25 companies and 200,000 AED monthly revenue",
+    "3 companies did not renew last month (irregular use, technical problems, not knowing the features)",
+    "Prospect list has 40 companies; only 12 have been contacted",
+    "Quotes currently take 4-5 days",
+    "KPI targets: 90% renewal rate, 5 new deals next month, customer satisfaction of at least 85%"
+  ],
+  "decisions": [
+    "Every quote request must be answered within 48 hours at most",
+    "Base prices stay the same (the proposed 15% cut for new customers was rejected); 10% discount only for annual contracts, starting from 1 January",
+    "Free one-hour training for every new customer within the first 7 days, owned by the customer success team instead of sales",
+    "Saudi expansion is NOT decided; no budget or plan approved yet"
+  ],
+  "actions": [
+    {
+      "description": "Contact the 3 companies that did not renew, understand why, and report on each and whether it can be won back",
+      "owner": "Yousef",
+      "due": "12 December"
+    },
+    {
+      "description": "Prepare a customer-satisfaction survey and get responses from at least 10 companies",
+      "owner": "Sara",
+      "due": "18 December"
+    },
+    {
+      "description": "Contact 15 prospect companies and arrange at least 5 product demo meetings",
+      "owner": "Maryam",
+      "due": "within the next two weeks"
+    },
+    {
+      "description": "Prepare a standard quote template the sales team can edit",
+      "owner": "Ahmed",
+      "due": null
+    },
+    {
+      "description": "Prepare a preliminary study of the Saudi market",
+      "owner": "Mohammed",
+      "due": "28 December"
+    }
+  ]
+}

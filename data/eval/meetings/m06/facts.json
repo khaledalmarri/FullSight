@@ -1,0 +1,24 @@
+{
+  "_status": "DRAFT from script; check against the audio",
+  "key_facts": [
+    "National Day event on 2 December in the main hall",
+    "350 guests expected",
+    "Catering quote is 85,000 AED",
+    "Photographer is booked"
+  ],
+  "decisions": [
+    "Cancel the band and use a recorded playlist"
+  ],
+  "actions": [
+    {
+      "description": "Send the invitations",
+      "owner": "S03",
+      "due": "20 November"
+    },
+    {
+      "description": "Order the flags and decorations",
+      "owner": "S02",
+      "due": null
+    }
+  ]
+}

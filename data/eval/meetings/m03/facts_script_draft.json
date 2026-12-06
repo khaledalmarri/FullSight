@@ -1,0 +1,26 @@
+{
+  "_status": "DRAFT from script; check against the audio",
+  "key_facts": [
+    "Al Reem lease ends at the end of March",
+    "Building A costs 3.2 million AED per year",
+    "Building B costs 2.7 million AED per year and is further from the metro",
+    "68 percent of staff prefer near the metro",
+    "Moving costs about 180,000 AED",
+    "Building A includes 40 parking spaces"
+  ],
+  "decisions": [
+    "Go with Building A and negotiate the price"
+  ],
+  "actions": [
+    {
+      "description": "Request a revised offer from Building A",
+      "owner": "S02",
+      "due": "next Thursday"
+    },
+    {
+      "description": "Inform the staff early",
+      "owner": null,
+      "due": null
+    }
+  ]
+}

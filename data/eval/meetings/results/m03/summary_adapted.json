@@ -1,0 +1,175 @@
+{
+  "topics_ar": [
+    "أداء المبيعات وتجربة العملاء الحاليين",
+    "أسباب عدم تجديد بعض الشركات للاشتراكات",
+    "استراتيجيات زيادة عدد العملاء والإيرادات",
+    "تطوير عملية العروض التجارية والتسعير",
+    "التوسع في السوق السعودي"
+  ],
+  "topics_en": [
+    "Sales performance and current customer experience",
+    "Reasons for non-renewal of some companies' subscriptions",
+    "Strategies to increase customer count and revenue",
+    "Improving the commercial proposal process and pricing",
+    "Expansion into the Saudi market"
+  ],
+  "decisions_ar": [
+    "يجب الرد على أي طلب عرض سعر خلال ثمانية وعشرين ساعة كحد أقصى.",
+    "عدم تغيير الأسعار الأساسية، وتوفير خصم عشرة بالمئة فقط للعملاء الذين يوقعون عقداً سنوياً.",
+    "بدء تطبيق قرار الخصم من شهر واحد."
+  ],
+  "decisions_en": [
+    "Any request for a price quote must be responded to within twenty-eight hours at most.",
+    "Do not change the base prices, and provide a ten percent discount only for customers who sign an annual contract.",
+    "Start applying the discount decision from month one."
+  ],
+  "decision_citations": [
+    [
+      "02:15"
+    ],
+    [
+      "02:41"
+    ],
+    [
+      "02:52"
+    ]
+  ],
+  "actions": [
+    {
+      "description_ar": "التواصل مع الشركات الثلاث التي لم تجدد اشتراكها لفهم الأسباب بشكل واضح وتقديم تقرير.",
+      "description_en": "Contact the three companies that did not renew their subscriptions to understand the reasons clearly and provide a report.",
+      "owner": "يوسف",
+      "due": null,
+      "citations": [
+        "01:04"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "إعداد استبيان رضا العملاء للحصول على ردود من عشر شركات على الأقل.",
+      "description_en": "Prepare a customer satisfaction survey to obtain responses from at least ten companies.",
+      "owner": "سارة",
+      "due": "12 ديسمبر",
+      "citations": [
+        "01:28"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "التواصل مع خمس عشرة شركة وترتيب خمس اجتماعات على الأقل لعرض المنتج.",
+      "description_en": "Contact fifteen companies and arrange at least five meetings to present the product.",
+      "owner": "مريم",
+      "due": "خلال الأسبوعين القادمين",
+      "citations": [
+        "01:44"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجهيز نموذج موحد للعروض التجارية لسهولة التعديل من قبل فريق المبيعات.",
+      "description_en": "Prepare a unified template for commercial proposals so the sales team can easily edit it.",
+      "owner": "أحمد",
+      "due": null,
+      "citations": [
+        "02:22"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تخصيص جلسة تدريبية مدتها ساعة للعملاء الجدد لشرح استخدام المنتج والخصائص الرئيسية.",
+      "description_en": "Allocate a one-hour training session for new customers to explain product usage and key features.",
+      "owner": null,
+      "due": null,
+      "citations": [
+        "03:02"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجهيز دراسة أولية عن السوق السعودي وتقديمها.",
+      "description_en": "Prepare a preliminary study on the Saudi market and submit it.",
+      "owner": "محمد",
+      "due": "28 ديسمبر",
+      "citations": [
+        "03:53"
+      ],
+      "done": false
+    }
+  ],
+  "flags": [
+    {
+      "item": "decision",
+      "index": 1,
+      "language": "both",
+      "code": "language_mismatch",
+      "values": [
+        "10",
+        "1,000"
+      ],
+      "detail": "the Arabic and English versions state different numbers"
+    },
+    {
+      "item": "action",
+      "index": 1,
+      "language": "en",
+      "code": "number_not_in_transcript",
+      "values": [
+        "12"
+      ],
+      "detail": "not found in what was said"
+    },
+    {
+      "item": "action",
+      "index": 1,
+      "language": "ar",
+      "code": "number_not_in_transcript",
+      "values": [
+        "12"
+      ],
+      "detail": "not found in what was said"
+    },
+    {
+      "item": "action",
+      "index": 2,
+      "language": "en",
+      "code": "number_not_in_transcript",
+      "values": [
+        "15"
+      ],
+      "detail": "not found in what was said"
+    },
+    {
+      "item": "action",
+      "index": 2,
+      "language": "ar",
+      "code": "number_not_in_transcript",
+      "values": [
+        "15"
+      ],
+      "detail": "not found in what was said"
+    },
+    {
+      "item": "action",
+      "index": 5,
+      "language": "en",
+      "code": "number_not_at_citation",
+      "values": [
+        "28"
+      ],
+      "detail": "said in the meeting, but not at the cited time"
+    },
+    {
+      "item": "action",
+      "index": 5,
+      "language": "ar",
+      "code": "number_not_at_citation",
+      "values": [
+        "28"
+      ],
+      "detail": "said in the meeting, but not at the cited time"
+    }
+  ],
+  "approved": false,
+  "audio_ar": null,
+  "audio_en": null
+}

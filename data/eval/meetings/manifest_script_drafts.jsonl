@@ -1,0 +1,6 @@
+{"meeting": "m01", "split": "dev", "audio": "m01/audio.wav", "reference": "m01/reference.jsonl", "facts": "m01/facts.json", "speakers": ["S01", "S02"], "notes": "quiet room"}
+{"meeting": "m02", "split": "dev", "audio": "m02/audio.wav", "reference": "m02/reference.jsonl", "facts": "m02/facts.json", "speakers": ["S01", "S02", "S03"], "notes": "S03 remote on speaker"}
+{"meeting": "m03", "split": "test", "audio": "m03/audio.wav", "reference": "m03/reference.jsonl", "facts": "m03/facts.json", "speakers": ["S01", "S02"], "notes": "light background noise"}
+{"meeting": "m04", "split": "test", "audio": "m04/audio.wav", "reference": "m04/reference.jsonl", "facts": "m04/facts.json", "speakers": ["S01", "S02", "S03"], "notes": "S03 remote"}
+{"meeting": "m05", "split": "test", "audio": "m05/audio.wav", "reference": "m05/reference.jsonl", "facts": "m05/facts.json", "speakers": ["S01", "S02"], "notes": "S02 far from the mic"}
+{"meeting": "m06", "split": "test", "audio": "m06/audio.wav", "reference": "m06/reference.jsonl", "facts": "m06/facts.json", "speakers": ["S01", "S02", "S03"], "notes": "S03 remote; two short overlaps"}

@@ -70,6 +70,16 @@ def load_meetings(root: Path, split: str) -> list[dict]:
 
 
 def read_segments(path: Path) -> list[TranscriptSegment]:
+    """JSONL segments, or a plain .txt reference: one sentence per line, one speaker.
+
+    Plain text is how references are corrected by hand. WER is computed on the
+    whole meeting, so line breaks and timings do not affect it; the line number
+    stands in for the time so the summariser still sees an ordered transcript.
+    """
+    if path.suffix == ".txt":
+        lines = [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        return [TranscriptSegment(id=f"ref{i}", start=float(i), end=float(i + 1), text=t, speaker="S01",
+                                  is_final=True, asr_condition="human") for i, t in enumerate(lines)]
     segs = []
     for i, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
         if line.strip():

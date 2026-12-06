@@ -1,0 +1,138 @@
+{
+  "topics_ar": [
+    "إطلاق منتج منصة الذكاء الاصطناعي",
+    "الأداء التقني وسرعة الاستجابة",
+    "تجربة المستخدم",
+    "التسويق والميزانية",
+    "التسعير",
+    "خصوصية البيانات",
+    "أهداف ما بعد الإطلاق"
+  ],
+  "topics_en": [
+    "AI platform product launch",
+    "Technical performance and response time",
+    "User experience",
+    "Marketing and budget",
+    "Pricing",
+    "Data privacy",
+    "Post-launch goals"
+  ],
+  "decisions_ar": [
+    "تقليص الميزانية الإجمالية إلى ثمانين ألف درهم، وتخصيص خمسة وعشرين ألف درهم فقط لميزانية التسويق."
+  ],
+  "decisions_en": [
+    "Reducing the total budget to 80,000 dirhams, and allocating only _25,000_ dirhams for the marketing budget."
+  ],
+  "decision_citations": [
+    [
+      "02:13"
+    ]
+  ],
+  "actions": [
+    {
+      "description_ar": "التركيز مع الفريق التقني على تحسين الأداء وتجهيز تقرير يوضح المشاكل الحالية والحلول المقترحة قبل تاريخ 25 ديسمبر.",
+      "description_en": "Focus with the technical team on performance improvement and prepare a report outlining current problems and proposed solutions before 25 December.",
+      "owner": "أحمد",
+      "due": "25 ديسمبر",
+      "citations": [
+        "01:11"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تنظيم جلسات مع عشرين مستخدم وجمع ملاحظاتهم قبل تاريخ 18 ديسمبر.",
+      "description_en": "Organize sessions with 20 users and collect their feedback before 18 December.",
+      "owner": "ساربت كونين",
+      "due": "18 ديسمبر",
+      "citations": [
+        "01:42"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تجهيز النسخة الأولى من الخطة التسويقية (تشمل الإعلان عن المنتج، المحتوى لـ LinkedIn، وطرق الوصول للشركات) بتاريخ 15 ديسمبر.",
+      "description_en": "Prepare the first version of the marketing plan (including product announcement, LinkedIn content, and target company outreach methods) by 15 December.",
+      "owner": "محمد",
+      "due": "15 ديسمبر",
+      "citations": [
+        "02:26"
+      ],
+      "done": false
+    },
+    {
+      "description_ar": "تقديم تقرير أمني كامل قبل تاريخ 20 ديسمبر.",
+      "description_en": "Provide a full security report before 20 December.",
+      "owner": "عبد الله",
+      "due": "20 ديسمبر",
+      "citations": [
+        "03:42"
+      ],
+      "done": false
+    }
+  ],
+  "flags": [
+    {
+      "item": "action",
+      "index": 0,
+      "language": "en",
+      "code": "number_not_at_citation",
+      "values": [
+        "25"
+      ],
+      "detail": "said in the meeting, but not at the cited time"
+    },
+    {
+      "item": "action",
+      "index": 0,
+      "language": "ar",
+      "code": "number_not_at_citation",
+      "values": [
+        "25"
+      ],
+      "detail": "said in the meeting, but not at the cited time"
+    },
+    {
+      "item": "action",
+      "index": 1,
+      "language": "en",
+      "code": "number_not_in_transcript",
+      "values": [
+        "18"
+      ],
+      "detail": "not found in what was said"
+    },
+    {
+      "item": "action",
+      "index": 1,
+      "language": "ar",
+      "code": "number_not_in_transcript",
+      "values": [
+        "18"
+      ],
+      "detail": "not found in what was said"
+    },
+    {
+      "item": "action",
+      "index": 2,
+      "language": "en",
+      "code": "number_not_in_transcript",
+      "values": [
+        "15"
+      ],
+      "detail": "not found in what was said"
+    },
+    {
+      "item": "action",
+      "index": 2,
+      "language": "ar",
+      "code": "number_not_in_transcript",
+      "values": [
+        "15"
+      ],
+      "detail": "not found in what was said"
+    }
+  ],
+  "approved": false,
+  "audio_ar": null,
+  "audio_en": null
+}

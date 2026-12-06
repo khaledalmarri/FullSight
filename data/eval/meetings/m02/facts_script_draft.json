@@ -1,0 +1,24 @@
+{
+  "_status": "DRAFT from script; check against the audio",
+  "key_facts": [
+    "Android has 14 open bugs",
+    "iOS testing is done",
+    "Pilot has 300 users (corrected from 30)",
+    "Original launch date was 1 February"
+  ],
+  "decisions": [
+    "Postpone the launch to 15 February"
+  ],
+  "actions": [
+    {
+      "description": "Fix the Android bugs",
+      "owner": "S03",
+      "due": "5 February"
+    },
+    {
+      "description": "Prepare the press release",
+      "owner": "S02",
+      "due": null
+    }
+  ]
+}

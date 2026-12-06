@@ -1,0 +1,19 @@
+{
+  "model": "models/whisper-large-v3-turbo-mixat-decoder-joined",
+  "condition": "whisper-large-v3-turbo-mixat-decoder-joined",
+  "dtype": "float16",
+  "device": "mps",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_length": 448,
+    "task": "transcribe",
+    "language": "auto-detect"
+  },
+  "load_seconds_last_session": 1.746218999993289,
+  "peak_mps_driver_bytes_last_session": 2242002944,
+  "peak_cuda_allocated_bytes_last_session": null,
+  "peak_process_rss_bytes_last_session": 5418237952,
+  "torch": "2.14.0",
+  "clips_in_manifest_test": 1584
+}
