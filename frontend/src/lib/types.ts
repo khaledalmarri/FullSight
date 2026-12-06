@@ -38,6 +38,7 @@ export interface AgendaItem {
   detail_en: string;
   citations: string[];
   edited: boolean;
+  covered?: boolean;
 }
 
 export interface ActionItem {
@@ -46,6 +47,7 @@ export interface ActionItem {
   owner: string | null;
   due: string | null;
   citations: string[];
+  done?: boolean;
 }
 
 export interface SummaryFlag {
@@ -91,6 +93,7 @@ export interface MeetingDetail extends MeetingRow {
   agenda: AgendaItem[];
   agenda_status: "draft" | "approved" | "needs_review";
   presentation: { filename: string | null; page: number };
+  highlights?: Highlight[];
   participants_list?: Participant[];
   summary: MeetingSummary | null;
   speakers: {
@@ -150,7 +153,50 @@ export interface Health {
   ocr_available: boolean;
   supported_uploads: string[];
   audio_devices: { index: number; name: string; channels: number }[];
-  default_admin_account: string;
+  default_admin_account: string | null;
+  device?: string;
+  asr_language?: string;
+  tts_backend?: string;
+  embedding_model?: string;
+}
+
+/** A transcript line the organizer pinned during the meeting. */
+export interface Highlight {
+  id: string;
+  segment_id: string;
+  kind: "decision" | "note";
+  text: string;
+  timestamp: string;
+  start: number;
+  speaker: string;
+  by: string;
+}
+
+export interface SearchResult {
+  meeting_id: string;
+  meeting_title: string;
+  meeting_start: number;
+  kind: "transcript" | "document" | "decision" | "action" | "topic" | "agenda";
+  text: string;
+  locator: string;
+  start: number | null;
+  page: number | null;
+  source: string | null;
+  score: number;
+}
+
+export interface TrackedAction {
+  meeting_id: string;
+  meeting_title: string;
+  meeting_start: number;
+  organizer: string | null;
+  index: number;
+  description_en: string;
+  description_ar: string;
+  owner: string | null;
+  due: string | null;
+  done: boolean;
+  citations: string[];
 }
 
 /** One committed caption, carrying every rendering so the client picks locally. */

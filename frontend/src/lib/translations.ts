@@ -65,4 +65,12 @@ export const arabic: Record<string, string> = {
   "No fixed time · ad hoc": "دون موعد محدد",
   "Previous month": "الشهر السابق",
   "Next month": "الشهر التالي",
+  "Password changed.": "تم تغيير كلمة المرور.",
+  "Account created.": "تم إنشاء الحساب.",
+  "Team created.": "تم إنشاء الفريق.",
+  "Speech-to-text": "تحويل الكلام إلى نص",
+  "Language model": "النموذج اللغوي",
+  Voice: "الصوت",
+  Search: "البحث",
+  "Runs on": "يعمل على",
 };

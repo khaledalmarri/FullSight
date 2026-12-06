@@ -145,6 +145,8 @@ class AgendaItem:
     """Passage ids, resolved to `Passage.citation()` for display."""
     edited: bool = False
     """Set when the organizer changes it; the agenda is editable by design."""
+    covered: bool = False
+    """Ticked by the organizer during the meeting once the item was discussed."""
 
 
 @dataclass
@@ -167,6 +169,9 @@ class ActionItem:
     """Only set when a name is stated explicitly; never inferred."""
     due: str | None = None
     citations: list[str] = field(default_factory=list)
+    done: bool = False
+    """Follow-up tracking after approval. Changing it does not reset approval:
+    the agreed text is unchanged, only whether it has been carried out."""
 
 
 @dataclass

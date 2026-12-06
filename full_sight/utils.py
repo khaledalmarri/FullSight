@@ -57,7 +57,57 @@ def normalise_arabic(text: str, strip_diacritics: bool = True) -> str:
     return normalise_whitespace(text)
 
 
+# Line-start glitches the quantised Gemma makes in long JSON, all seen on real
+# meetings, each of which used to empty the whole summary:
+#   a lone stray word:          ` enough",`  /  ` enough`
+#   junk before the indent:     `s    "Strategies …",`
+#   a word in place of the quote: `يكتشف إمكانية التوسع",`
+_STRAY_LINE = re.compile(r'^[ \t]*(?!(?:true|false|null)\b)[A-Za-z]+"?,?[ \t]*$\n?', re.M)
+_JUNK_BEFORE_QUOTE = re.compile(r'^[^\s"{}\[\],:]+(?=[ \t]+")', re.M)
+_UNOPENED_STRING = re.compile(r'^([ \t]*)([^\s"{}\[\]\d\-][^"\n]*)"(,?)[ \t]*$', re.M)
+_TRAILING_COMMA = re.compile(r",(\s*[\]}])")
+
+
+def _repair_json_lines(raw: str) -> str:
+    text = _STRAY_LINE.sub("", raw)
+    text = _JUNK_BEFORE_QUOTE.sub("", text)
+    text = _UNOPENED_STRING.sub(r'\1"\2"\3', text)
+    return _TRAILING_COMMA.sub(r"\1", text)
+
+
 def extract_json(raw: str) -> Any:
+    """Pull the first JSON value out of an LLM reply, repairing line glitches.
+
+    Repair runs only when the reply does not parse as is, so valid JSON is never
+    touched. It also runs when an object was broken and only an inner list
+    could be recovered: returning that list would silently lose the object.
+    """
+    try:
+        result = _extract_json(raw)
+    except ValueError:
+        result = None
+    if result is not None and not _lost_outer_object(raw, result):
+        return result
+    repaired = _repair_json_lines(raw or "")
+    if repaired != raw:
+        try:
+            return _extract_json(repaired)
+        except ValueError:
+            pass
+    if result is not None:
+        return result
+    raise ValueError(f"no JSON found in response: {(raw or '')[:200]!r}")
+
+
+def _lost_outer_object(raw: str, result: Any) -> bool:
+    """True when the reply opens with an object but only a list came back."""
+    if not isinstance(result, list):
+        return False
+    brace, bracket = raw.find("{"), raw.find("[")
+    return brace != -1 and (bracket == -1 or brace < bracket)
+
+
+def _extract_json(raw: str) -> Any:
     """Pull the first JSON value out of an LLM reply.
 
     Small instruction models wrap JSON in prose or fences even when told not to,

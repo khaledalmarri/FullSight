@@ -82,3 +82,50 @@ def test_truncate_keeps_short_text():
 def test_truncate_marks_cut_text():
     out = truncate("a" * 100, 20)
     assert len(out) <= 20 and out.endswith("…")
+
+
+# Gemma 4 (4-bit MLX) emits a stray bare word at the end of a list; seen on
+# real meetings, where it emptied the whole summary.
+_STRAY_REPLIES = [
+    '```json\n{\n  "topics": [\n    "a",\n    "b",\n enough\n  ],\n  "n": 1\n}\n```',
+    '{\n  "topics": [\n    "a",\n enough",\n    "b"\n  ]\n}',
+]
+
+
+@pytest.mark.parametrize("raw", _STRAY_REPLIES)
+def test_extract_json_repairs_a_stray_bare_word(raw):
+    data = extract_json(raw)
+    assert data["topics"] in (["a", "b"],)
+
+
+def test_extract_json_repair_keeps_json_literals():
+    raw = '{\n  "x": [\n    null,\n    true,\n    false,\n oops\n  ]\n}'
+    assert extract_json(raw) == {"x": [None, True, False]}
+
+
+def test_extract_json_leaves_valid_json_untouched():
+    raw = '{"word": "enough", "list": ["enough"]}'
+    assert extract_json(raw) == {"word": "enough", "list": ["enough"]}
+
+
+def test_extract_json_repairs_junk_before_the_indent():
+    raw = '{\n  "t": [\n    "a",\ns    "b"\n  ],\n  "n": 1\n}'
+    assert extract_json(raw) == {"t": ["a", "b"], "n": 1}
+
+
+def test_extract_json_repairs_a_word_in_place_of_the_opening_quote():
+    raw = '{\n  "t": [\n    "a",\nيكتشف التوسع في السوق"\n  ],\n  "n": 1\n}'
+    assert extract_json(raw) == {"t": ["a", "يكتشف التوسع في السوق"], "n": 1}
+
+
+def test_broken_object_is_not_replaced_by_its_inner_list():
+    # Unrepairable object: an inner list alone would silently empty a summary,
+    # but it is still returned when nothing better can be recovered.
+    raw = '{"topics": ["a", "b"], "actions": [{"x": 1 2}]}'
+    assert extract_json(raw) == ["a", "b"]
+    repairable = '{\n  "topics": [\n    "a",\n enough\n  ],\n  "actions": []\n}'
+    assert extract_json(repairable) == {"topics": ["a"], "actions": []}
+
+
+def test_a_top_level_list_is_still_returned():
+    assert extract_json('Here: ["a", "b"]') == ["a", "b"]

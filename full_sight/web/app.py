@@ -48,7 +48,7 @@ from ..asr.whisper_backend import resolve_backend
 from ..audio.sources import list_input_devices, open_source
 from ..config import settings
 from ..db import init_db
-from ..device import resolve_llm_backend, torch_device
+from ..device import resolve_llm_backend, resolve_tts_backend, torch_device
 from ..directory import directory
 from ..directory.auth import AuthError, auth
 from ..directory.passwords import WeakPasswordError
@@ -66,6 +66,14 @@ def _asr_backend_in_use() -> str:
         return resolve_backend(settings.asr_condition, settings.asr_backend)
     except (ValueError, FileNotFoundError) as exc:
         return f"misconfigured: {exc}"
+
+
+def _default_admin_unchanged() -> bool:
+    try:
+        admin = directory.get(DEFAULT_ADMIN_ACCOUNT)
+    except Exception:
+        return False
+    return bool(admin and admin.must_change_password)
 
 
 def _as_epoch(value) -> float | None:
@@ -141,7 +149,12 @@ def create_app() -> FastAPI:
             "ocr_available": ocr_available(),
             "supported_uploads": sorted(SUPPORTED_SUFFIXES),
             "audio_devices": list_input_devices(),
-            "default_admin_account": DEFAULT_ADMIN_ACCOUNT,
+            # Shown on the login page only while the seeded admin still has the
+            # published default password; afterwards the hint would just
+            # advertise the admin account name.
+            "default_admin_account": DEFAULT_ADMIN_ACCOUNT if _default_admin_unchanged() else None,
+            "tts_backend": resolve_tts_backend(settings.tts_backend),
+            "embedding_model": settings.embedding_model,
         }
 
     # ------------------------------------------------------------------ #
@@ -725,7 +738,7 @@ def create_app() -> FastAPI:
             if not isinstance(index, int) or index < 0 or index >= len(actions):
                 raise HTTPException(400, "invalid previous action")
         if payload.get("include_agenda", True):
-            s.agenda = [replace(item, id=_uid("ag")) for item in previous.agenda]
+            s.agenda = [replace(item, id=_uid("ag"), covered=False) for item in previous.agenda]
         for index in payload.get("action_indices", []):
             action = actions[index]
             s.agenda.append(AgendaItem(id=_uid("ag"), title_ar=action.description_ar,
@@ -791,6 +804,111 @@ def create_app() -> FastAPI:
         s._emit({"type": "presentation", "presentation": s.presentation})
         return s.presentation
 
+    # ------------------------------------------------------------------ #
+    # cross-meeting views: search and action items
+    # ------------------------------------------------------------------ #
+
+    def _visible_sessions(user) -> list[MeetingSession]:
+        return [manager.get(row["id"]) for row in manager.list()
+                if manager.get(row["id"]).can_access(user.account)]
+
+    @app.get("/api/search")
+    async def search_meetings(q: str = Query("", max_length=500), user=Depends(current_user)) -> dict:
+        from ..session.search import searcher
+        sessions = _visible_sessions(user)
+        # Drafts and unapproved summaries stay private to the organizer.
+        visible = []
+        for s in sessions:
+            organizer_view = (s.organizer or "").lower() == user.account.lower()
+            visible.append((s, organizer_view))
+        results = await run_blocking(searcher.search, [s for s, _ in visible], q)
+        private = {s.id for s, mine in visible if not mine}
+        by_id = {s.id: s for s, _ in visible}
+        filtered = []
+        for r in results:
+            s = by_id[r["meeting_id"]]
+            if r["meeting_id"] in private:
+                if r["kind"] == "agenda" and s.agenda_status != "approved":
+                    continue
+                if r["kind"] in ("decision", "action", "topic") and not (s.summary and s.summary.approved):
+                    continue
+            filtered.append(r)
+        return {"query": q, "results": filtered}
+
+    @app.get("/api/actions")
+    async def list_actions(user=Depends(current_user)) -> list[dict]:
+        out = []
+        for s in _visible_sessions(user):
+            if not (s.summary and s.summary.approved):
+                continue
+            for i, a in enumerate(s.summary.actions):
+                out.append({
+                    "meeting_id": s.id, "meeting_title": s.title,
+                    "meeting_start": s.scheduled_start or s.created_at,
+                    "organizer": s.organizer, "index": i,
+                    "description_en": a.description_en, "description_ar": a.description_ar,
+                    "owner": a.owner, "due": a.due, "done": a.done, "citations": a.citations,
+                })
+        return out
+
+    @app.patch("/api/sessions/{session_id}/actions/{index}")
+    async def track_action(index: int, payload: dict = Body(...), s=Depends(accessible)) -> dict:
+        try:
+            s.set_action_done(index, bool(payload.get("done")))
+        except RuntimeError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        except IndexError as exc:
+            raise HTTPException(404, "no such action item") from exc
+        return {"summary": s.summary_dict()}
+
+    # ------------------------------------------------------------------ #
+    # live progress: agenda coverage and pinned moments
+    # ------------------------------------------------------------------ #
+
+    def _running(session_id: str, user=Depends(current_user)) -> MeetingSession:
+        session = organizer(session_id, user)
+        if not session.confirmed:
+            raise HTTPException(409, "confirm the meeting first")
+        return session
+
+    @app.put("/api/sessions/{session_id}/agenda/{item_id}/covered")
+    async def agenda_covered(item_id: str, payload: dict = Body(...), s=Depends(_running)) -> dict:
+        if s.set_agenda_covered(item_id, bool(payload.get("covered"))) is None:
+            raise HTTPException(404, "no such agenda item")
+        return {"agenda": s.agenda_list()}
+
+    @app.post("/api/sessions/{session_id}/highlights")
+    async def add_highlight(payload: dict = Body(...), s=Depends(_running), user=Depends(current_user)) -> dict:
+        try:
+            s.add_highlight(str(payload.get("segment_id", "")), str(payload.get("kind", "decision")), user.account)
+        except KeyError as exc:
+            raise HTTPException(404, "segment not found") from exc
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        return {"highlights": s.highlights}
+
+    @app.delete("/api/sessions/{session_id}/highlights/{highlight_id}")
+    async def remove_highlight(highlight_id: str, s=Depends(_running)) -> dict:
+        if not s.remove_highlight(highlight_id):
+            raise HTTPException(404, "no such highlight")
+        return {"highlights": s.highlights}
+
+    @app.get("/api/sessions/{session_id}/summary/docx")
+    async def summary_docx(language: str = Query("en", pattern="^(en|ar)$"),
+                           s=Depends(accessible)) -> Response:
+        if not s.summary or not s.summary.approved:
+            raise HTTPException(409, "summary must be approved before download")
+        from datetime import datetime
+
+        from ..web.outputs import render_summary_docx
+        when = datetime.fromtimestamp(s.scheduled_start).strftime("%Y-%m-%d %H:%M") if s.scheduled_start else None
+        data = await run_blocking(render_summary_docx, s.title, s.summary, language, when, s.highlights)
+        return Response(data, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        headers={
+                            "Content-Disposition": f'attachment; filename="minutes-{language}.docx"',
+                            "Cache-Control": "no-store",
+                        })
+
     @app.websocket("/ws/{session_id}")
     async def ws(socket: WebSocket, session_id: str,
                  participant: str | None = Query(default=None)) -> None:
@@ -838,7 +956,7 @@ def create_app() -> FastAPI:
                     await socket.close(code=4003)
                     return
                 # Changes trigger a viewer-filtered refresh; drafts never leak through events.
-                if event.get("type") in ("agenda", "summary", "documents", "setup"):
+                if event.get("type") in ("agenda", "summary", "documents", "setup", "highlights"):
                     event = {"type": event["type"]}
                 if event.get("type") != "answer":
                     await socket.send_json(event)

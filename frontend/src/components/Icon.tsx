@@ -19,6 +19,21 @@ const paths = {
   user: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
   alert: "M12 9v4 M12 17h.01 M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z",
   back: "M19 12H5 M11 6l-6 6 6 6",
+  sun: "M12 3v2 M12 19v2 M5.6 5.6l1.4 1.4 M17 17l1.4 1.4 M3 12h2 M19 12h2 M5.6 18.4 7 17 M17 7l1.4-1.4 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
+  moon: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z",
+  monitor: "M3 4h18v12H3z M8 20h8 M12 16v4",
+  list: "M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01",
+  checklist: "M10 6h11 M10 12h11 M10 18h11 m-18-12 1.5 1.5L7 4.5 m-4 7.5 1.5 1.5L7 10.5 m-4 7.5 1.5 1.5L7 16.5",
+  play: "M7 4v16l13-8Z",
+  pause: "M7 4h4v16H7z M14 4h4v16h-4z",
+  download: "M12 4v11 M7 10l5 5 5-5 M4 20h16",
+  chip: "M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4",
+  bell: "M6 16V11a6 6 0 1 1 12 0v5l2 2H4Z M10 21h4",
+  file: "M14 3H6v18h12V7Z M14 3v4h4",
+  mic: "M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z M5 11a7 7 0 0 0 14 0 M12 18v3",
+  flag: "M5 21V4 M5 4h11l-2 4 2 4H5",
+  sparkle: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z",
+  week: "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z M3 10h18 M9 10v11 M15 10v11",
 } as const;
 export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: keyof typeof paths }) {
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d={paths[name]} /></svg>;

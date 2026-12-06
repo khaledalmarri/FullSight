@@ -126,6 +126,9 @@ class MeetingSession:
         self.agenda_status = "draft"
         self.main_document: str | None = None
         self.presentation = {"filename": None, "page": 1}
+        self.highlights: list[dict] = []
+        """Lines the organizer pinned during the meeting as decisions or key
+        points, so the room shows a running list before any summary exists."""
         self._index_ready = True
         self._capture_offset = 0.0
         self._ending = False
@@ -371,9 +374,56 @@ class MeetingSession:
                 "id": a.id, "title_ar": a.title_ar, "title_en": a.title_en,
                 "detail_ar": a.detail_ar, "detail_en": a.detail_en,
                 "citations": a.citations, "edited": a.edited,
+                "covered": a.covered,
             }
             for a in self.agenda
         ]
+
+    def set_agenda_covered(self, item_id: str, covered: bool) -> AgendaItem | None:
+        """Progress through the agenda; unlike an edit it keeps the approval."""
+        for a in self.agenda:
+            if a.id == item_id:
+                a.covered = bool(covered)
+                self._emit({"type": "agenda"})
+                return a
+        return None
+
+    def add_highlight(self, segment_id: str, kind: str, by: str) -> dict:
+        if kind not in ("decision", "note"):
+            raise ValueError("kind must be 'decision' or 'note'")
+        with self._lock:
+            seg = next((s for s in self.segments if s.id == segment_id), None)
+        if seg is None:
+            raise KeyError(segment_id)
+        existing = next((h for h in self.highlights if h["segment_id"] == segment_id), None)
+        if existing:
+            existing["kind"] = kind
+            self._emit({"type": "highlights"})
+            return existing
+        item = {
+            "id": _uid("hl"), "segment_id": seg.id, "kind": kind,
+            "text": seg.text, "timestamp": seg.timestamp(), "start": seg.start,
+            "speaker": self.speakers.display_name(seg.speaker), "by": by,
+        }
+        self.highlights.append(item)
+        self._emit({"type": "highlights"})
+        return item
+
+    def remove_highlight(self, highlight_id: str) -> bool:
+        before = len(self.highlights)
+        self.highlights = [h for h in self.highlights if h["id"] != highlight_id]
+        if len(self.highlights) == before:
+            return False
+        self._emit({"type": "highlights"})
+        return True
+
+    def set_action_done(self, index: int, done: bool) -> None:
+        if self.summary is None or not self.summary.approved:
+            raise RuntimeError("only approved action items can be tracked")
+        if not 0 <= index < len(self.summary.actions):
+            raise IndexError(index)
+        self.summary.actions[index].done = bool(done)
+        self._emit({"type": "summary"})
 
     def edit_agenda_item(self, item_id: str, **fields) -> AgendaItem | None:
         """The agenda is editable by design (§2); an edit is marked as such."""
@@ -690,6 +740,7 @@ class MeetingSession:
                     owner=(str(a["owner"]) if a.get("owner") else None),
                     due=(str(a["due"]) if a.get("due") else None),
                     citations=[str(c) for c in a.get("citations", [])],
+                    done=bool(a.get("done", False)),
                 )
                 for a in payload["actions"] if isinstance(a, dict)
             ]
@@ -756,6 +807,7 @@ class MeetingSession:
                     "description_ar": a.description_ar,
                     "description_en": a.description_en,
                     "owner": a.owner, "due": a.due, "citations": a.citations,
+                    "done": a.done,
                 }
                 for a in s.actions
             ],
@@ -787,6 +839,7 @@ class MeetingSession:
             "agenda": self.agenda_list(),
             "agenda_status": self.agenda_status,
             "presentation": dict(self.presentation),
+            "highlights": list(self.highlights),
             "participants": self.participant_list(),
             "segments": len(self.segments),
             "summary": self.summary_dict(),

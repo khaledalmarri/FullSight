@@ -55,3 +55,6 @@ tmp/
 *.log
 .venv-omni/
 .venv-habibi/
+# Pilot meeting recordings are consented personal data: keep them local.
+data/eval/meetings/*/audio.*
+data/eval/meetings/*/raw/

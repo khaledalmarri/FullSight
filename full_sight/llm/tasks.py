@@ -411,19 +411,24 @@ def _summarise_chunk(segments: list[TranscriptSegment], part: int, parts: int) -
     if parts > 1:
         transcript = (f"[Part {part} of {parts} of the meeting. Record only what is "
                       f"in this part.]\n{transcript}")
-    raw = load_llm().chat(
-        [
-            {"role": "system", "content": SUMMARY_SYSTEM},
-            {"role": "user", "content": SUMMARY_USER.format(transcript=transcript)},
-        ],
-        max_tokens=2000,
-    )
-    try:
-        data = extract_json(raw)
-    except ValueError:
-        log.warning("summary: unparseable model output (part %d/%d)", part, parts)
-        return {}
-    return data if isinstance(data, dict) else {}
+    messages = [
+        {"role": "system", "content": SUMMARY_SYSTEM},
+        {"role": "user", "content": SUMMARY_USER.format(transcript=transcript)},
+    ]
+    # The quantised model occasionally emits a stray token that breaks the JSON;
+    # without a retry the whole part would vanish from the summary with no
+    # visible error. Each retry decodes differently (greedy, then warmer), since
+    # repeating the same settings can reproduce the same broken output.
+    for attempt, temperature in enumerate((None, 0.0, 0.5), 1):
+        raw = load_llm().chat(messages, max_tokens=2000, temperature=temperature)
+        try:
+            data = extract_json(raw)
+        except ValueError:
+            log.warning("summary: unparseable model output (part %d/%d, attempt %d)", part, parts, attempt)
+            continue
+        if isinstance(data, dict):
+            return data
+    return {}
 
 
 def summarise_meeting(
@@ -440,6 +445,7 @@ def summarise_meeting(
         return MeetingSummary()
 
     chunks = _transcript_chunks(segments, chunk_chars)
+    spoken = " ".join(s.text for s in segments)
     summary = MeetingSummary()
     seen: dict[str, set[str]] = {"topic": set(), "decision": set(), "action": set()}
 
@@ -465,6 +471,7 @@ def summarise_meeting(
                 summary.topics_ar.append(ar)
 
         for en, ar, cites in _decisions(data):
+            en, ar = _bilingual(en, ar)
             key = _norm_key(en or ar)
             if key in seen["decision"]:
                 continue
@@ -480,6 +487,7 @@ def summarise_meeting(
             desc_en = str(a.get("description_en") or "").strip()
             if not (desc_ar or desc_en):
                 continue
+            desc_en, desc_ar = _bilingual(desc_en, desc_ar)
             key = _norm_key(desc_en or desc_ar)
             if key in seen["action"]:
                 continue
@@ -491,12 +499,51 @@ def summarise_meeting(
                 description_ar=desc_ar,
                 description_en=desc_en,
                 owner=owner,
-                due=str(due).strip() if due not in (None, "", "null") else None,
+                due=_clean_due(str(due), spoken) if due not in (None, "", "null") else None,
                 citations=[str(c) for c in as_list(a.get("citations"))],
             ))
 
     summary.flags = verify_summary(summary, segments)
     return summary
+
+
+def _bilingual(en: str, ar: str) -> tuple[str, str]:
+    """Put each text in its language's slot and fill a missing side by translation.
+
+    The model sometimes writes English into the Arabic field and leaves the
+    English one empty; shown as is, the item has no text in one language.
+    """
+    en_lang = detect_language(en) if en else None
+    ar_lang = detect_language(ar) if ar else None
+    if ar_lang == "en" and en_lang in (None, "ar"):
+        en, ar = ar, en
+    elif en_lang == "ar" and ar_lang in (None, "en"):
+        en, ar = ar, en
+    if en and not ar:
+        ar = translate_text(en, "ar")
+    elif ar and not en:
+        en = translate_text(ar, "en")
+    return en, ar
+
+
+_ISO_DATE = re.compile(r"\b((?:19|20)\d{2})-(\d{1,2})-(\d{1,2})\b")
+_YEAR = re.compile(r"(?:[\s/.,-]*)\b((?:19|20)\d{2})\b")
+
+
+def _clean_due(due: str, spoken: str) -> str:
+    """Drop a year the model added to a deadline that was said without one.
+
+    Asked for a date, the model fills in a year (often a wrong one) and an ISO
+    format. A year is kept only if those digits occur in the transcript.
+    """
+    due = due.strip()
+    iso = _ISO_DATE.search(due)
+    if iso and iso.group(1) not in spoken:
+        due = due.replace(iso.group(0), f"{int(iso.group(3))}/{int(iso.group(2))}")
+    for m in list(_YEAR.finditer(due)):
+        if m.group(1) not in spoken:
+            due = due.replace(m.group(0), "", 1)
+    return due.strip(" ,/-") or due
 
 
 def _decisions(data: dict) -> list[tuple[str, str, list[str]]]:

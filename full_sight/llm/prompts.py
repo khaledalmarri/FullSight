@@ -119,6 +119,8 @@ due null; an unassigned task is still an action item.
 copied exactly from the [mm:ss] marks.
 - Copy every number, amount, date and name exactly as it was said. Never \
 round, convert or recompute a figure.
+- "due" is the deadline in the words used ("12 December", "within two weeks"). \
+Never add a year, weekday or date format that was not said.
 - Write everything in both Modern Standard Arabic and English, saying the same \
 thing in each, with the same numbers.
 - Omit what was not said. A short accurate record beats a full invented one.

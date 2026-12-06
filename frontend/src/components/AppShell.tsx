@@ -14,13 +14,15 @@ import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { Icon } from "./Icon";
 import { Sidebar } from "./Sidebar";
+import { CommandPalette } from "./CommandPalette";
+import { UpcomingReminder } from "./UpcomingReminder";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { user } = useAuth();
   const { t } = useI18n();
-  const section = pathname === "/meetings/new" ? t("New meeting", "اجتماع جديد") : pathname.startsWith("/meetings/") ? t("Meeting", "الاجتماع") : ({ "/dashboard": t("Overview", "نظرة عامة"), "/calendar": t("Calendar", "التقويم"), "/teams": t("Teams", "الفرق"), "/admin": t("Administration", "الإدارة"), "/guide": t("User guide", "دليل المستخدم") }[pathname] || t("Workspace", "مساحة العمل"));
+  const section = pathname === "/meetings/new" ? t("New meeting", "اجتماع جديد") : pathname.startsWith("/meetings/") ? t("Meeting", "الاجتماع") : ({ "/dashboard": t("Overview", "نظرة عامة"), "/calendar": t("Calendar", "التقويم"), "/teams": t("Teams", "الفرق"), "/admin": t("Administration", "الإدارة"), "/guide": t("User guide", "دليل المستخدم"), "/actions": t("Action items", "بنود العمل"), "/search": t("Search", "البحث") }[pathname] || t("Workspace", "مساحة العمل"));
 
   // The meeting room is a full-screen presentation, outside the workspace frame.
   if (pathname === "/login" || !user || /^\/meetings\/[^/]+\/room$/.test(pathname)) return <>{children}</>;
@@ -36,10 +38,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3 text-sm"><span className="hidden text-muted sm:inline">{t("Workspace", "مساحة العمل")}</span><span className="hidden text-line sm:inline">/</span><span className="font-medium">{section}</span></div>
           <Link href="/guide" className="flex items-center gap-2 text-xs font-medium text-muted hover:text-accent"><Icon name="book" width={16} height={16} />{t("Help & getting started", "المساعدة والبدء")}</Link>
         </header>
+        <UpcomingReminder />
         <main id="main-content" className="p-5 md:p-8 lg:p-10">
           <div className="mx-auto flex max-w-7xl flex-col gap-6">{children}</div>
         </main>
       </div>
+      <CommandPalette />
     </div>
   );
 }

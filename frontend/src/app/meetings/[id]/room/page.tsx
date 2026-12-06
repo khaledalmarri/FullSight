@@ -19,8 +19,9 @@ import type { Answer, MeetingDetail, Participant, TranscriptSegment } from "@/li
 import { Capture } from "@/components/meeting/Capture";
 import { Chat } from "@/components/meeting/Chat";
 import { endMeeting, type Run } from "@/components/meeting/run";
+import { speakerClass } from "@/components/meeting/speakers";
 
-type Drawer = "ask" | "transcript" | "controls" | null;
+type Drawer = "ask" | "transcript" | "agenda" | "controls" | null;
 const CAPTION_HOLD_MS = 6000;
 type Preview = Awaited<ReturnType<typeof api.preview>>;
 const docPath = (id: string, file: string) =>
@@ -39,7 +40,7 @@ function Room() {
   const query = useSearchParams();
   const router = useRouter();
   const { user } = useAuth();
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const [meeting, setMeeting] = useState<MeetingDetail | null>(null);
   const [participant, setParticipant] = useState<Participant | null>(null);
   const [segments, setSegments] = useState<TranscriptSegment[]>([]);
@@ -236,7 +237,7 @@ function Room() {
     try {
       await endMeeting(id);
       if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
-      router.push(`/meetings/${id}#meeting-summary`);
+      router.push(`/meetings/${id}?tab=summary`);
     } catch (e) {
       setError((e as Error).message);
       setBusy("");
@@ -327,6 +328,14 @@ function Room() {
           <RoomButton active={drawer === "transcript"} onClick={() => setDrawer(drawer === "transcript" ? null : "transcript")}>
             {t("Transcript", "النص")}
           </RoomButton>
+          {!!meeting?.agenda.length && (
+            <RoomButton active={drawer === "agenda"} onClick={() => setDrawer(drawer === "agenda" ? null : "agenda")}>
+              {t("Agenda", "الجدول")}{" "}
+              <span className="tabular-nums opacity-70">
+                {meeting.agenda.filter((a) => a.covered).length}/{meeting.agenda.length}
+              </span>
+            </RoomButton>
+          )}
           {host && (
             <RoomButton active={drawer === "controls"} onClick={() => setDrawer(drawer === "controls" ? null : "controls")}>
               {t("Capture", "الالتقاط")}
@@ -354,7 +363,7 @@ function Room() {
       {meeting?.state === "ended" && (
         <div className="absolute left-1/2 top-16 z-30 -translate-x-1/2 rounded-md bg-white/15 px-4 py-2 text-sm">
           {t("This meeting has ended.", "انتهى هذا الاجتماع.")}{" "}
-          <Link href={`/meetings/${id}#meeting-summary`} className="underline">
+          <Link href={`/meetings/${id}?tab=summary`} className="underline">
             {t("View summary", "عرض الملخص")}
           </Link>
         </div>
@@ -399,12 +408,12 @@ function Room() {
         )}
 
         {captionsOn && speaking && (recent.length > 0 || partial) && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center px-4">
+          <div className="room-captions pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center px-4">
             <div className="max-w-5xl rounded-md bg-black/90 px-6 py-3 text-center shadow-2xl" aria-live="polite">
               {recent.map((seg) => (
                 <p key={seg.id} dir="auto" className="text-xl leading-snug md:text-2xl">
                   {seg.speaker_display && (
-                    <span className="me-2 text-sm font-semibold text-amber-300">{seg.speaker_display}:</span>
+                    <span className={`speaker-name ${speakerClass(seg.speaker) || "speaker-5"} me-2 text-sm font-semibold`}>{seg.speaker_display}:</span>
                   )}
                   {text(seg)}
                 </p>
@@ -428,7 +437,9 @@ function Room() {
                 ? t("Ask Full Sight · Private", "اسأل Full Sight · خاص")
                 : drawer === "transcript"
                   ? t("Transcript", "النص")
-                  : t("Capture controls", "تحكم الالتقاط")}
+                  : drawer === "agenda"
+                    ? t("Agenda & decisions", "جدول الأعمال والقرارات")
+                    : t("Capture controls", "تحكم الالتقاط")}
             </span>
             <button className="text-sm text-muted hover:text-ink" onClick={() => setDrawer(null)}>
               {t("Close", "إغلاق")}
@@ -441,16 +452,84 @@ function Room() {
                 {!segments.length && (
                   <p className="text-sm text-muted">{t("No committed speech yet.", "لا يوجد نص مسجل بعد.")}</p>
                 )}
-                {segments.map((seg) => (
-                  <div id={`room-segment-${seg.id}`} key={seg.id} className="border-b border-line pb-2 text-sm">
-                    <div className="flex gap-2 text-xs text-muted">
-                      <span dir="ltr">{seg.timestamp}</span>
-                      <span>{seg.speaker_display}</span>
+                {segments.map((seg) => {
+                  const pin = meeting?.highlights?.find((h) => h.segment_id === seg.id);
+                  return (
+                    <div id={`room-segment-${seg.id}`} key={seg.id} className={`group speaker-bar ${speakerClass(seg.speaker)} rounded-md px-2 py-1.5 text-sm ${pin ? "bg-accent-soft" : ""}`}>
+                      <div className="flex items-center gap-2 text-xs text-muted">
+                        <span dir="ltr" className="tabular-nums">{seg.timestamp}</span>
+                        <span className="speaker-name font-semibold">{seg.speaker_display}</span>
+                        {host && (
+                          <button
+                            className={`ms-auto rounded px-1.5 py-0.5 hover:text-accent ${pin ? "text-accent" : "opacity-0 group-hover:opacity-100 focus:opacity-100"}`}
+                            onClick={() => run("pin", () => (pin ? api.unpin(id, pin.id) : api.pin(id, seg.id, "decision")))}
+                          >
+                            {pin ? t("Pinned ✓", "مثبّت ✓") : t("Pin as decision", "تثبيت كقرار")}
+                          </button>
+                        )}
+                      </div>
+                      <p dir="auto">{text(seg)}</p>
                     </div>
-                    <p dir="auto">{text(seg)}</p>
-                  </div>
-                ))}
+                  );
+                })}
                 {partial && <p dir="auto" className="text-sm italic text-muted">{partial}</p>}
+              </div>
+            )}
+            {drawer === "agenda" && meeting && (
+              <div className="flex flex-col gap-4">
+                <div>
+                  <div className="mb-1.5 flex justify-between text-xs text-muted">
+                    <span>{t("Progress", "التقدم")}</span>
+                    <span className="tabular-nums">{meeting.agenda.filter((a) => a.covered).length} / {meeting.agenda.length}</span>
+                  </div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-line">
+                    <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${(100 * meeting.agenda.filter((a) => a.covered).length) / Math.max(1, meeting.agenda.length)}%` }} />
+                  </div>
+                </div>
+                <ol className="flex flex-col gap-2">
+                  {meeting.agenda.map((item, i) => (
+                    <li key={item.id} className={`flex items-start gap-3 rounded-lg border p-3 text-sm ${item.covered ? "border-accent/30 bg-accent-soft/60" : "border-line bg-panel"}`}>
+                      {host ? (
+                        <input
+                          type="checkbox"
+                          checked={!!item.covered}
+                          onChange={() => run("covered", () => api.setAgendaCovered(id, item.id, !item.covered))}
+                          aria-label={t("Covered", "تمت مناقشته")}
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-accent)]"
+                        />
+                      ) : (
+                        <span className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${item.covered ? "bg-accent text-accent-ink" : "border border-line text-muted"}`}>
+                          {item.covered ? "✓" : i + 1}
+                        </span>
+                      )}
+                      <span dir="auto" className={item.covered ? "text-muted line-through" : "font-medium"}>
+                        {(language === "ar" ? item.title_ar : item.title_en) || item.title_en || item.title_ar}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <div>
+                  <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("Decisions so far", "القرارات حتى الآن")}</h3>
+                  {!meeting.highlights?.length ? (
+                    <p className="text-xs text-muted">
+                      {host
+                        ? t("Pin a line in the transcript to add it here.", "ثبّت سطراً من النص لإضافته هنا.")
+                        : t("The organizer's pinned decisions appear here.", "تظهر هنا القرارات التي يثبتها المنظم.")}
+                    </p>
+                  ) : (
+                    <ul className="flex flex-col gap-2">
+                      {meeting.highlights.map((h) => (
+                        <li key={h.id} className="rounded-lg border border-line bg-panel p-3 text-sm">
+                          <span className="mb-1 flex gap-2 text-xs text-muted">
+                            <span dir="ltr" className="tabular-nums">{h.timestamp}</span>
+                            {h.speaker && <span className="font-semibold">{h.speaker}</span>}
+                          </span>
+                          <p dir="auto">{h.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             )}
             {drawer === "controls" && meeting && participant && (
@@ -558,7 +637,7 @@ function Slide({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={image} alt={`${filename} · ${page}`} className="max-h-full max-w-full object-contain" />
         ) : info?.mode === "text" ? (
-          <div dir="auto" className="max-h-full max-w-4xl overflow-y-auto whitespace-pre-wrap rounded-lg bg-white p-10 text-lg text-gray-900">
+          <div dir="auto" className="max-h-full max-w-4xl overflow-y-auto whitespace-pre-wrap room-keep rounded-lg bg-white p-10 text-lg text-gray-900">
             {info.units?.[page - 1]?.text ?? t("No readable text", "لا يوجد نص مقروء")}
           </div>
         ) : (

@@ -279,6 +279,40 @@ class TestSummary:
         s = tasks.summarise_meeting(self._segments())
         assert s.topics_en == [] and s.actions == []
 
+    def test_malformed_reply_is_retried_once(self, stub):
+        llm = stub(["{not json", json.dumps({"topics_en": ["Budget"], "topics_ar": ["الميزانية"]})])
+        assert tasks.summarise_meeting(self._segments()).topics_en == ["Budget"]
+        assert len(llm.seen) == 2
+
+    def test_english_in_the_arabic_slot_is_moved_and_translated(self, stub):
+        # Seen on a real meeting: English text in description_ar, description_en empty.
+        llm = stub([
+            json.dumps({"actions": [{"description_ar": "Prepare a customer survey",
+                                     "description_en": "", "owner": "Sara"}]}),
+            "إعداد استبيان للعملاء",
+        ])
+        a = tasks.summarise_meeting(self._segments()).actions[0]
+        assert a.description_en == "Prepare a customer survey"
+        assert a.description_ar == "إعداد استبيان للعملاء"
+        assert len(llm.seen) == 2  # one summary call, one translation
+
+    def test_missing_side_of_a_decision_is_translated(self, stub):
+        stub([json.dumps({"decisions": [{"text_ar": "تخفيض الميزانية", "text_en": ""}]}),
+              "Cut the budget"])
+        s = tasks.summarise_meeting(self._segments())
+        assert s.decisions_en == ["Cut the budget"] and s.decisions_ar == ["تخفيض الميزانية"]
+
+    @pytest.mark.parametrize("due, spoken, expected", [
+        ("25/12/2024", "before 25 December", "25/12"),
+        ("2024-12-15", "by the fifteenth", "15/12"),
+        ("December 28, 2024", "on 28 December", "December 28"),
+        ("18 ديسمبر", "قبل 18 ديسمبر", "18 ديسمبر"),
+        ("5 January 2027", "launch on 5 January 2027", "5 January 2027"),  # said, so kept
+        ("within two weeks", "within two weeks", "within two weeks"),
+    ])
+    def test_invented_year_is_dropped_from_due(self, due, spoken, expected):
+        assert tasks._clean_due(due, spoken) == expected
+
     def test_descriptionless_actions_are_skipped(self, stub):
         stub([json.dumps({"actions": [{"owner": "Someone"}]})])
         assert tasks.summarise_meeting(self._segments()).actions == []

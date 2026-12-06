@@ -16,13 +16,14 @@ import { useAsyncEffect } from "@/lib/useLoader";
 import { useAuth } from "@/lib/auth";
 import type { DirectoryUser, Team } from "@/lib/types";
 import { Button, Field, Panel, inputClass } from "@/components/ui";
+import { useToast } from "@/components/Toast";
 
 export default function AdminPage() {
   const { user, refresh } = useAuth();
   const { t } = useI18n();
   const [users, setUsers] = useState<DirectoryUser[] | null>(null);
   const [teams, setTeams] = useState<Team[] | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const notify = useToast();
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async (isCurrent: () => boolean = () => true) => {
@@ -58,10 +59,7 @@ export default function AdminPage() {
     );
   }
 
-  const flash = (message: string) => {
-    setNotice(message);
-    setTimeout(() => setNotice(null), 3500);
-  };
+  const flash = (message: string) => notify(t(message));
 
   return (
     <>
@@ -75,11 +73,6 @@ export default function AdminPage() {
         />
       )}
 
-      {notice && (
-        <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-800">
-          {notice}
-        </p>
-      )}
       {error && (
         <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-800">
           {error}

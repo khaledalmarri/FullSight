@@ -15,7 +15,10 @@ import type {
   MeetingDetail,
   MeetingRow,
   Participant,
+  SearchResult,
+  TrackedAction,
   TranscriptSegment,
+  Highlight,
 } from "./types";
 
 export const API_BASE =
@@ -304,6 +307,27 @@ export const api = {
       audio: Record<string, string>;
       summary: MeetingDetail["summary"];
     }>(`/api/sessions/${id}/summary/audio`, json({})),
+  // ---- across meetings ----
+  search: (q: string) =>
+    request<{ query: string; results: SearchResult[] }>(`/api/search?q=${encodeURIComponent(q)}`),
+  listActions: () => request<TrackedAction[]>("/api/actions"),
+  setActionDone: (id: string, index: number, done: boolean) =>
+    request<{ summary: MeetingDetail["summary"] }>(`/api/sessions/${id}/actions/${index}`, {
+      method: "PATCH",
+      body: JSON.stringify({ done }),
+    }),
+
+  // ---- live progress ----
+  setAgendaCovered: (id: string, itemId: string, covered: boolean) =>
+    request<{ agenda: MeetingDetail["agenda"] }>(`/api/sessions/${id}/agenda/${itemId}/covered`, {
+      method: "PUT",
+      body: JSON.stringify({ covered }),
+    }),
+  pin: (id: string, segmentId: string, kind: Highlight["kind"]) =>
+    request<{ highlights: Highlight[] }>(`/api/sessions/${id}/highlights`, json({ segment_id: segmentId, kind })),
+  unpin: (id: string, highlightId: string) =>
+    request<{ highlights: Highlight[] }>(`/api/sessions/${id}/highlights/${highlightId}`, { method: "DELETE" }),
+
   blob: async (path: string) => {
     const res = await fetch(`${API_BASE}${path}`, {
       headers: authToken ? { Authorization: `Bearer ${authToken}` } : {},

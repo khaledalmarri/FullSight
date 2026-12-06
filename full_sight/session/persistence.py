@@ -71,6 +71,7 @@ def save_meeting(session) -> None:  # noqa: ANN001  (MeetingSession, circular im
                 "presentation": session.presentation,
                 "main_document": session.main_document,
                 "confirmed": session.confirmed,
+                "highlights": session.highlights,
             }
 
             # Documents are replaced wholesale: the list is short and only
@@ -138,6 +139,7 @@ def _restore(row: MeetingRow, session_factory, record=None):  # noqa: ANN001
             title_ar=item.get("title_ar", ""), title_en=item.get("title_en", ""),
             detail_ar=item.get("detail_ar", ""), detail_en=item.get("detail_en", ""),
             citations=list(item.get("citations", [])), edited=item.get("edited", False),
+            covered=bool(item.get("covered", False)),
         )
         for item in (row.agenda or [])
     ]
@@ -168,6 +170,7 @@ def _restore(row: MeetingRow, session_factory, record=None):  # noqa: ANN001
         # Records from before drafts existed were all visible meetings.
         session.confirmed = content.get("confirmed", True)
         session.presentation = content.get("presentation", {"filename": None, "page": 1})
+        session.highlights = list(content.get("highlights", []))
     else:
         # Upgrade legacy records locally, without downloading models on startup.
         from pathlib import Path
@@ -211,6 +214,7 @@ def _summary_from_dict(data: dict):  # noqa: ANN001
                 description_en=a.get("description_en", ""),
                 owner=a.get("owner"), due=a.get("due"),
                 citations=list(a.get("citations", [])),
+                done=bool(a.get("done", False)),
             )
             for a in data.get("actions", [])
         ],
