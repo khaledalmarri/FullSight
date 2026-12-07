@@ -131,16 +131,21 @@ def due_matches(pred: str | None, gold: str | None) -> bool:
 # tasks
 # --------------------------------------------------------------------------- #
 
-def build_stores(evalset: dict) -> dict:
+def build_stores(evalset: dict, skip_missing: bool = False, doc_root: Path | None = None) -> dict:
     from full_sight.ingest.extract import extract_document
     from full_sight.retrieval.store import PassageStore
 
     root = (EVALSET.parent / evalset["doc_root"]).resolve()
-    if not root.exists():
+    if doc_root is not None:
+        root = doc_root.resolve()
+    elif not root.exists():
         root = (ROOT.parent / "test files").resolve()
     stores = {}
     for name, topic in evalset["topics"].items():
         store = PassageStore()
+        if skip_missing and not all((root / rel).exists() for rel in topic["docs"]):
+            print(f"skipping documents of topic {name!r}: not found under {root}", flush=True)
+            continue
         for rel in topic["docs"]:
             doc = extract_document(root / rel)
             if doc.error:
@@ -153,6 +158,8 @@ def build_stores(evalset: dict) -> dict:
 def run_qa(evalset, stores, log):
     rows = []
     for name, topic in evalset["topics"].items():
+        if name not in stores:
+            continue
         sources = {Path(d).name for d in topic["docs"]}
         for item in topic["qa"]:
             t = time.monotonic()
@@ -286,6 +293,8 @@ def run_translation(evalset, log):
 def run_agenda(evalset, stores, log):
     rows, items_total, good, cited, secs_total = [], 0, 0, 0, 0.0
     for name in evalset["topics"]:
+        if name not in stores:
+            continue
         t = time.monotonic()
         agenda = tasks.generate_agenda(stores[name], n_items=5)
         secs_total += time.monotonic() - t
@@ -383,14 +392,20 @@ def report(results: list[dict]) -> str:
 
 
 def main() -> None:
+    global OUT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="*", default=DEFAULT_MODELS)
     ap.add_argument("--report", action="store_true", help="only print the table from saved results")
+    ap.add_argument("--out", type=Path, default=OUT, help="results folder (default: %(default)s)")
+    ap.add_argument("--doc-root", type=Path, default=None, help="folder holding the topic document packs")
+    ap.add_argument("--skip-missing-docs", action="store_true",
+                    help="run QA and agenda only on topics whose documents are present")
     args = ap.parse_args()
+    OUT = args.out
 
     if not args.report:
         evalset = json.loads(EVALSET.read_text(encoding="utf-8"))
-        stores = build_stores(evalset)
+        stores = build_stores(evalset, skip_missing=args.skip_missing_docs, doc_root=args.doc_root)
         for repo in args.models:
             evaluate(repo, evalset, stores)
     results = []

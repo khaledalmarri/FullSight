@@ -1,0 +1,36 @@
+{
+  "base_model": "models/cohere-base",
+  "base_model_revision": null,
+  "source": "data/mixat/manifest.jsonl",
+  "manifest_sha256": "c5fd1deff9eb9baefde59baa3137d9ecbdf5ee1ffb0b4d33721e3e1b13c0bc63",
+  "recipe": "frozen encoder (bf16), decoder trained (fp32, bf16 autocast); Arabic+punctuation prompt",
+  "train_utterances": 1839,
+  "validation": "none; fixed training budget, no checkpoint selection",
+  "held_out_meetings": [
+    "TheDirection_6",
+    "TheDirection_7"
+  ],
+  "epochs": 2.0,
+  "completed_steps": 460,
+  "max_steps": -1,
+  "learning_rate": 1e-05,
+  "batch_size": 8,
+  "grad_accum": 1,
+  "warmup": 50,
+  "join_seconds": 20,
+  "min_words_per_second": 0.8,
+  "trainable_parameters": 170308608,
+  "total_parameters": 2065647872,
+  "seed": 13,
+  "metrics": {
+    "train_runtime": 258.6684,
+    "train_samples_per_second": 14.219,
+    "train_steps_per_second": 1.778,
+    "total_flos": 1.0775053944019354e+19,
+    "train_loss": 0.49057220285353453,
+    "epoch": 2.0
+  },
+  "process_peak_rss_bytes": 15322550272,
+  "peak_cuda_allocated_bytes": 6610294784,
+  "torch": "2.9.1+cu128"
+}

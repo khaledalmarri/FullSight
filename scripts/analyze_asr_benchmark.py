@@ -31,8 +31,9 @@ TURBO_JOINED = "whisper-large-v3-turbo-mixat-decoder-joined-float16"
 TURBO_DECODER = "whisper-large-v3-turbo-mixat-decoder-float16"
 COHERE = "cohere-ar-float16"
 COHERE_AR = "cohere-arabic-ar-float16"
+COHERE_MIXAT = "cohere-transcribe-arabic-mixat-decoder-float16"
 RUNS = ("original-float32", "adapted-float32", "original-float16", "adapted-float16", TURBO, TURBO_JOINED,
-        TURBO_CLEAN, TURBO_DECODER, COHERE, COHERE_AR)
+        TURBO_CLEAN, TURBO_DECODER, COHERE, COHERE_AR, COHERE_MIXAT)
 COMPARISONS = (
     ("adapted-float32", "original-float32", "adaptation effect, float32 (as in 64-clip sample)"),
     ("adapted-float16", "original-float16", "adaptation effect, float16 (deployed precision)"),
@@ -48,6 +49,8 @@ COMPARISONS = (
     (COHERE_AR, TURBO_JOINED, "Cohere Transcribe Arabic vs adapted Turbo (dev-selected)"),
     (COHERE_AR, COHERE, "Cohere Arabic model vs general Cohere model"),
     (COHERE, TURBO, "general Cohere vs unadapted Turbo"),
+    (COHERE_MIXAT, COHERE_AR, "adaptation effect, Cohere Transcribe Arabic (decoder, joined clips; not dev-gated)"),
+    (COHERE_MIXAT, TURBO_JOINED, "adapted Cohere vs adapted Turbo (dev-selected)"),
 )
 ARABIC = re.compile(r"[؀-ۿ]")
 LATIN = re.compile(r"[a-z]")

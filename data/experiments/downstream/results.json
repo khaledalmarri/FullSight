@@ -32,19 +32,34 @@
       "english_terms_kept": 0.772125723738627,
       "english_terms_total": 2418
     },
-    "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16": {
-      "chrf": 69.46809552492999,
+    "cohere-arabic-ar-float16": {
+      "chrf": 70.20306458580035,
       "chrf_ci95": [
-        68.28732291966016,
-        70.7748640462276
+        68.8554687159805,
+        71.84467604075732
       ],
       "chrf_by_variety": {
-        "emirati": 70.24497576243094,
-        "code_switched": 68.73691412492911
+        "emirati": 72.49229019561369,
+        "code_switched": 68.04849930597604
       },
-      "numbers_kept": 0.92,
+      "numbers_kept": 0.84,
       "numbers_total": 25,
-      "english_terms_kept": 0.7783291976840364,
+      "english_terms_kept": 0.7018196856906534,
+      "english_terms_total": 2418
+    },
+    "cohere-transcribe-arabic-mixat-decoder-float16": {
+      "chrf": 72.93860923957249,
+      "chrf_ci95": [
+        71.85968883165575,
+        74.2290267830561
+      ],
+      "chrf_by_variety": {
+        "emirati": 74.392543412623,
+        "code_switched": 71.57020060611319
+      },
+      "numbers_kept": 0.8,
+      "numbers_total": 25,
+      "english_terms_kept": 0.78287841191067,
       "english_terms_total": 2418
     },
     "original-float16": {
@@ -77,19 +92,19 @@
       "english_terms_kept": 0.7361455748552522,
       "english_terms_total": 2418
     },
-    "cohere-arabic-ar-float16": {
-      "chrf": 70.20306458580035,
+    "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16": {
+      "chrf": 69.46809552492999,
       "chrf_ci95": [
-        68.8554687159805,
-        71.84467604075732
+        68.28732291966016,
+        70.7748640462276
       ],
       "chrf_by_variety": {
-        "emirati": 72.49229019561369,
-        "code_switched": 68.04849930597604
+        "emirati": 70.24497576243094,
+        "code_switched": 68.73691412492911
       },
-      "numbers_kept": 0.84,
+      "numbers_kept": 0.92,
       "numbers_total": 25,
-      "english_terms_kept": 0.7018196856906534,
+      "english_terms_kept": 0.7783291976840364,
       "english_terms_total": 2418
     }
   },
@@ -103,14 +118,23 @@
       "clips_better": 961,
       "clips_worse": 585
     },
-    "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16": {
-      "delta_chrf": 3.8904238508271916,
+    "cohere-arabic-ar-float16": {
+      "delta_chrf": 4.62539291169754,
       "ci95": [
-        3.051872446709853,
-        4.6386252924730575
+        3.766868739090092,
+        5.443067349318871
       ],
-      "clips_better": 957,
-      "clips_worse": 588
+      "clips_better": 964,
+      "clips_worse": 532
+    },
+    "cohere-transcribe-arabic-mixat-decoder-float16": {
+      "delta_chrf": 7.3609375654696745,
+      "ci95": [
+        6.406931425995843,
+        8.410022862667223
+      ],
+      "clips_better": 1078,
+      "clips_worse": 462
     },
     "original-float16": {
       "delta_chrf": -13.849479218784964,
@@ -130,14 +154,14 @@
       "clips_better": 695,
       "clips_worse": 873
     },
-    "cohere-arabic-ar-float16": {
-      "delta_chrf": 4.62539291169754,
+    "whisper-large-v3-turbo-mixat-decoder-joined-clean-float16": {
+      "delta_chrf": 3.8904238508271916,
       "ci95": [
-        3.766868739090092,
-        5.443067349318871
+        3.051872446709853,
+        4.6386252924730575
       ],
-      "clips_better": 964,
-      "clips_worse": 532
+      "clips_better": 957,
+      "clips_worse": 588
     }
   }
 }

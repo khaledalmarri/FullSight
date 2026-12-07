@@ -104,6 +104,9 @@ def main() -> None:
     ap.add_argument("--save-steps", type=int, default=100)
     ap.add_argument("--join-seconds", type=float, default=20)
     ap.add_argument("--min-words-per-second", type=float, default=0.8)
+    ap.add_argument("--exclude-meetings", default="",
+                    help="comma-separated training episodes to hold out, e.g. the development "
+                         "gate's TheDirection_6,TheDirection_7")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--seed", type=int, default=13)
     ap.add_argument("--resume-from-checkpoint", default=None)
@@ -129,6 +132,13 @@ def main() -> None:
     examples = from_manifest(args.manifest, split="train")
     if not examples:
         raise SystemExit("no train split: refusing to train on dev/test recordings")
+    held_out = {m for m in args.exclude_meetings.split(",") if m}
+    if held_out:
+        before = len(examples)
+        examples = [ex for ex in examples if ex.group not in held_out]
+        log.info("held out %d clips from %s", before - len(examples), sorted(held_out))
+        if before == len(examples):
+            raise SystemExit(f"--exclude-meetings matched no training clips: {sorted(held_out)}")
     if args.limit:
         examples = examples[: args.limit]
     if args.min_words_per_second:
@@ -202,6 +212,7 @@ def main() -> None:
         "recipe": "frozen encoder (bf16), decoder trained (fp32, bf16 autocast); Arabic+punctuation prompt",
         "train_utterances": len(train_ds),
         "validation": "none; fixed training budget, no checkpoint selection",
+        "held_out_meetings": sorted(held_out),
         "epochs": args.epochs,
         "completed_steps": trainer.state.global_step,
         "max_steps": args.max_steps,

@@ -1,0 +1,766 @@
+{
+  "metrics": {
+    "model": "mlx-community/gemma-4-26b-a4b-it-4bit",
+    "load_seconds": 5.39475333300652,
+    "qa_correct": 1.0,
+    "qa_arabic_correct": 1.0,
+    "qa_declined_unanswerable": 1.0,
+    "qa_cited_when_answering": 1.0,
+    "qa_seconds": 3.354125302248576,
+    "tr_chrf_en": 74.30990131740386,
+    "tr_chrf_msa": 71.01055213218622,
+    "tr_numbers_kept": 1.0,
+    "tr_wrong_language": 0,
+    "tr_seconds": 0.6322671068327812,
+    "ag_items_per_topic": 1.3333333333333333,
+    "ag_well_formed": 1.0,
+    "ag_cited": 1.0,
+    "ag_seconds": 3.9730853053333703,
+    "sum_decision_recall": 1.0,
+    "sum_action_recall": 0.8181818181818182,
+    "sum_owner_accuracy": 1.0,
+    "sum_owner_invented": 0.0,
+    "sum_due_accuracy": 1.0,
+    "sum_extra_actions": 0.0,
+    "sum_unsupported_numbers": 0.0,
+    "sum_ar_en_mismatch": 0.0,
+    "sum_trap_value_used": 0.0,
+    "sum_deferred_as_decided": 0.0,
+    "sum_empty": 0.0,
+    "summary_seconds": 10.745839286893087,
+    "peak_memory_gb": 15.472427335
+  },
+  "details": {
+    "qa": [
+      {
+        "topic": "health",
+        "q": "How much does Option B cost in 2027?",
+        "unanswerable": false,
+        "available": true,
+        "answer": "Option B costs AED 7.9 million in 2027.",
+        "citations": [
+          "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf (p. 1)",
+          "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 2)",
+          "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 5)"
+        ],
+        "correct": true,
+        "cited": true,
+        "seconds": 6.372301583993249,
+        "arabic": false
+      },
+      {
+        "topic": "health",
+        "q": "How many patients withdrew from the pilot?",
+        "unanswerable": false,
+        "available": true,
+        "answer": "61 patients withdrew from the pilot.",
+        "citations": [
+          "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf (p. 1)"
+        ],
+        "correct": true,
+        "cited": true,
+        "seconds": 2.7980135830002837,
+        "arabic": false
+      },
+      {
+        "topic": "health",
+        "q": "Which app platform do the patients use?",
+        "unanswerable": false,
+        "available": true,
+        "answer": "Patients use the Nahar Health Platform app.",
+        "citations": [
+          "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf (p. 2)",
+          "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf (p. 1)"
+        ],
+        "correct": true,
+        "cited": true,
+        "seconds": 3.012289707985474,
+        "arabic": false
+      },
+      {
+        "topic": "health",
+        "q": "By when must the privacy impact assessment be signed off?",
+        "unanswerable": false,
+        "available": true,
+        "answer": "The privacy impact assessment must be signed off by 15 December 2026.",
+        "citations": [
+          "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 2)",
+          "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf (p. 2)",
+          "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 9)",
+          "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 6)"
+        ],
+        "correct": true,
+        "cited": true,
+        "seconds": 2.979592124989722,
+        "arabic": false
+      },
+      {
+        "topic": "health",
+        "q": "What was weekly app use among patients aged 65 and over?",
+        "unanswerable": false,
+        "available": true,
+        "answer": "Weekly app use among patients aged 65 and over was 51%.",
+        "citations": [
+          "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf (p. 1)"
+        ],
+        "correct": true,
+        "cited": true,
+        "seconds": 2.9197992919944227,
+        "arabic": false
+      },
+      {
+        "topic": "health",
+        "q": "كم عدد المرضى المشاركين في المشروع التجريبي؟",
+        "unanswerable": false,
+        "available": true,
+        "answer": "شارك في المشروع التجريبي 1,240 مريضاً.",
+        "citations": [
+          "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf (p. 3)",
+          "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf (p. 1)"
+        ],
+        "correct": true,
+        "cited": true,
+        "seconds": 3.0367443340073805,
+        "arabic": true
+      },
+      {
+        "topic": "health",
+        "q": "What is the monthly salary of a nurse care coordinator?",
+        "unanswerable": true,
+        "available": false,
+        "answer": "The provided documents do not contain information regarding the monthly salary of a nurse care coordinator.",
+        "citations": [],
+        "correct": true,
+        "cited": false,
+        "seconds": 2.961970417003613,
+        "arabic": false
+      },
+      {
+        "topic": "health",
+        "q": "ما هي ميزانية البرنامج لعام 2029؟",
+        "unanswerable": true,
+        "available": false,
+        "answer": "لم تذكر الوثائق ميزانية البرنامج لعام 2029.",
+        "citations": [],
+        "correct": true,
+        "cited": false,
+        "seconds": 2.7522913750144653,
+        "arabic": true
+      }
+    ],
+    "translation": [
+      {
+        "src": "شو الوضع حق الميزانية؟ نبا نخلصها قبل باجر.",
+        "en": "What is the status of the budget? We need to finalize it before the day after tomorrow.",
+        "ar": "ما هو وضع الميزانية؟ نريد الانتهاء منها قبل الغد.",
+        "chrf_en": 73.10612994175942,
+        "chrf_ar": 68.18417519187594,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6368926040013321
+      },
+      {
+        "src": "الاجتماع الياي بيكون يوم الأحد الساعة عشر الصبح.",
+        "en": "The next meeting will be on Sunday at 10:00 AM.",
+        "ar": "سيكون الاجتماع القادم يوم الأحد في تمام الساعة العاشرة صباحاً.",
+        "chrf_en": 65.95130704638933,
+        "chrf_ar": 89.27807252290906,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.647898562005139
+      },
+      {
+        "src": "التكلفة وايد عالية، تقريبا 14 مليون درهم.",
+        "en": "The cost is very high, approximately 14 million dirhams.",
+        "ar": "التكلفة مرتفعة جداً، تقريباً 14 مليون درهم.",
+        "chrf_en": 79.85502194002109,
+        "chrf_ar": 72.73135756920043,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6624702705012169
+      },
+      {
+        "src": "خلاص اتفقنا، فاطمة بترسل التقرير قبل 20 نوفمبر.",
+        "en": "It is agreed; Fatima will send the report before November 20.",
+        "ar": "لقد اتفقنا، فاطمة سترسل التقرير قبل 20 نوفمبر.",
+        "chrf_en": 70.73931658828302,
+        "chrf_ar": 75.43093049812938,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6635302914946806
+      },
+      {
+        "src": "ما عندنا موظفين وايد، نحتاج نوظف 12 شخص.",
+        "en": "We do not have enough staff; we need to hire 12 people.",
+        "ar": "ليس لدينا عدد كافٍ من الموظفين، نحن بحاجة لتوظيف 12 شخصاً.",
+        "chrf_en": 56.3390931393031,
+        "chrf_ar": 45.99541736749468,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.7143476244964404
+      },
+      {
+        "src": "الـ project هذا بيوفر علينا 5.1 مليون كل سنة.",
+        "en": "This project will save us 5.1 million every year.",
+        "ar": "سيوفر لنا هذا المشروع 5.1 مليون كل سنة.",
+        "chrf_en": 100.0,
+        "chrf_ar": 83.74464281758593,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6018911454884801
+      },
+      {
+        "src": "عقب ما نخلص الـ survey، نقدر نبدأ التصميم.",
+        "en": "Once we finish the survey, we can begin the design.",
+        "ar": "بعد الانتهاء من الاستطلاع، يمكننا البدء في عملية التصميم.",
+        "chrf_en": 69.63319742561067,
+        "chrf_ar": 37.98215878387535,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6072393335052766
+      },
+      {
+        "src": "منو المسؤول عن الطلب؟ لين الحين محد.",
+        "en": "Who is responsible for the request? So far, no one has been assigned.",
+        "ar": "من المسؤول عن الطلب؟ حتى الآن لم يتم تعيين أحد.",
+        "chrf_en": 74.36679912860565,
+        "chrf_ar": 69.11732457768403,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6119696665118681
+      },
+      {
+        "src": "الـ volatility بترتفع شوي بس بعدها تحت الحد.",
+        "en": "Volatility is increasing slightly, but it remains within the limit.",
+        "ar": "تزداد التقلبات قليلاً ولكنها تظل تحت الحد المسموح به.",
+        "chrf_en": 37.289379334097674,
+        "chrf_ar": 51.55812420671285,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6233932500035735
+      },
+      {
+        "src": "لازم نخلص الـ privacy assessment قبل 15 ديسمبر.",
+        "en": "We must complete the privacy assessment before December 15.",
+        "ar": "يجب أن ننتهي من تقييم الخصوصية قبل 15 ديسمبر.",
+        "chrf_en": 70.34628431049079,
+        "chrf_ar": 85.24224578252289,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6081733960163547
+      },
+      {
+        "src": "يبالنا نأجل القرار لين قانوني يراجع العقد.",
+        "en": "We need to postpone the decision until Legal reviews the contract.",
+        "ar": "نحتاج إلى تأجيل القرار حتى يقوم القسم القانوني بمراجعة العقد.",
+        "chrf_en": 100.0,
+        "chrf_ar": 45.82144396328159,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6227735209831735
+      },
+      {
+        "src": "العائد هالسنة 6.3 بالمية، أحسن من المؤشر.",
+        "en": "The return this year is 6.3%, which outperformed the index.",
+        "ar": "بلغ العائد هذا العام 6.3 بالمئة، وهو أفضل من المؤشر.",
+        "chrf_en": 46.69645620907957,
+        "chrf_ar": 89.38312351623203,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6636542709893547
+      },
+      {
+        "src": "الأجهزة تاخذ عشر أسابيع عشان توصل.",
+        "en": "The devices take ten weeks to arrive.",
+        "ar": "تستغرق الأجهزة عشرة أسابيع لتصل.",
+        "chrf_en": 100.0,
+        "chrf_ar": 100.0,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.5401396664965432
+      },
+      {
+        "src": "زين، بنرسل لك الإيميل اليوم العصر.",
+        "en": "Alright, we will send you the email this afternoon.",
+        "ar": "حسناً، سنرسل لك البريد الإلكتروني اليوم بعد الظهر.",
+        "chrf_en": 87.90233435832934,
+        "chrf_ar": 93.4487600734875,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6287355624954216
+      },
+      {
+        "src": "في 18 مبنى يبالهم فحص للسقف قبل التركيب.",
+        "en": "There are 18 buildings that require roof inspections before installation.",
+        "ar": "هناك 18 مبنى تتطلب فحصاً للسقف قبل عملية التركيب.",
+        "chrf_en": 82.42320033908803,
+        "chrf_ar": 57.240505111801774,
+        "numbers_kept": true,
+        "target_language_ok": true,
+        "seconds": 0.6508974375028629
+      }
+    ],
+    "agenda": [
+      {
+        "topic": "health",
+        "items": [
+          {
+            "en": "Approve phase scope",
+            "ar": "اعتماد نطاق المرحلة",
+            "citations": [
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 2)",
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 5)",
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 10)"
+            ]
+          },
+          {
+            "en": "2027 budget approval",
+            "ar": "ميزانية عام 2027",
+            "citations": [
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 2)",
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 8)",
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 10)"
+            ]
+          },
+          {
+            "en": "Privacy impact review",
+            "ar": "مراجعة أثر الخصوصية",
+            "citations": [
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 2)",
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 10)"
+            ]
+          },
+          {
+            "en": "Pilot results evaluation",
+            "ar": "تقييم نتائج التجربة",
+            "citations": [
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 3)",
+              "Telehealth_Diabetes_Phase2_Presentation.pptx (slide 4)",
+              "Telehealth_Diabetes_Pilot_Evaluation_Report.pdf (p. 1)"
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": [
+      [
+        {
+          "topic": "health",
+          "summary": {
+            "topics_en": [
+              "Phase two of the diabetes telehealth project and HbA1c results",
+              "Project budget and options (Option B and Option C)",
+              "Human resources and recruitment",
+              "Privacy impact assessment",
+              "Patient advisory group",
+              "Glucometers"
+            ],
+            "decisions_en": [
+              "Recommend Option B, which includes six clinics and approximately 4,500 patients."
+            ],
+            "decisions_ar": [
+              "التوصية بالخيار B الذي يشمل ست عيادات وحوالي 4,500 مريض."
+            ],
+            "actions": [
+              {
+                "en": "Send the budget transfer request.",
+                "ar": "إرسال طلب تحويل الميزانية.",
+                "owner": "Khalid",
+                "due": "30 November"
+              },
+              {
+                "en": "Prepare the final implementation plan.",
+                "ar": "تجهيز خطة التنفيذ النهائية.",
+                "owner": "دكتورة مريم",
+                "due": "20 نوفمبر"
+              },
+              {
+                "en": "Follow up on the patient advisory group matter.",
+                "ar": "متابعة موضوع الـ patient advisory group.",
+                "owner": null,
+                "due": null
+              },
+              {
+                "en": "Order the glucometers.",
+                "ar": "طلب أجهزة قياس الغلوكوز.",
+                "owner": null,
+                "due": "December"
+              }
+            ],
+            "flags": []
+          },
+          "seconds": 12.080944000015734
+        },
+        {
+          "topic": "investment",
+          "summary": {
+            "topics_en": [
+              "Review of 2027 asset allocation",
+              "Project Falcon",
+              "Project Atlas"
+            ],
+            "decisions_en": [
+              "Approval of the proposed asset allocation (decreasing fixed income from 34% to 28%, increasing infrastructure from 8% to 12%, and increasing private technology from 3% to 6%) and concentration limits (8% cap for any single asset and 25% for any sector).",
+              "Postponing the decision on Project Falcon until legal reviews the term sheet."
+            ],
+            "decisions_ar": [
+              "اعتماد توزيع الأصول المقترح (تخفيض الدخل الثابت من 34% إلى 28%، وزيادة البنية التحتية من 8% إلى 12%، وزيادة التكنولوجيا الخاصة من 3% إلى 6%) وحدود التركز (سقف 8% لأي أصل واحد و25% لأي قطاع).",
+              "تأجيل قرار مشروع فالكون حتى يراجع الفريق القانوني ورقة الشروط."
+            ],
+            "actions": [
+              {
+                "en": "Send the final paper to the Board.",
+                "ar": "إرسال الورقة النهائية للمجلس.",
+                "owner": "عمر",
+                "due": "25 نوفمبر"
+              },
+              {
+                "en": "Add an oil price stress test.",
+                "ar": "إضافة اختبار ضغط لأسعار النفط.",
+                "owner": "Layla",
+                "due": "2nd of December"
+              },
+              {
+                "en": "Assign someone for the due diligence of Project Atlas.",
+                "ar": "تعيين شخص لمهمة الفحص النافي للجهالة لمشروع أطلس.",
+                "owner": null,
+                "due": null
+              }
+            ],
+            "flags": [
+              {
+                "item": "decision",
+                "index": 0,
+                "language": "en",
+                "code": "number_not_at_citation",
+                "values": [
+                  "3",
+                  "6",
+                  "12",
+                  "28",
+                  "34"
+                ],
+                "detail": "said in the meeting, but not at the cited time"
+              },
+              {
+                "item": "decision",
+                "index": 0,
+                "language": "ar",
+                "code": "number_not_at_citation",
+                "values": [
+                  "3",
+                  "6",
+                  "12",
+                  "28",
+                  "34"
+                ],
+                "detail": "said in the meeting, but not at the cited time"
+              }
+            ]
+          },
+          "seconds": 12.402773083013017
+        },
+        {
+          "topic": "energy",
+          "summary": {
+            "topics_en": [
+              "Decision on the second phase of the rooftop solar project",
+              "Comparison between the purchase option and the Pca option"
+            ],
+            "decisions_en": [
+              "Approval to proceed with the purchase option (Option A) for the second phase"
+            ],
+            "decisions_ar": [
+              "الموافقة على خيار الشراء (Option A) للمرحلة الثانية"
+            ],
+            "actions": [
+              {
+                "en": "Send the list of 18 buildings that require a structural survey",
+                "ar": "إرسال قائمة المباني الـ 18 التي تحتاج إلى مسح إنشائي",
+                "owner": "سعيد",
+                "due": "30 نوفمبر"
+              },
+              {
+                "en": "Have the tender documents ready",
+                "ar": "تجهيز مستندات المناقصة",
+                "owner": "Fatima",
+                "due": "10 December"
+              }
+            ],
+            "flags": []
+          },
+          "seconds": 7.915019125008257
+        }
+      ],
+      [
+        {
+          "topic": "health",
+          "summary": {
+            "topics_en": [
+              "Phase two of the telehealth project for diabetes patients and HbA1c results",
+              "Project budget and options (Option B and Option C)",
+              "Human resources and recruitment",
+              "Privacy impact assessment",
+              "Patient advisory group",
+              "Glucometers"
+            ],
+            "decisions_en": [
+              "Recommend Option B, which includes six clinics and approximately 4,500 patients."
+            ],
+            "decisions_ar": [
+              "التوصية بالخيار B الذي يشمل ست عيادات وحوالي 4,500 مريض."
+            ],
+            "actions": [
+              {
+                "en": "Send the budget transfer request.",
+                "ar": "إرسال طلب تحويل الميزانية.",
+                "owner": "Khalid",
+                "due": "30 November"
+              },
+              {
+                "en": "Prepare the final implementation plan.",
+                "ar": "تجهيز خطة التنفيذ النهائية.",
+                "owner": "دكتورة مريم",
+                "due": "20 نوفمبر"
+              },
+              {
+                "en": "Follow up on the patient advisory group matter.",
+                "ar": "متابعة موضوع الـ patient advisory group.",
+                "owner": null,
+                "due": null
+              },
+              {
+                "en": "Order the glucometers.",
+                "ar": "طلب أجهزة قياس السكر (glucometers).",
+                "owner": null,
+                "due": "December"
+              }
+            ],
+            "flags": []
+          },
+          "seconds": 12.990487792005297
+        },
+        {
+          "topic": "investment",
+          "summary": {
+            "topics_en": [
+              "Review of 2027 asset allocation",
+              "Project Falcon",
+              "Due diligence for Project Atlas"
+            ],
+            "decisions_en": [
+              "Approval of the proposed asset allocation and concentration limits.",
+              "Postponing the decision on Project Falcon until legal reviews the term sheet."
+            ],
+            "decisions_ar": [
+              "اعتماد توزيع الأصول المقترح وحدود التركز.",
+              "تأجيل قرار مشروع فالكون حتى يراجع الفريق القانوني ورقة الشروط."
+            ],
+            "actions": [
+              {
+                "en": "Send the final paper to the Board.",
+                "ar": "إرسال الورقة النهائية للمجلس.",
+                "owner": "عمر",
+                "due": "25 نوفمبر"
+              },
+              {
+                "en": "Add an oil price stress test.",
+                "ar": "إضافة اختبار ضغط لأسعار النفط.",
+                "owner": "Layla",
+                "due": "2nd of December"
+              },
+              {
+                "en": "Assign someone to the due diligence for Project Atlas.",
+                "ar": "تعيين شخص لمسؤولية العناية الواجبة لمشروع أطلس.",
+                "owner": null,
+                "due": null
+              }
+            ],
+            "flags": []
+          },
+          "seconds": 10.483905333006987
+        },
+        {
+          "topic": "energy",
+          "summary": {
+            "topics_en": [
+              "Decision on the second phase of the rooftop solar project",
+              "Comparison between the purchase option and the Pca option"
+            ],
+            "decisions_en": [
+              "Agreement to proceed with Option A"
+            ],
+            "decisions_ar": [
+              "الموافقة على المضي قدماً في خيار الشراء (Option A)"
+            ],
+            "actions": [
+              {
+                "en": "Send the list of 18 buildings that require a structural survey",
+                "ar": "إرسال قائمة المباني الـ 18 التي تحتاج إلى مسح إنشائي",
+                "owner": "سعيد",
+                "due": "30 نوفمبر"
+              },
+              {
+                "en": "Have the tender documents ready",
+                "ar": "تجهيز مستندات المناقصة",
+                "owner": "Fatima",
+                "due": "10 December"
+              }
+            ],
+            "flags": []
+          },
+          "seconds": 7.735293832985917
+        }
+      ],
+      [
+        {
+          "topic": "health",
+          "summary": {
+            "topics_en": [
+              "Phase two of the diabetes telehealth project and HbA1c results",
+              "Project budget and options (Option B and Option C)",
+              "Human resources and recruitment",
+              "Privacy impact assessment",
+              "Patient advisory group",
+              "Glucometers"
+            ],
+            "decisions_en": [
+              "Recommend Option B, which includes six clinics and approximately 4,500 patients."
+            ],
+            "decisions_ar": [
+              "التوصية بالخيار B الذي يشمل ست عيادات وحوالي 4,500 مريض."
+            ],
+            "actions": [
+              {
+                "en": "Send the budget transfer request.",
+                "ar": "إرسال طلب تحويل الميزانية.",
+                "owner": "Khalid",
+                "due": "30 November"
+              },
+              {
+                "en": "Prepare the final implementation plan.",
+                "ar": "تجهيز خطة التنفيذ النهائية.",
+                "owner": "دكتورة مريم",
+                "due": "20 نوفمبر"
+              },
+              {
+                "en": "Follow up on the patient advisory group matter.",
+                "ar": "متابعة موضوع الـ patient advisory group.",
+                "owner": null,
+                "due": null
+              },
+              {
+                "en": "Order the glucometers.",
+                "ar": "طلب أجهزة قياس السكر.",
+                "owner": null,
+                "due": "December"
+              }
+            ],
+            "flags": []
+          },
+          "seconds": 12.057017083017854
+        },
+        {
+          "topic": "investment",
+          "summary": {
+            "topics_en": [
+              "Review of 2027 asset allocation",
+              "Project Falcon",
+              "Project Atlas due diligence"
+            ],
+            "decisions_en": [
+              "Approval of the proposed asset allocation (decreasing fixed income from 34% to 28%, increasing infrastructure from 8% to 12%, and increasing private technology from 3% to 6%) and concentration limits (8% cap for any single asset and 25% for any sector).",
+              "Postponing the decision on Project Falcon until the legal team reviews the term sheet."
+            ],
+            "decisions_ar": [
+              "اعتماد توزيع الأصول المقترح (خفض الدخل الثابت من 34% إلى 28%، وزيادة البنية التحتية من 8% إلى 12%، وزيادة التكنولوجيا الخاصة من 3% إلى 6%) وحدود التركز (سقف 8% لأي أصل واحد و25% لأي قطاع).",
+              "تأجيل قرار مشروع فالكون حتى يراجع الفريق القانوني ورقة الشروط."
+            ],
+            "actions": [
+              {
+                "en": "Send the final paper to the Board before 25 November.",
+                "ar": "إرسال الورقة النهائية للمجلس قبل 25 نوفمبر.",
+                "owner": "عمر",
+                "due": "25 نوفمبر"
+              },
+              {
+                "en": "Add an oil price stress test by the 2nd of December.",
+                "ar": "إضافة اختبار ضغط لأسعار النفط بحلول 2 ديسمبر.",
+                "owner": "Layla",
+                "due": "2nd of December"
+              },
+              {
+                "en": "Assign someone to the due diligence for Project Atlas.",
+                "ar": "تعيين شخص لمسؤولية العناية الواجبة لمشروع أطلس.",
+                "owner": null,
+                "due": null
+              }
+            ],
+            "flags": [
+              {
+                "item": "decision",
+                "index": 0,
+                "language": "en",
+                "code": "number_not_at_citation",
+                "values": [
+                  "3",
+                  "6",
+                  "12",
+                  "28",
+                  "34"
+                ],
+                "detail": "said in the meeting, but not at the cited time"
+              },
+              {
+                "item": "decision",
+                "index": 0,
+                "language": "ar",
+                "code": "number_not_at_citation",
+                "values": [
+                  "3",
+                  "6",
+                  "12",
+                  "28",
+                  "34"
+                ],
+                "detail": "said in the meeting, but not at the cited time"
+              }
+            ]
+          },
+          "seconds": 13.328620415995829
+        },
+        {
+          "topic": "energy",
+          "summary": {
+            "topics_en": [
+              "Decision on the second phase of the rooftop solar project",
+              "Comparison between the purchase option and the Pca option"
+            ],
+            "decisions_en": [
+              "Agreement to proceed with Option A"
+            ],
+            "decisions_ar": [
+              "الموافقة على المضي قدماً في خيار الشراء (Option A)"
+            ],
+            "actions": [
+              {
+                "en": "Send the list of 18 buildings that require a structural survey",
+                "ar": "إرسال قائمة المباني الـ 18 التي تحتاج إلى مسح إنشائي",
+                "owner": "سعيد",
+                "due": "30 نوفمبر"
+              },
+              {
+                "en": "Have the tender documents ready",
+                "ar": "تجهيز مستندات المناقصة",
+                "owner": "Fatima",
+                "due": "10 December"
+              }
+            ],
+            "flags": []
+          },
+          "seconds": 7.718492916988907
+        }
+      ]
+    ]
+  }
+}

@@ -128,8 +128,12 @@ class Settings(BaseSettings):
     llm_vllm_url: str = "http://127.0.0.1:8020/v1"
     llm_vllm_model: str = "fullsight-qwen"
     llm_vllm_timeout: float = 120.0
-    llm_model: str = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+    llm_model: str = "mlx-community/gemma-4-26b-a4b-it-4bit"
+    """MLX (Apple silicon) model. Gemma 4 26B-A4B beat Qwen3-4B on the development
+    screen (caption translation, owners, agendas; data/experiments/llm-compare-2026-12-07)
+    and needs about 15.5 GB, which fits beside the ASR model in 36 GB unified memory."""
     llm_model_hf: str = "Qwen/Qwen3-4B-Instruct-2507"
+    """transformers (CUDA/CPU) model: Qwen3-4B, small enough for a 12 GB GPU."""
     llm_max_tokens: int = 1024
     llm_temperature: float = 0.2
     """Low: agenda/answers/summaries must track the sources, not invent."""

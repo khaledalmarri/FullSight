@@ -23,6 +23,21 @@ condition, and every downstream output carries the provenance needed to score it
 | Summarise and synthesise | `full_sight/llm`, `full_sight/tts` | MSA + English text, audio only after approval |
 | Score both ASR arms | `full_sight/eval` | WER by variety, citation support, latency, RTF |
 
+## Models
+
+| Job | Default | Alternative | Evidence |
+|---|---|---|---|
+| Speech recognition | Cohere Transcribe Arabic, decoder fine-tuned on Mixat ([KhaledAlMarri/cohere-transcribe-arabic-mixat-emirati](https://huggingface.co/KhaledAlMarri/cohere-transcribe-arabic-mixat-emirati)): 15.3% WER on the full Mixat test | Whisper Large-v3 Turbo, decoder fine-tuned on Mixat ([KhaledAlMarri/whisper-large-v3-turbo-mixat-emirati](https://huggingface.co/KhaledAlMarri/whisper-large-v3-turbo-mixat-emirati)): 20.2% WER, word-by-word captions | `data/experiments/full-test/RESULTS.md` |
+| Language model (agenda, translation, answers, summaries) | Gemma 4 26B-A4B, 4-bit MLX, on a Mac (15.5 GB) | Qwen3-4B-Instruct-2507 on a 12 GB GPU or a smaller Mac | `data/experiments/llm-compare-2026-12-07/REPORT.md` |
+| Cross-lingual retrieval | multilingual-E5-small | | `data/experiments/` |
+| Speech output | OmniVoice, local Arabic + English voice cloning | macOS `say`, Chatterbox | `data/experiments/tts-roundtrip/RESULTS.md` |
+| OCR | Tesseract `ara+eng` | | `data/experiments/ocr/` |
+| Speaker labels | pyannote Community-1 (not evaluated) | | |
+
+Copy `.env.example` to `.env`: it selects these defaults. Put the fine-tuned speech
+checkpoints in `models/` (download from the links above, or rebuild them with
+`full_sight.finetune`).
+
 ## Install
 
 ```bash
@@ -32,8 +47,8 @@ pip install -r requirements-optional.txt        # diarization (gated model)
 brew install tesseract tesseract-lang           # OCR for scanned PDFs
 ```
 
-`requirements-apple.txt` is the MLX stack — Metal-accelerated Whisper and Qwen on
-Apple silicon. On a Windows/Linux PC with an NVIDIA GPU, install the CUDA build
+`requirements-apple.txt` is the MLX stack — Metal-accelerated Whisper and the
+language models on Apple silicon. On a Windows/Linux PC with an NVIDIA GPU, install the CUDA build
 of torch and `requirements-nvidia.txt` instead; see
 [`docs/WINDOWS_NVIDIA.md`](docs/WINDOWS_NVIDIA.md) for setup and GPU training.
 The default `auto` backends pick the right runtime on either machine, and a
@@ -113,7 +128,8 @@ controls, with private persistent Q&A, agenda approval, synchronized document
 presentation, pause/resume/end controls, and approved PDF/MP3 exports.
 
 Install LibreOffice for local Word/PowerPoint page previews and ffmpeg for local
-MP3 conversion. The default speech backend is macOS `say`. External TTS requires
+MP3 conversion. Speech output uses OmniVoice when `.env` selects it (as `.env.example`
+does; install `requirements-voice.txt`), otherwise macOS `say`. External TTS requires
 an explicit deployment opt-in; external web search remains unconfigured. Raw
 capture audio is not retained by the web application. Permanent meeting deletion
 is not exposed; cancellation retains records.

@@ -1,0 +1,18 @@
+{
+  "model": "models/cohere-transcribe-arabic-mixat-decoder-holdout",
+  "condition": "cohere-transcribe-arabic-mixat-decoder-holdout",
+  "dtype": "float16",
+  "device": "cuda",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 448,
+    "language": "ar"
+  },
+  "load_seconds_last_session": 5.108182632015087,
+  "peak_mps_driver_bytes_last_session": 0,
+  "peak_cuda_allocated_bytes_last_session": 4229905920,
+  "peak_process_rss_bytes_last_session": 9293328384,
+  "torch": "2.9.1+cu128",
+  "clips_in_manifest_test": 1584
+}

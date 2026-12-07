@@ -1,0 +1,21 @@
+{
+  "policy": "accept when dev WER improves >= 25% relative and <= 4% of transcripts are cut short (same rule as the Whisper gate)",
+  "dev_meetings": [
+    "TheDirection_6",
+    "TheDirection_7"
+  ],
+  "dev_clips": 150,
+  "min_words_per_second": 0.8,
+  "baseline": {
+    "model": "models/cohere-base",
+    "wer": 0.4388783868935098,
+    "truncated_rate": 0.04
+  },
+  "candidate": {
+    "model": "models/cohere-transcribe-arabic-mixat-decoder-holdout",
+    "wer": 0.3821676118462508,
+    "truncated_rate": 0.0
+  },
+  "relative_gain": 0.12921751615218946,
+  "result": "rejected"
+}

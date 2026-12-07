@@ -796,13 +796,13 @@
     "cohere-ar-float16": {
       "overall": {
         "clips": 1584,
-        "reference_words": 40987,
-        "corpus_wer": 0.5612267304267207,
-        "wer_substitutions": 13668,
-        "wer_deletions": 8291,
-        "wer_insertions": 1044,
-        "corpus_cer": 0.35037082891870336,
-        "mean_utterance_cer": 0.33243379589510447,
+        "reference_words": 40979,
+        "corpus_wer": 0.5185826886942092,
+        "wer_substitutions": 11874,
+        "wer_deletions": 8308,
+        "wer_insertions": 1069,
+        "corpus_cer": 0.34019269223777493,
+        "mean_utterance_cer": 0.3214548556012753,
         "runaway_clips": 6,
         "empty_hypotheses": 0,
         "rtf": 0.02672705925816722,
@@ -814,26 +814,26 @@
         "dataset_label": {
           "code_switched": {
             "clips": 816,
-            "reference_words": 22030,
-            "corpus_wer": 0.6222877893781208,
-            "corpus_cer": 0.42311607834458337,
-            "mean_utterance_cer": 0.4113366357563227
+            "reference_words": 22024,
+            "corpus_wer": 0.5849073737740647,
+            "corpus_cer": 0.414637165751328,
+            "mean_utterance_cer": 0.402409076566906
           },
           "emirati": {
             "clips": 768,
-            "reference_words": 18957,
-            "corpus_wer": 0.4902674473809147,
-            "corpus_cer": 0.265689406430338,
-            "mean_utterance_cer": 0.2485995285425601
+            "reference_words": 18955,
+            "corpus_wer": 0.441519388024268,
+            "corpus_cer": 0.25335416283771367,
+            "mean_utterance_cer": 0.23544099582529263
           }
         },
         "script_composition": {
           "arabic_heavy": {
             "clips": 1454,
-            "reference_words": 37852,
-            "corpus_wer": 0.5475800486103772,
-            "corpus_cer": 0.3332087532541176,
-            "mean_utterance_cer": 0.31278844159374203
+            "reference_words": 37845,
+            "corpus_wer": 0.5036596644206632,
+            "corpus_cer": 0.3225014764748343,
+            "mean_utterance_cer": 0.3012407975587546
           },
           "english_heavy": {
             "clips": 2,
@@ -844,26 +844,26 @@
           },
           "mixed": {
             "clips": 128,
-            "reference_words": 3097,
-            "corpus_wer": 0.7232805941233452,
-            "corpus_cer": 0.5537392403064045,
-            "mean_utterance_cer": 0.546120263618747
+            "reference_words": 3096,
+            "corpus_wer": 0.6957364341085271,
+            "corpus_cer": 0.5488830170550084,
+            "mean_utterance_cer": 0.5414298964425468
           }
         },
         "contains_number": {
           "no": {
             "clips": 951,
-            "reference_words": 24131,
-            "corpus_wer": 0.5621814263810037,
-            "corpus_cer": 0.35234576648615823,
-            "mean_utterance_cer": 0.3335121079548165
+            "reference_words": 24128,
+            "corpus_wer": 0.519893899204244,
+            "corpus_cer": 0.342102822518317,
+            "mean_utterance_cer": 0.3222597420151817
           },
           "yes": {
             "clips": 633,
-            "reference_words": 16856,
-            "corpus_wer": 0.5598599905078311,
-            "corpus_cer": 0.34755154825378937,
-            "mean_utterance_cer": 0.3308137725636886
+            "reference_words": 16851,
+            "corpus_wer": 0.5167052400451012,
+            "corpus_cer": 0.3374663548515201,
+            "mean_utterance_cer": 0.32024561866663853
           }
         },
         "token_recall": {
@@ -894,13 +894,13 @@
     "cohere-arabic-ar-float16": {
       "overall": {
         "clips": 1584,
-        "reference_words": 40987,
-        "corpus_wer": 0.2770634591455827,
-        "wer_substitutions": 8482,
-        "wer_deletions": 1863,
-        "wer_insertions": 1011,
-        "corpus_cer": 0.11784978750252974,
-        "mean_utterance_cer": 0.11601803461699625,
+        "reference_words": 40979,
+        "corpus_wer": 0.2162815100417287,
+        "wer_substitutions": 5995,
+        "wer_deletions": 1872,
+        "wer_insertions": 996,
+        "corpus_cer": 0.10264800339332243,
+        "mean_utterance_cer": 0.10059681305384993,
         "runaway_clips": 2,
         "empty_hypotheses": 0,
         "rtf": 0.031113500528415303,
@@ -912,56 +912,56 @@
         "dataset_label": {
           "code_switched": {
             "clips": 816,
-            "reference_words": 22030,
-            "corpus_wer": 0.30599182932364954,
-            "corpus_cer": 0.15290472501936483,
-            "mean_utterance_cer": 0.15527271445931584
+            "reference_words": 22024,
+            "corpus_wer": 0.24936432982201234,
+            "corpus_cer": 0.13891014675429908,
+            "mean_utterance_cer": 0.14135485342903367
           },
           "emirati": {
             "clips": 768,
-            "reference_words": 18957,
-            "corpus_wer": 0.24344569288389514,
-            "corpus_cer": 0.07704297197032152,
-            "mean_utterance_cer": 0.07430993728453168
+            "reference_words": 18955,
+            "corpus_wer": 0.17784225797942496,
+            "corpus_cer": 0.06034867540105548,
+            "mean_utterance_cer": 0.057291395155217195
           }
         },
         "script_composition": {
           "arabic_heavy": {
             "clips": 1454,
-            "reference_words": 37852,
-            "corpus_wer": 0.273354116030857,
-            "corpus_cer": 0.11265690646183983,
-            "mean_utterance_cer": 0.10912982699996912
+            "reference_words": 37845,
+            "corpus_wer": 0.2112300171753204,
+            "corpus_cer": 0.09706673666251066,
+            "mean_utterance_cer": 0.09324905012079993
           },
           "english_heavy": {
             "clips": 2,
             "reference_words": 38,
-            "corpus_wer": 0.18421052631578946,
+            "corpus_wer": 0.15789473684210525,
             "corpus_cer": 0.13245033112582782,
             "mean_utterance_cer": 0.11363636363636363
           },
           "mixed": {
             "clips": 128,
-            "reference_words": 3097,
-            "corpus_wer": 0.32353890862124635,
-            "corpus_cer": 0.18131564400221117,
-            "mean_utterance_cer": 0.19430098162573625
+            "reference_words": 3096,
+            "corpus_wer": 0.2787467700258398,
+            "corpus_cer": 0.17038994314997197,
+            "mean_utterance_cer": 0.183859064643613
           }
         },
         "contains_number": {
           "no": {
             "clips": 951,
-            "reference_words": 24131,
-            "corpus_wer": 0.27052339314574614,
-            "corpus_cer": 0.11242471785009363,
-            "mean_utterance_cer": 0.11190970980345354
+            "reference_words": 24128,
+            "corpus_wer": 0.20925895225464192,
+            "corpus_cer": 0.09698993209055966,
+            "mean_utterance_cer": 0.09615053472997602
           },
           "yes": {
             "clips": 633,
-            "reference_words": 16856,
-            "corpus_wer": 0.28642619838633127,
-            "corpus_cer": 0.12559423179736154,
-            "mean_utterance_cer": 0.12219025720416705
+            "reference_words": 16851,
+            "corpus_wer": 0.22633671592190374,
+            "corpus_cer": 0.11072379355483976,
+            "mean_utterance_cer": 0.10727676674421972
           }
         },
         "token_recall": {
@@ -984,6 +984,104 @@
         "load_seconds_last_session": 8.119847666996066,
         "peak_mps_driver_bytes_last_session": 4910022656,
         "peak_process_rss_bytes_last_session": 8849489920,
+        "torch": "2.14.0",
+        "clips_in_manifest_test": 1584
+      },
+      "sample_consistency": null
+    },
+    "cohere-transcribe-arabic-mixat-decoder-float16": {
+      "overall": {
+        "clips": 1584,
+        "reference_words": 40979,
+        "corpus_wer": 0.15266355938407478,
+        "wer_substitutions": 4703,
+        "wer_deletions": 1018,
+        "wer_insertions": 535,
+        "corpus_cer": 0.05491122826152821,
+        "mean_utterance_cer": 0.053792845094856635,
+        "runaway_clips": 1,
+        "empty_hypotheses": 0,
+        "rtf": 0.039367784903475346,
+        "median_clip_seconds": 0.5161617290141294,
+        "p95_clip_seconds": 0.7136937374496483,
+        "audio_hours": 5.862914409722223
+      },
+      "breakdown": {
+        "dataset_label": {
+          "code_switched": {
+            "clips": 816,
+            "reference_words": 22024,
+            "corpus_wer": 0.1734471485652016,
+            "corpus_cer": 0.07168902493922752,
+            "mean_utterance_cer": 0.07193150543846397
+          },
+          "emirati": {
+            "clips": 768,
+            "reference_words": 18955,
+            "corpus_wer": 0.12851490371933527,
+            "corpus_cer": 0.03534014230577363,
+            "mean_utterance_cer": 0.034520518479773825
+          }
+        },
+        "script_composition": {
+          "arabic_heavy": {
+            "clips": 1454,
+            "reference_words": 37845,
+            "corpus_wer": 0.15256969216541155,
+            "corpus_cer": 0.053993044163002823,
+            "mean_utterance_cer": 0.05210995294424892
+          },
+          "english_heavy": {
+            "clips": 2,
+            "reference_words": 38,
+            "corpus_wer": 0.13157894736842105,
+            "corpus_cer": 0.046357615894039736,
+            "mean_utterance_cer": 0.046536796536796536
+          },
+          "mixed": {
+            "clips": 128,
+            "reference_words": 3096,
+            "corpus_wer": 0.15406976744186046,
+            "corpus_cer": 0.0662182720794299,
+            "mean_utterance_cer": 0.0730228238768857
+          }
+        },
+        "contains_number": {
+          "no": {
+            "clips": 951,
+            "reference_words": 24128,
+            "corpus_wer": 0.15057194960212203,
+            "corpus_cer": 0.05449243103430509,
+            "mean_utterance_cer": 0.053704711611506195
+          },
+          "yes": {
+            "clips": 633,
+            "reference_words": 16851,
+            "corpus_wer": 0.1556584178980476,
+            "corpus_cer": 0.055508979393725455,
+            "mean_utterance_cer": 0.05392525416699922
+          }
+        },
+        "token_recall": {
+          "arabic_tokens": 0.8706735751295337,
+          "english_tokens": 0.6870642912470952
+        }
+      },
+      "meta": {
+        "model": "models/cohere-transcribe-arabic-mixat-decoder",
+        "condition": "cohere-transcribe-arabic-mixat-decoder",
+        "dtype": "float16",
+        "device": "mps",
+        "decoding": {
+          "num_beams": 1,
+          "do_sample": false,
+          "max_new_tokens": 448,
+          "language": "ar"
+        },
+        "load_seconds_last_session": 5.528290540998569,
+        "peak_mps_driver_bytes_last_session": 4901634048,
+        "peak_cuda_allocated_bytes_last_session": null,
+        "peak_process_rss_bytes_last_session": 8847671296,
         "torch": "2.14.0",
         "clips_in_manifest_test": 1584
       },
@@ -1316,31 +1414,31 @@
       "b": "whisper-large-v3-turbo-float16",
       "purpose": "Cohere Transcribe Arabic vs unadapted Turbo",
       "wer": {
-        "difference": -0.002293410105643253,
+        "difference": -0.06312989580028795,
         "ci95_clip": [
-          -0.01799245055113349,
-          0.011877249526806409
+          -0.07851101442514469,
+          -0.0491951124748525
         ],
         "ci95_episode": [
-          -0.026380033742885278,
-          0.021722076181114172
+          -0.08523140284684065,
+          -0.04650703995956018
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": -0.02774371733669837,
+        "difference": -0.045567472580742896,
         "ci95_clip": [
-          -0.04392847185928155,
-          -0.013434156690720275
+          -0.0620413981233997,
+          -0.031097561712744935
         ],
         "ci95_episode": [
-          -0.0477213550467501,
-          -0.013598717635147911
+          -0.0663660357304063,
+          -0.031713485974396466
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 636,
-      "clips_more_errors": 770,
+      "clips_fewer_errors": 936,
+      "clips_more_errors": 419,
       "identical_hypotheses": 25
     },
     {
@@ -1348,31 +1446,31 @@
       "b": "whisper-large-v3-turbo-mixat-decoder-joined-float16",
       "purpose": "Cohere Transcribe Arabic vs adapted Turbo (dev-selected)",
       "wer": {
-        "difference": 0.07485300217142021,
+        "difference": 0.014031577149271578,
         "ci95_clip": [
-          0.05243704525328206,
-          0.09012835268117005
+          -0.00831933623673234,
+          0.029192498426546473
         ],
         "ci95_episode": [
-          0.049895556877222996,
-          0.09499019815275109
+          -0.009824839259001442,
+          0.03039415779951891
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": 0.04871370578921679,
+        "difference": 0.03226686057080531,
         "ci95_clip": [
-          0.036610589613073036,
-          0.05924617795903672
+          0.020041797082237245,
+          0.04297440281558846
         ],
         "ci95_episode": [
-          0.03302411934728333,
-          0.06220757752796281
+          0.016092131347217313,
+          0.046404005445513194
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 343,
-      "clips_more_errors": 1060,
+      "clips_fewer_errors": 611,
+      "clips_more_errors": 709,
       "identical_hypotheses": 1
     },
     {
@@ -1380,31 +1478,31 @@
       "b": "cohere-ar-float16",
       "purpose": "Cohere Arabic model vs general Cohere model",
       "wer": {
-        "difference": -0.28416327128113794,
+        "difference": -0.3023011786524805,
         "ci95_clip": [
-          -0.302017760006381,
-          -0.26808179026193124
+          -0.32068687809416835,
+          -0.28580792853786025
         ],
         "ci95_episode": [
-          -0.3152212965445391,
-          -0.24487428878925666
+          -0.3346864482635424,
+          -0.2613630170107243
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": -0.2325210414161736,
+        "difference": -0.2375446888444525,
         "ci95_clip": [
-          -0.24611556946245017,
-          -0.21926831874375347
+          -0.25136589956307437,
+          -0.22408856890573345
         ],
         "ci95_episode": [
-          -0.2585701178507193,
-          -0.20001717521470475
+          -0.2641860133651832,
+          -0.20422220415443182
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 1385,
-      "clips_more_errors": 129,
+      "clips_fewer_errors": 1389,
+      "clips_more_errors": 124,
       "identical_hypotheses": 3
     },
     {
@@ -1412,32 +1510,96 @@
       "b": "whisper-large-v3-turbo-float16",
       "purpose": "general Cohere vs unadapted Turbo",
       "wer": {
-        "difference": 0.2818698611754947,
+        "difference": 0.23917128285219258,
         "ci95_clip": [
-          0.26259054862178455,
-          0.302388482308113
+          0.2198259189103159,
+          0.25989322230470313
         ],
         "ci95_episode": [
-          0.2459327331267064,
-          0.3099451232705612
+          0.2023972205405249,
+          0.26699767624462006
         ],
         "episodes": 14
       },
       "cer": {
-        "difference": 0.20477732407947524,
+        "difference": 0.19197721626370962,
         "ci95_clip": [
-          0.18697702142790548,
-          0.2212973930489951
+          0.17384990601256584,
+          0.20880111769674561
         ],
         "ci95_episode": [
-          0.17302817447284213,
-          0.22900177045454628
+          0.1599727047282728,
+          0.21642647805908155
         ],
         "episodes": 14
       },
-      "clips_fewer_errors": 100,
-      "clips_more_errors": 1421,
+      "clips_fewer_errors": 157,
+      "clips_more_errors": 1332,
       "identical_hypotheses": 2
+    },
+    {
+      "a": "cohere-transcribe-arabic-mixat-decoder-float16",
+      "b": "cohere-arabic-ar-float16",
+      "purpose": "adaptation effect, Cohere Transcribe Arabic (decoder, joined clips; not dev-gated)",
+      "wer": {
+        "difference": -0.06361795065765392,
+        "ci95_clip": [
+          -0.07077107368059807,
+          -0.05673693167357756
+        ],
+        "ci95_episode": [
+          -0.07127687912756388,
+          -0.05490079405902308
+        ],
+        "episodes": 14
+      },
+      "cer": {
+        "difference": -0.04773677513179422,
+        "ci95_clip": [
+          -0.05505845939790171,
+          -0.041182187990553835
+        ],
+        "ci95_episode": [
+          -0.05883502965862985,
+          -0.036862888977287664
+        ],
+        "episodes": 14
+      },
+      "clips_fewer_errors": 883,
+      "clips_more_errors": 256,
+      "identical_hypotheses": 9
+    },
+    {
+      "a": "cohere-transcribe-arabic-mixat-decoder-float16",
+      "b": "whisper-large-v3-turbo-mixat-decoder-joined-float16",
+      "purpose": "adapted Cohere vs adapted Turbo (dev-selected)",
+      "wer": {
+        "difference": -0.04958637350838234,
+        "ci95_clip": [
+          -0.07054516986222364,
+          -0.036765318902838136
+        ],
+        "ci95_episode": [
+          -0.07080569149233684,
+          -0.0382537743374646
+        ],
+        "episodes": 14
+      },
+      "cer": {
+        "difference": -0.015469914560988911,
+        "ci95_clip": [
+          -0.026292072793242048,
+          -0.007789885135307557
+        ],
+        "ci95_episode": [
+          -0.025543505716546847,
+          -0.009365498350789984
+        ],
+        "episodes": 14
+      },
+      "clips_fewer_errors": 880,
+      "clips_more_errors": 347,
+      "identical_hypotheses": 20
     }
   ],
   "limitations": [

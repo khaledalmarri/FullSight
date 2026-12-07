@@ -1,0 +1,18 @@
+{
+  "model": "models/cohere-transcribe-arabic-mixat-decoder",
+  "condition": "cohere-transcribe-arabic-mixat-decoder",
+  "dtype": "float16",
+  "device": "mps",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 448,
+    "language": "ar"
+  },
+  "load_seconds_last_session": 5.528290540998569,
+  "peak_mps_driver_bytes_last_session": 4901634048,
+  "peak_cuda_allocated_bytes_last_session": null,
+  "peak_process_rss_bytes_last_session": 8847671296,
+  "torch": "2.14.0",
+  "clips_in_manifest_test": 1584
+}
