@@ -41,13 +41,19 @@ function runs(text, base = {}) {
   return out;
 }
 
-const P = (text, opts = {}) => new Paragraph({ children: runs(text), alignment: AlignmentType.JUSTIFIED, ...opts });
+// After a table, the next paragraph gets 9 pt of space before it (no empty spacer paragraphs).
+let afterTable = false;
+const takeGap = () => { const g = afterTable; afterTable = false; return g; };
+const P = (text, opts = {}) => new Paragraph({
+  children: runs(text), alignment: AlignmentType.JUSTIFIED,
+  ...(takeGap() ? { spacing: { before: 180, after: 120 } } : {}), ...opts,
+});
 const H1 = (text) => new Paragraph({ style: "Heading1", children: [new TextRun({ text, font: FONT, size: 28, bold: true })] });
 const H2 = (text) => new Paragraph({ style: "Heading2", children: [new TextRun({ text, font: FONT, size: BODY, bold: true })] });
 const Caption = (text) => new Paragraph({
   children: runs(text, { size: SMALL }),
   alignment: AlignmentType.LEFT,
-  spacing: { before: 60, after: 60, line: 240, lineRule: LineRuleType.AUTO },
+  spacing: { before: takeGap() ? 180 : 60, after: 60, line: 240, lineRule: LineRuleType.AUTO },
   keepNext: true,
 });
 
@@ -81,7 +87,7 @@ function table(header, rows, widths, opts = {}) {
     ],
   });
 }
-const gap = () => new Paragraph({ children: [], spacing: { before: 0, after: 60, line: 240 } });
+const gap = () => { afterTable = true; return null; };
 
 // ---------- content ----------
 const body = [];
@@ -143,7 +149,7 @@ body.push(table(
   [30, 8, 8, 10, 10, 10, 9, 11],
   { boldRows: [4, 5] },
 ));
-body.push(gap());
+gap();
 body.push(P("Whisper Small fell from 66.3% to 27.6% WER, mostly by no longer looping. Turbo fell by 7.7 points (95% CI 4.8 to 10.1), most on code-switched speech, and kept almost three quarters of English terms instead of a quarter. Base Cohere Transcribe Arabic was level with adapted Turbo (+1.4, CI −1.0 to 3.0); the same fine-tune cut it by 6.4 points (5.5 to 7.1) to 15.3%, 5.0 points (3.8 to 7.1) below adapted Turbo. Against base Turbo, translation chrF rose 3.9 points (2.7 to 4.9) with adapted Turbo and 7.4 (6.4 to 8.4) with fine-tuned Cohere. Cohere performed better on development and test data alike. Turbo keeps slightly more English terms (73.5% vs 68.7%) and has the word timings Cohere lacks for word-by-word captions."));
 body.push(H2("4.3 Error analysis"));
 body.push(P("Examples were chosen by a fixed rule (largest change first). Turbo's biggest wins are clips where the base model looped: one code-switched clip went from 112 errors in 18 words to one, keeping *regulate your nervous system* exactly. Most remaining errors are substitutions, often dialect words spelled differently (e.g. يالسة / يستسوي), plus a few clips that stop early or loop, the failures the acceptance rule screens for (Appendix B). Adaptation did not hurt English: on AMI [11], EdAcc [12] and LibriSpeech [13] the adapted Large-v3 decoder stays close to or better than the original."));
@@ -184,7 +190,7 @@ body.push(table(
   ],
   [10, 10, 9, 10, 20, 11, 15, 10],
 ));
-body.push(gap());
+gap();
 body.push(P("Leakage checks: 0 episodes in both splits; 0 identical audio clips across splits (PCM SHA-256); 0 test transcripts identical to a training transcript. Development episodes *TheDirection_6* and *TheDirection_7* were held out of all fine-tuning runs that used validation."));
 body.push(Caption("**Table A2.** Original development gate for the Whisper models (accept if dev WER improves ≥ 25% relative and ≤ 4% of transcripts are cut short), scored before the Arabic-punctuation fix to the scorer, so levels are higher than in Table A3. Dev WER is on The Direction episodes and is not comparable in level with test WER."));
 body.push(table(
@@ -202,7 +208,7 @@ body.push(table(
   [17, 30, 12, 10, 10, 12, 11],
   { boldRows: [2] },
 ));
-body.push(gap());
+gap();
 body.push(Caption("**Table A3.** All final candidates on the same 150 development clips, current scorer (`data/experiments/cohere-dev-gate/`). Cohere + Mixat trained with the development episodes held out (RTX 4090)."));
 body.push(table(
   ["Model", "Dev WER", "Truncated", "Gain vs own base", "Original rule", "Revised rule"],
@@ -215,7 +221,7 @@ body.push(table(
   [34, 13, 13, 14, 13, 13],
   { boldRows: [3] },
 ));
-body.push(gap());
+gap();
 body.push(P("The original rule rejects Cohere + Mixat only on relative gain, because its base model already beats the adapted Whisper model. The revised rule, adopted after this run and after the Cohere test score was known, picks the lowest development WER among candidates that cut short at most 4% of transcripts. On the test set the held-out copy scores 15.7% WER and the deployed copy, retrained on all training episodes, 15.3%."));
 body.push(P("A first run of the Turbo gate on the unfiltered development set had accepted the single-clip decoder variant. The gate was rerun after applying the training-side transcript filter to the development set; the joined variant was accepted. On test the two are not significantly different (Table B1), and the text-filtered variant, trained post hoc, scores 20.15% WER, also indistinguishable from the selected model."));
 
@@ -236,7 +242,7 @@ body.push(table(
   ],
   [34, 25, 25, 16],
 ));
-body.push(gap());
+gap();
 body.push(Caption("**Table B2.** Error profile (rates per reference word, %)."));
 body.push(table(
   ["System", "WER", "Sub", "Del", "Ins"],
@@ -250,7 +256,7 @@ body.push(table(
   ],
   [44, 14, 14, 14, 14],
 ));
-body.push(gap());
+gap();
 body.push(Caption("**Table B3.** English regression (WER %) on AMI, EdAcc and LibriSpeech samples."));
 body.push(table(
   ["Model", "AMI", "EdAcc", "LibriSpeech"],
@@ -262,7 +268,7 @@ body.push(table(
   ],
   [46, 18, 18, 18],
 ));
-body.push(gap());
+gap();
 body.push(Caption("**Table B4.** Downstream translation of ASR output vs translation of the human transcript (chrF, 95% CI). All translations by Gemma 4 26B, temperature 0."));
 body.push(table(
   ["ASR system", "chrF [95% CI]", "Δ vs Turbo [95% CI]", "Numbers kept", "English terms kept"],
@@ -277,7 +283,7 @@ body.push(table(
   [30, 18, 20, 14, 18],
   { boldRows: [3, 5] },
 ));
-body.push(gap());
+gap();
 body.push(P("Numbers kept is measured over only 25 clips, so differences of one or two clips are not meaningful."));
 
 body.push(H1("Appendix C. Supporting components"));
@@ -298,7 +304,7 @@ body.push(table(
   ],
   [46, 27, 27],
 ));
-body.push(gap());
+gap();
 body.push(P("Gemma 4 26B is the default on the Mac: translation reaches every participant's captions, and it gained about ten chrF points, named every owner and drafted only valid agenda items. Qwen3-4B found more actions, including ones with no owner, and needs far less memory, so it remains a lighter option. An earlier screen in October, on all three topics and with two smaller Gemma 4 models, gave the same ranking (`data/experiments/llm-compare/`); running it exposed a citation-parsing bug that had discarded valid answers (Qwen QA rose from 11% to 94% after the fix) and a summary number-checker that misread timestamps, both fixed in the production code."));
 body.push(Caption("**Table C2.** OCR on simulated scans (Tesseract `ara+eng`, 200 dpi; degraded = grey, ±1° skew, blur, noise, JPEG q55)."));
 body.push(table(
@@ -311,7 +317,7 @@ body.push(table(
   ],
   [18, 18, 14, 16, 17, 17],
 ));
-body.push(gap());
+gap();
 body.push(P("CER is inflated by reading order on multi-column slides; word recall and F1 are order-free and are what retrieval depends on."));
 body.push(Caption("**Table C3.** Spoken-summary fidelity: OmniVoice [10] synthesis in the author's cloned voice, transcribed back by adapted Turbo (text-filtered variant), so an upper bound on TTS error. Most residual errors are numbers spoken correctly but transcribed back as words (“14” as “fourteen”), so the true synthesis error is lower."));
 body.push(table(
