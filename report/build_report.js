@@ -313,7 +313,7 @@ body.push(table(
 ));
 body.push(gap());
 body.push(P("CER is inflated by reading order on multi-column slides; word recall and F1 are order-free and are what retrieval depends on."));
-body.push(Caption("**Table C3.** Spoken-summary fidelity: OmniVoice [10] synthesis in the author's cloned voice, transcribed back by adapted Turbo (text-filtered variant), so an upper bound on TTS error."));
+body.push(Caption("**Table C3.** Spoken-summary fidelity: OmniVoice [10] synthesis in the author's cloned voice, transcribed back by adapted Turbo (text-filtered variant), so an upper bound on TTS error. Most residual errors are numbers spoken correctly but transcribed back as words (“14” as “fourteen”), so the true synthesis error is lower."));
 body.push(table(
   ["Language", "Sentences", "WER", "Mean CER", "Numbers kept as digits"],
   [
@@ -322,8 +322,6 @@ body.push(table(
   ],
   [24, 16, 16, 18, 26],
 ));
-body.push(gap());
-body.push(P("Most residual errors are numbers that were spoken correctly but transcribed back as words (“14” heard as “fourteen”), so the true synthesis error is lower than shown."));
 
 // ---------- document ----------
 const doc = new Document({
