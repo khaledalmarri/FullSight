@@ -15,7 +15,7 @@ const BODY = 24; // half-points: 12 pt
 const SMALL = 20; // 10 pt
 const TABLE_W = 9071; // A4 width minus 2 x 2.5 cm, in DXA
 const REPO = "https://github.com/khaledalmarri/FullSight";
-const COMMIT = "ee6c90603c9c83cc36597b4e4f118b5ca5cb8406"; // fill in after the final commit is pushed
+const COMMIT = "c21b68eecd188013d44c108676cde246578dbd6e";
 const MODEL_URL = "https://huggingface.co/KhaledAlMarri/whisper-large-v3-turbo-mixat-emirati";
 const COHERE_URL = "https://huggingface.co/KhaledAlMarri/cohere-transcribe-arabic-mixat-emirati";
 
