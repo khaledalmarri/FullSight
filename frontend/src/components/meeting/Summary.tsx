@@ -116,10 +116,15 @@ export function Summary({
     >
       {!summary && (
         <p className="text-sm text-muted">
-          {t(
-            "End the meeting to create drafts. Participants see approved summaries here.",
-            "أنهِ الاجتماع لإنشاء المسودات. تظهر للمشاركين الملخصات المعتمدة هنا.",
-          )}
+          {meeting.state === "cancelled"
+            ? t(
+                "This meeting was cancelled, so there is no summary.",
+                "أُلغي هذا الاجتماع، لذلك لا يوجد ملخص.",
+              )
+            : t(
+                "End the meeting to create drafts. Participants see approved summaries here.",
+                "أنهِ الاجتماع لإنشاء المسودات. تظهر للمشاركين الملخصات المعتمدة هنا.",
+              )}
         </p>
       )}
       {summary && (

@@ -44,7 +44,7 @@ from fastapi import (
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
-from ..asr.whisper_backend import resolve_backend
+from ..asr.whisper_backend import resolve_backend, resolve_model_id
 from ..audio.sources import list_input_devices, open_source
 from ..config import settings
 from ..db import init_db
@@ -66,6 +66,14 @@ def _asr_backend_in_use() -> str:
         return resolve_backend(settings.asr_condition, settings.asr_backend)
     except (ValueError, FileNotFoundError) as exc:
         return f"misconfigured: {exc}"
+
+
+def _asr_model_in_use() -> str:
+    """The weights the live arm loads, e.g. a local fine-tune's folder name."""
+    try:
+        return resolve_model_id(settings.asr_condition, _asr_backend_in_use())
+    except (ValueError, FileNotFoundError):
+        return ""
 
 
 def _default_admin_unchanged() -> bool:
@@ -142,6 +150,7 @@ def create_app() -> FastAPI:
             "status": "ok",
             "asr_backend": _asr_backend_in_use(),
             "asr_condition": settings.asr_condition,
+            "asr_model": _asr_model_in_use(),
             "asr_language": settings.asr_language or "auto",
             "device": torch_device(),
             "llm_backend": resolve_llm_backend(settings.llm_backend),

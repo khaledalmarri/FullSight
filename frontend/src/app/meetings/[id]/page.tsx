@@ -197,7 +197,7 @@ function Meeting() {
           </Link>
           <StatusBadge status={meeting.status} />
           <span className="ms-auto text-xs text-muted">
-            {t("Calls remain in Microsoft Teams", "المكالمات عبر Microsoft Teams")}
+            {t("Join the call in Microsoft Teams; Full Sight adds captions, questions and minutes", "انضم إلى المكالمة عبر Microsoft Teams؛ يضيف Full Sight الترجمة والأسئلة والمحضر")}
           </span>
         </div>
         <h1 className="page-heading mt-5" dir="auto">{meeting.title}</h1>

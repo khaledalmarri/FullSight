@@ -51,7 +51,7 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen bg-canvas lg:grid-cols-2">
       <aside className="hidden flex-col justify-between bg-[#123e35] p-14 text-white lg:flex">
-        <div className="flex items-center gap-3"><LogoMark size={30} /><span className="text-xl font-semibold">Full Sight.</span></div>
+        <div className="flex items-center gap-3"><LogoMark size={30} /><span dir="ltr" className="text-xl font-semibold">Full Sight.</span></div>
         <div className="max-w-lg"><p className="mb-6 text-xs font-semibold uppercase tracking-[.2em] text-emerald-200">{t("Clarity in every conversation", "وضوح في كل محادثة")}</p><h2 className="text-5xl font-semibold leading-tight tracking-tight">{t("Better meetings. Shared understanding.", "اجتماعات أفضل. فهم مشترك.")}</h2><p className="mt-6 text-base leading-8 text-emerald-50/80">{t("Bring documents, conversations, and decisions together in one bilingual workspace.", "اجمع المستندات والمحادثات والقرارات في مساحة عمل واحدة باللغتين.")}</p><div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/20 pt-6 text-sm text-emerald-100"><span>{t("Prepare", "حضّر")}</span><span>{t("Collaborate", "تعاون")}</span><span>{t("Follow through", "تابع التنفيذ")}</span></div></div>
         <p className="text-xs text-emerald-100/70">العربية · English</p>
       </aside>

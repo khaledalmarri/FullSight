@@ -15,7 +15,7 @@ function describe(h: Health) {
   const device = h.device === "mps" ? "Apple GPU (Metal)" : h.device === "cuda" ? "NVIDIA GPU (CUDA)" : (h.device ?? "CPU").toUpperCase();
   const model = (id: string) => id.split("/").pop() ?? id;
   return [
-    { label: "Speech-to-text", value: `${h.asr_condition === "adapted" ? "Fine-tuned" : "Baseline"} · ${h.asr_backend}` },
+    { label: "Speech-to-text", value: `${h.asr_model ? model(h.asr_model) : h.asr_condition === "adapted" ? "Fine-tuned" : "Baseline"} · ${h.asr_backend}` },
     { label: "Language model", value: `${model(h.llm_model)} · ${h.llm_backend}` },
     { label: "Voice", value: h.tts_backend ?? "—" },
     { label: "Search", value: model(h.embedding_model ?? "—") },
@@ -79,7 +79,7 @@ export function Sidebar({ onSchedule }: { onSchedule: () => void }) {
     <div className="flex items-center justify-between gap-3">
       <Link href="/dashboard" className="flex items-center gap-3" onClick={() => setExpanded(false)}>
         <span className="brand-mark"><LogoMark size={25} /></span>
-        <span><span className="block text-lg font-semibold tracking-tight">Full Sight<span className="text-accent">.</span></span><span className="text-xs text-muted">{t("Meeting workspace", "مساحة الاجتماعات")}</span></span>
+        <span><span dir="ltr" className="block text-lg font-semibold tracking-tight rtl:text-right">Full Sight<span className="text-accent">.</span></span><span className="text-xs text-muted">{t("Meeting workspace", "مساحة الاجتماعات")}</span></span>
       </Link>
       <button className="icon-button mobile-nav-toggle" aria-label={t("Toggle navigation", "إظهار التنقل")} aria-expanded={expanded} aria-controls="workspace-navigation" onClick={() => setExpanded(!expanded)}><Icon name={expanded ? "close" : "menu"} /></button>
     </div>

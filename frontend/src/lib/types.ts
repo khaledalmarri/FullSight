@@ -148,6 +148,7 @@ export interface Health {
   status: string;
   asr_backend: string;
   asr_condition: string;
+  asr_model?: string;
   llm_backend: string;
   llm_model: string;
   ocr_available: boolean;

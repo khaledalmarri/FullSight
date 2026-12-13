@@ -506,7 +506,8 @@ function DropZone({
   const full = !multiple && files.length > 0;
   return (
     <div className="flex flex-col gap-2">
-      <div>
+      {/* Fixed height so side-by-side drop zones line up whatever the hint length. */}
+      <div className="md:min-h-[3.5rem]">
         <h3 className="text-sm font-semibold">{title}</h3>
         <p className="text-xs text-muted">{hint}</p>
       </div>

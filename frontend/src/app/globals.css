@@ -51,7 +51,7 @@ h1 { letter-spacing: -.035em; line-height: 1.2; }
 .icon-button { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; border-radius: 8px; color: var(--color-muted); }
 .icon-button:hover { background: var(--color-canvas); color: var(--color-accent); }
 .avatar { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border: 1px solid #d0e5de; border-radius: 50%; background: #e9f3ef; color: var(--color-accent); font-size: 12px; font-weight: 650; flex-shrink: 0; }
-.workspace-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 32px; border-bottom: 1px solid var(--color-line); background: #ffffffd9; position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+.workspace-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 16px 32px; border-bottom: 1px solid var(--color-line); background: #fffffff5; position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
 .page-heading { font-size: clamp(26px, 3vw, 34px); font-weight: 650; letter-spacing: -.035em; }
 .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 650; color: var(--color-accent); }
 .surface { box-shadow: 0 2px 4px #192b3503; }
@@ -134,7 +134,7 @@ html.dark {
 }
 html.dark ::selection { background: #1f5c50; color: #e3ebee; }
 html.dark .workspace-sidebar { background: var(--color-panel); }
-html.dark .workspace-topbar { background: #121c22d9; }
+html.dark .workspace-topbar { background: #121c22f5; }
 html.dark .stat-card, html.dark .meeting-card { background: var(--color-panel); }
 html.dark .meeting-card:hover { border-color: #3c5a55; }
 html.dark .filter-button[aria-pressed="true"] { background: var(--color-panel); }
@@ -165,3 +165,7 @@ html.dark .text-accent-ink { color: var(--color-accent-ink); }
 html.dark input[type="date"], html.dark input[type="time"], html.dark input[type="datetime-local"] { color-scheme: dark; }
 /* The palette's input is the whole dialog; its frame already shows focus. */
 .palette input:focus-visible { outline: none; }
+
+/* On phones the three meeting filters share the row and wrap their labels,
+   instead of pushing the last one off screen. */
+@media (max-width: 639px) { .filter-bar .filter-button { white-space: normal; padding: 8px 6px; line-height: 1.25; text-align: center; } }

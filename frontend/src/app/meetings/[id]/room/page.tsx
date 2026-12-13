@@ -103,7 +103,20 @@ function Room() {
         setMeeting(out.session);
         setSegments((await api.transcript(id, "original")).segments);
       })
-      .catch((e) => alive && setError((e as Error).message));
+      .catch(async (e) => {
+        if (!alive) return;
+        // A cancelled meeting can't be joined, but its details still load, so
+        // the room shows a proper cancelled screen instead of the raw error.
+        try {
+          const detail = await api.getMeeting(id);
+          if (!alive) return;
+          setMeeting(detail);
+          if (detail.state === "cancelled") return;
+        } catch {
+          // fall through to the join error
+        }
+        setError((e as Error).message);
+      });
     return () => {
       alive = false;
     };
@@ -370,7 +383,7 @@ function Room() {
       )}
       {error && (
         <div role="alert" className="absolute left-1/2 top-16 z-30 -translate-x-1/2 rounded-md bg-red-700/95 px-4 py-2 text-sm">
-          {error}
+          {error.charAt(0).toUpperCase() + error.slice(1)}
           <button className="ms-3 underline" onClick={() => setError("")}>
             {t("Dismiss", "إغلاق")}
           </button>
@@ -379,7 +392,17 @@ function Room() {
 
       {/* Stage */}
       <main className={`relative flex min-h-0 flex-1 items-center justify-center transition-[margin] ${drawer ? "md:me-[400px]" : ""}`}>
-        {selected && selectedFile ? (
+        {meeting?.state === "cancelled" ? (
+          <div className="max-w-md text-center">
+            <p className="text-2xl font-semibold">{t("This meeting was cancelled", "أُلغي هذا الاجتماع")}</p>
+            <p className="mt-2 text-white/60">
+              {t("The room is closed. Its agenda and documents are still on the meeting page.", "الغرفة مغلقة. جدول الأعمال والمستندات ما زالت متاحة في صفحة الاجتماع.")}
+            </p>
+            <Link href={`/meetings/${id}`} className="mt-5 inline-block rounded-md bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25">
+              {t("Back to the meeting", "العودة إلى الاجتماع")}
+            </Link>
+          </div>
+        ) : selected && selectedFile ? (
           <Slide
             key={selectedFile}
             id={id}
