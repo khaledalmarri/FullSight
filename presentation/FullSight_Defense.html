@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Sight · Defense</title>
+<style>
+:root{
+  --bg:#f5f6f8;--surface:#ffffff;--surface2:#eef1f4;--surface3:#e4e8ed;--line:#e0e4ea;--line2:#c9d0d9;
+  --fg:#10141a;--fg2:#454d5a;--fg3:#78808f;
+  --accent:#0b7d72;--accent2:#e2f3f0;--accent3:#b9e2db;--violet:#2f5bea;--violet2:#e6ecff;
+  --gold:#b7791f;--goldbg:#fbf1de;
+  --ok:#11835d;--okbg:#e2f5ec;--bad:#c8362e;--badbg:#fbe8e6;--warn:#a56300;--warnbg:#fdf0da;
+  --shadow:0 1px 2px rgba(16,20,26,.04),0 8px 28px rgba(16,20,26,.07);--shadow2:0 18px 60px rgba(11,125,114,.16);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --arabic:"SF Arabic","Geeza Pro","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0d10;--surface:#12161b;--surface2:#191e25;--surface3:#212731;--line:#252b34;--line2:#363d49;
+    --fg:#eef2f6;--fg2:#b6bfcb;--fg3:#7d8796;
+    --accent:#3fd0bd;--accent2:#0f2724;--accent3:#1d4a44;--violet:#7f9bff;--violet2:#18203a;
+    --gold:#f0c060;--goldbg:#2c2210;
+    --ok:#45c58f;--okbg:#0f271d;--bad:#ff7a70;--badbg:#2e1513;--warn:#f1b44f;--warnbg:#2c2110;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);--shadow2:0 18px 60px rgba(0,0,0,.5);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0d10;--surface:#12161b;--surface2:#191e25;--surface3:#212731;--line:#252b34;--line2:#363d49;
+  --fg:#eef2f6;--fg2:#b6bfcb;--fg3:#7d8796;
+  --accent:#3fd0bd;--accent2:#0f2724;--accent3:#1d4a44;--violet:#7f9bff;--violet2:#18203a;
+  --gold:#f0c060;--goldbg:#2c2210;
+  --ok:#45c58f;--okbg:#0f271d;--bad:#ff7a70;--badbg:#2e1513;--warn:#f1b44f;--warnbg:#2c2110;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);--shadow2:0 18px 60px rgba(0,0,0,.5);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.02em;margin:0}
+p{margin:.6em 0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.ar{font-family:var(--arabic);direction:rtl;unicode-bidi:isolate}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--fg);white-space:nowrap}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--violet));color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 40%,transparent)}
+.logo svg{width:18px;height:18px}
+.chapnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.chapnav::-webkit-scrollbar{display:none}
+.chapnav a{flex:none;font-size:13px;color:var(--fg2);text-decoration:none;padding:6px 11px;border-radius:999px;transition:background .2s,color .2s}
+.chapnav a:hover{background:var(--surface2);color:var(--fg)}
+.chapnav a.on{background:var(--accent2);color:var(--accent);font-weight:600}
+.pill{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
+.pill button{border:0;background:none;padding:4px 9px;border-radius:999px;font-size:12px;color:var(--fg3);cursor:pointer}
+.pill button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--accent),var(--violet));width:0}
+
+main{max-width:1200px;margin:0 auto;padding:0 20px 80px}
+.chap{padding:84px 0 8px;border-top:1px solid var(--line)}
+.chap-head{max-width:860px;margin-bottom:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.eyebrow .n{display:grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:7px;background:var(--accent2);font-size:12px;letter-spacing:0}
+.time{font-size:12.5px;color:var(--fg3);font-weight:500;letter-spacing:0;text-transform:none}
+.chap h2{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:10px 0 12px}
+.lead{font-size:clamp(17px,1.9vw,20px);line-height:1.6;color:var(--fg2);margin:0}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding:64px 0 40px;min-height:calc(100vh - 230px)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.03;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:20px 0 26px}
+.kicker{font-size:13px;font-weight:600;color:var(--fg3);letter-spacing:.04em;margin-bottom:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--surface);color:var(--fg);padding:10px 16px;border-radius:12px;font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
+.live{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 120% at 80% 0%,var(--accent2),transparent 60%),var(--surface);border:1px solid var(--line);box-shadow:var(--shadow2)}
+.live .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--fg3)}
+.live .bar .rec{width:9px;height:9px;border-radius:50%;background:var(--bad);animation:beat 1.2s infinite}
+.live .bar .sp{margin-left:auto;font-family:var(--mono)}
+.live canvas{width:100%;height:150px;display:block}
+.caps{padding:6px 18px 18px;display:grid;gap:10px}
+.capline{border-radius:14px;padding:12px 14px;background:var(--surface2);border:1px solid var(--line);min-height:76px}
+.capline small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:2px;font-family:var(--sans)}
+.capline.src{background:var(--accent2);border-color:var(--accent3)}
+.capline.src small{direction:ltr;text-align:right}
+.capline p{margin:0;font-size:19px;line-height:1.5}
+.en-term{color:var(--accent);font-weight:700;font-family:var(--sans)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-3px;margin:0 2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes beat{50%{transform:scale(1.5);opacity:.5}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.stat b{display:block;font:700 32px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat b .u{font-size:.6em;color:var(--fg3);font-weight:600}
+.stat > span{font-size:13.5px;color:var(--fg2);line-height:1.4;display:block;margin-top:6px}
+
+/* generic */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2>*,.grid3>*,.hero>*,.split>*,.stepper>*,.demo>*,.stats>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.card h4{font-size:17.5px;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+.card p{margin:0;color:var(--fg2);font-size:15.5px;line-height:1.55}
+.ic{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent2);color:var(--accent);font-size:16px;flex:none}
+.big{font:800 clamp(34px,4vw,48px)/1.05 var(--display);letter-spacing:-.03em;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.big.ok{color:var(--ok)} .big.acc{color:var(--accent)} .big.vio{color:var(--violet)} .big.gold{color:var(--gold)}
+.note{border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.55;background:var(--surface2);border:1px solid var(--line);color:var(--fg2);margin:16px 0}
+.note b:first-child{color:var(--fg)}
+.note.ok{background:var(--okbg);border-color:transparent}
+.note.warn{background:var(--warnbg);border-color:transparent}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface2);color:var(--fg2);border:1px solid var(--line);white-space:nowrap}
+.tag.acc{background:var(--accent2);color:var(--accent);border-color:transparent}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--fg3);font-weight:600;background:var(--surface2);letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.base td{color:var(--fg3)}
+tr.win td{background:var(--accent2);font-weight:700}
+tr.win td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+td.better{font-weight:700;color:var(--accent)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:9px 14px;border-radius:10px;font-weight:600;font-size:14px;color:var(--fg2);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--fg2);margin:14px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:4px;display:inline-block}
+details.more{margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+details.more summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;align-items:center;gap:10px}
+details.more summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--surface2);color:var(--fg2);font-weight:700}
+details.more[open] summary::before{content:"–"}
+details.more summary::-webkit-details-marker{display:none}
+details.more .tw{border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:none}
+
+/* bars */
+.bars{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:250px 1fr 90px;gap:14px;align-items:center;font-size:15px}
+.brow .lb{color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .lb b{color:var(--fg)}
+.brow .tr{height:30px;border-radius:9px;background:var(--surface2);overflow:hidden;position:relative}
+.brow .tr i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;background:var(--line2);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.brow.ft .tr i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--violet)))}
+.brow.sel .tr i{background:linear-gradient(90deg,var(--accent),var(--violet))}
+.brow .v{font:700 17px var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.brow .v small{display:block;font-size:11.5px;font-weight:700;color:var(--ok)}
+.brow.sel .lb::after{content:"default";margin-left:8px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--accent2);color:var(--accent);vertical-align:2px}
+
+/* stepper */
+.stepper{display:grid;grid-template-columns:280px 1fr;gap:18px}
+.steplist{display:grid;gap:8px;align-content:start}
+.steplist button{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid transparent;background:none;padding:12px 14px;border-radius:14px;cursor:pointer;color:var(--fg2);font-size:15px}
+.steplist button .k{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--surface2);font-size:13px;font-weight:700;flex:none}
+.steplist button small{display:block;font-size:12.5px;color:var(--fg3)}
+.steplist button[aria-current="step"]{background:var(--surface);border-color:var(--line);color:var(--fg);box-shadow:var(--shadow);font-weight:600}
+.steplist button[aria-current="step"] .k{background:var(--accent);color:#fff}
+.stepview{min-height:300px}
+.pipe{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+.pipe span{font-size:13px;padding:7px 12px;border-radius:10px;background:var(--surface2);color:var(--fg3);border:1px solid var(--line);transition:all .35s}
+.pipe span.on{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 35%,transparent)}
+.pipe i{color:var(--line2);font-style:normal}
+.stepview h4{font-size:24px;margin:2px 0 4px}
+.stepview .tagline{color:var(--fg3);font-size:14px;margin-bottom:14px}
+.ticks{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.ticks li{display:flex;gap:12px;font-size:17px;color:var(--fg2);align-items:flex-start}
+.ticks li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:11px;flex:none}
+.ticks li b{color:var(--fg)}
+.core{display:inline-block;margin-left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--goldbg);color:var(--gold);vertical-align:4px}
+
+/* data split */
+.split{display:grid;grid-template-columns:9fr 5.9fr;gap:8px;margin:0 0 16px}
+.split div{border-radius:16px;padding:18px 20px;color:#fff;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
+.split .trn{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--violet)))}
+.split .tst{background:linear-gradient(135deg,var(--violet),color-mix(in srgb,var(--violet) 65%,#8b5cf6))}
+.split b{font:800 38px/1 var(--display);letter-spacing:-.02em}
+.split span{font-size:14px;opacity:.95}
+:root[data-theme="dark"] .split div{color:#061412}
+
+/* demo */
+.demo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dstep{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
+.dstep:hover{transform:translateY(-3px);box-shadow:var(--shadow2);border-color:var(--accent3)}
+.dstep .k{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--violet));color:#fff;font-weight:800;margin-bottom:12px}
+.dstep h4{font-size:18px;margin-bottom:6px}
+.dstep p{margin:0;color:var(--fg2);font-size:15px}
+.dstep .say{margin-top:12px;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--accent2)}
+
+/* conclusion */
+.final{margin-top:24px;border-radius:24px;padding:42px 36px;background:radial-gradient(100% 140% at 100% 0%,color-mix(in srgb,var(--violet) 22%,transparent),transparent 60%),radial-gradient(90% 140% at 0% 100%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 60%),var(--surface);border:1px solid var(--line);box-shadow:var(--shadow2);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.final h3{font-size:clamp(40px,5.4vw,64px);letter-spacing:-.04em}
+.final .links{display:grid;gap:8px;font-family:var(--mono);font-size:15px}
+.final .links a{text-decoration:none}
+
+/* speaker notes */
+aside.notes{display:none;margin-top:22px;border-radius:14px;padding:14px 16px 14px 18px;background:var(--goldbg);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);color:var(--fg);font-size:15px;line-height:1.6}
+aside.notes::before{content:"Speaker notes";display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+body.show-notes aside.notes{display:block}
+.keys{position:fixed;right:18px;bottom:18px;z-index:60;font-size:12.5px;color:var(--fg2);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.keys.on{opacity:1;transform:none}
+kbd{font:600 11px var(--mono);padding:1px 6px;border-radius:5px;border:1px solid var(--line2);background:var(--surface2);color:var(--fg2)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.brow .tr i{transition:none}}
+
+footer{max-width:1200px;margin:0 auto;padding:30px 20px 60px;color:var(--fg3);font-size:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .grid3,.stats,.demo{grid-template-columns:1fr 1fr}
+  .grid2,.stepper{grid-template-columns:1fr}
+  .brow{grid-template-columns:150px 1fr 70px}
+}
+@media (max-width:600px){
+  .grid3,.stats,.demo{grid-template-columns:1fr}
+  .pill.theme{display:none}
+}
+@media print{
+  .top,.keys,.ctas{display:none}
+  .reveal{opacity:1;transform:none}
+  .chap{break-before:page;padding-top:24px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Full Sight</a>
+    <nav class="chapnav" id="chapnav"></nav>
+    <div class="pill"><button id="notesBtn" aria-pressed="false" title="Speaker notes (N)">Notes</button></div>
+    <div class="pill theme"><button data-t="light">Light</button><button data-t="auto">Auto</button><button data-t="dark">Dark</button></div>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main id="top">
+<section class="hero" data-nav="Intro">
+  <div class="reveal">
+    <div class="kicker">Applied NLP · Final project defense · Khaled AlMarri · 15 Dec 2026</div>
+    <h1>A meeting assistant for <em>Emirati Arabic and English</em> that never leaves the room</h1>
+    <p class="lead">Full Sight drafts the agenda, captions and translates the meeting live, answers questions from the documents, and writes the approved minutes, all on one local laptop.</p>
+    <div class="ctas"><a class="btn primary" href="#problem">Start the talk →</a><a class="btn" href="#results">Jump to results</a></div>
+  </div>
+  <div class="live reveal">
+    <div class="bar"><span class="rec"></span>Live captions · on-device<span class="sp" id="clock">00:00</span></div>
+    <canvas id="wave"></canvas>
+    <div class="caps">
+      <div class="capline src"><small>Heard · Emirati + English</small><p class="ar" id="capAr"></p></div>
+      <div class="capline"><small>Caption · English</small><p id="capEn"></p></div>
+    </div>
+  </div>
+  <aside class="notes" style="grid-column:1/-1">About 30 seconds. Introduce yourself and the one-line pitch: Full Sight is a meeting assistant that runs entirely on local hardware, for meetings that mix Emirati dialect, MSA and English. The live box on the right is the kind of sentence it has to handle: Emirati Arabic with English terms in the middle, captioned and translated.</aside>
+</section>
+<div class="stats reveal">
+  <div class="stat"><b><span class="cnt" data-to="15.3" data-dec="1">0</span><span class="u">%</span></b><span>word error rate of the default model on the full Mixat test set</span></div>
+  <div class="stat"><b>−<span class="cnt" data-to="29" data-dec="0">0</span><span class="u">%</span></b><span>fewer word errors after decoder-only fine-tuning (Cohere, 21.6 → 15.3)</span></div>
+  <div class="stat"><b>+<span class="cnt" data-to="7.4" data-dec="1">0</span> <span class="u">chrF</span></b><span>on downstream translation vs base Whisper Turbo</span></div>
+  <div class="stat"><b>1 <span class="u">laptop</span></b><span>audio, documents and models never leave the machine</span></div>
+</div>
+
+<section class="chap" id="problem" data-nav="Problem">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">1</span>The problem <span class="time">· 60 s</span></div><h2>Government meetings mix three languages, and their data can't leave the building</h2></div>
+  <div class="grid3 reveal">
+    <div class="card"><div class="big acc">Trust</div><h4><span class="ic">🔒</span>Data stays on-premise</h4><p>Many UAE entities won't send meeting recordings or internal documents to online AI services.</p></div>
+    <div class="card"><div class="big vio">3 in 1</div><h4><span class="ic">🗣️</span>Emirati, MSA and English</h4><p>Speakers switch language mid-sentence. Off-the-shelf speech recognition translates the English terms, or loops.</p></div>
+    <div class="card"><div class="big gold">5+</div><h4><span class="ic">🏛️</span>Departments asked for it</h4><p>Organisers get approved minutes and action items. Participants follow captions in their own language.</p></div>
+  </div>
+  <aside class="notes">About 60 seconds. This came from my own work: colleagues kept asking for an assistant that writes the minutes and pulls out who agreed to do what. The blocker is trust: entities are not ready to send internal discussions to cloud AI. When I described an on-premise version, more than five departments said they would use it. Language makes it harder: a typical meeting switches between Emirati dialect, MSA and English technical terms, sometimes inside one sentence. Who benefits: the organiser, who gets an approved record with owners and deadlines, and every participant, who gets captions in their own language.</aside>
+</section>
+
+<section class="chap" id="system" data-nav="System">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">2</span>The system <span class="time">· 60 s</span></div><h2>One local pipeline covers the whole meeting</h2><p class="lead">Click a phase to walk through it.</p></div>
+  <div class="stepper reveal">
+    <div class="steplist" id="steplist"></div>
+    <div class="card stepview"><div class="pipe" id="pipe"></div><div id="stepbody"></div></div>
+  </div>
+  <div class="note ok reveal"><b>Runs on one Apple M4 Max laptop.</b> Audio, documents and models never leave the machine.</div>
+  <aside class="notes">About 60 seconds. Click through Before, During, After. Before the meeting: documents are extracted, with OCR for scans, and indexed with multilingual E5 so questions work across languages; Gemma 4 26B drafts a bilingual agenda with sources. During: speech is transcribed in a streaming loop that commits text only when stable, and each line is translated for every participant. Questions are answered only from retrieved evidence, otherwise it says it doesn't know. After: bilingual summary with decisions and actions, numbers checked against the transcript, a human approves, then local text-to-speech. The During phase is where the core NLP work went, because everything downstream depends on the transcript.</aside>
+</section>
+
+<section class="chap" id="why" data-nav="Why ASR">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">3</span>Why speech recognition <span class="time">· 40 s</span></div><h2>Every output depends on the transcript, so transcript errors spread</h2></div>
+  <div class="tw reveal"><table>
+    <tr><th>Speech recognition error</th><th>What it breaks downstream</th></tr>
+    <tr><td>An English product name is translated or transliterated</td><td>Search and citations no longer find it</td></tr>
+    <tr><td>A number is misheard</td><td>A wrong figure lands in the approved summary</td></tr>
+    <tr><td>A name is misheard</td><td>An action item is assigned to the wrong person</td></tr>
+    <tr><td>The model loops or stops early</td><td>Captions stall, or an action item is cut off</td></tr>
+  </table></div>
+  <div class="note warn reveal"><b>Base Whisper Large-v3 Turbo keeps only 24.6% of English words in Latin script</b> on the Mixat test set. The rest are translated or transliterated.</div>
+  <aside class="notes">About 40 seconds. This is why I focused the NLP effort on speech recognition. Every component reads the transcript, so its errors spread: a lost product name breaks search, a wrong number ends up in the summary, a misheard name gives an action to the wrong person. Base Whisper Turbo keeps only about a quarter of English words in Latin script. Objectives: adapt speech recognition to Emirati-English speech, keep test data out of training and model choice, and check that the gain carries through to outputs people use.</aside>
+</section>
+
+<section class="chap" id="data" data-nav="Data">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">4</span>Data <span class="time">· 50 s</span></div><h2>Mixat: Emirati–English podcasts, trained and tested on different shows</h2></div>
+  <div class="split reveal">
+    <div class="trn"><b>9.0 h</b><span>Train · <i>The Direction</i> · 3,722 clips from 14 episodes</span></div>
+    <div class="tst"><b>5.9 h</b><span>Test · <i>Think With Hessa</i> · all 1,584 clips</span></div>
+  </div>
+  <div class="grid3 reveal">
+    <div class="card"><h4><span class="ic">🧪</span>Development set</h4><p>Two training episodes held out. <b>Every model choice</b> is made there, never on test.</p></div>
+    <div class="card"><h4><span class="ic">🔀</span>Full test set</h4><p>768 Emirati-only clips, 816 code-switched, 2,418 English words, 633 clips with numbers.</p></div>
+    <div class="card"><h4><span class="ic">🛡️</span>Leakage checks: 0 / 0 / 0</h4><p>No shared episodes, identical audio clips or identical transcripts across the split.</p></div>
+  </div>
+  <div class="note reveal"><b>Human transcripts keep English in Latin script.</b> Limits: podcasts are not meetings, and Mixat publishes no speaker IDs.</div>
+  <aside class="notes">About 50 seconds. Mixat is, to my knowledge, the only public corpus of natural Emirati speech with English code-switching and verbatim mixed-script transcripts. I kept the official split: training from one podcast, testing on a different podcast with different hosts. I use the whole test set, not a sample. I held out two training episodes as a development set and made every model choice there. A script checks there are no shared episodes, no identical audio and no identical transcripts. Limits: podcasts are not meetings, and there are no speaker IDs. Before scoring, both sides are lower-cased, punctuation removed and Arabic spelling variants folded.</aside>
+</section>
+
+<section class="chap" id="method" data-nav="Method">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">5</span>Method <span class="time">· 70 s</span></div><h2>Freeze the encoder, fine-tune only the decoder</h2></div>
+  <div class="grid2 reveal">
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="card"><h4><span class="ic">⚙️</span>Recipe</h4><p>Whisper Large-v3 Turbo: train <b>172 M of 809 M</b> parameters, 2 epochs, learning rate 1e-5. Consecutive utterances joined into clips of up to 20 s, like long meetings.</p></div>
+      <div class="card"><h4><span class="ic">📏</span>Acceptance rule, fixed before training</h4><p>Cut development WER by at least <b>25%</b>, and cut short at most <b>4%</b> of transcripts, because a dropped sentence end can drop an action item.</p></div>
+      <div class="card"><h4><span class="ic">🔁</span>Then Cohere Transcribe Arabic, same recipe</h4><p>Its base was already far ahead, so it gained only 13%. After seeing its test score I revised the rule: lowest development WER among models that truncate at most 4%.</p></div>
+    </div>
+    <div>
+      <div class="tw"><table>
+        <tr><th>Development set</th><th class="n">WER</th><th class="n">Truncated</th></tr>
+        <tr class="base"><td>Turbo</td><td class="n">72.0%</td><td class="n">2.7%</td></tr>
+        <tr><td>Turbo + Mixat</td><td class="n">46.6%</td><td class="n">3.3%</td></tr>
+        <tr class="base"><td>Cohere Arabic</td><td class="n">43.9%</td><td class="n">4.0%</td></tr>
+        <tr class="win"><td>Cohere + Mixat <span class="tag acc">selected</span></td><td class="n">38.2%</td><td class="n">0.0%</td></tr>
+      </table></div>
+      <p style="font-size:14px;color:var(--fg3);margin-top:10px">150 development clips, <i>The Direction</i> episodes 6 and 7. Variants with lower WER but more truncation were rejected.</p>
+    </div>
+  </div>
+  <aside class="notes">About 70 seconds. With under nine hours of audio I froze the acoustic encoder and trained only the decoder, so the model keeps its acoustic knowledge while learning Emirati vocabulary and English spellings. Joined clips of up to 20 seconds match long-form meetings. Before training I fixed an acceptance rule on the dev set: at least 25% relative WER improvement and at most 4% truncated transcripts. The joined-clip Turbo passed; single-clip and LoRA variants had lower WER but truncated more, so they were rejected. Be upfront: I then trained Cohere Transcribe Arabic with the same recipe. It only gained 13% because its base was already ahead, so after seeing its test score I changed the rule to lowest dev WER among models with at most 4% truncation. Cohere wins on dev too, 38.2 vs 46.6, so the choice holds on both.</aside>
+</section>
+
+<section class="chap" id="results" data-nav="Results">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">6</span>Results · full Mixat test set <span class="time">· 70 s</span></div><h2>Decoder fine-tuning cut word errors by over a quarter for both models</h2></div>
+  <div class="card reveal">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px">
+      <div class="seg" id="metricSeg">
+        <button data-m="0" aria-pressed="true">WER</button>
+        <button data-m="1" aria-pressed="false">WER · code-switched</button>
+        <button data-m="2" aria-pressed="false">English kept</button>
+        <button data-m="3" aria-pressed="false">Looping clips</button>
+      </div>
+      <span class="tag" id="metricHint">lower is better</span>
+    </div>
+    <div class="bars" id="resultBars"></div>
+    <div class="legend"><span><i class="dot" style="background:var(--line2)"></i>Base model</span><span><i class="dot" style="background:var(--accent)"></i>Fine-tuned on Mixat</span></div>
+  </div>
+  <div class="grid3 reveal" style="margin-top:16px">
+    <div class="card"><div class="big ok">27.9 → 20.2</div><p>Turbo WER, <b>−7.7 points</b> (95% CI 4.8 to 10.1)</p></div>
+    <div class="card"><div class="big ok">21.6 → 15.3</div><p>Cohere WER, <b>−6.4 points</b> (95% CI 5.5 to 7.1)</p></div>
+    <div class="card"><div class="big acc">24.6 → 73.5%</div><p>English words kept in Latin script by Turbo</p></div>
+  </div>
+  <details class="more reveal"><summary>Full results table · 1,584 clips, episode bootstrap</summary><div class="tw"><table>
+    <tr><th>System</th><th class="n">WER</th><th class="n">WER code-switched</th><th class="n">English kept</th><th class="n">Looping clips</th></tr>
+    <tr class="base"><td>Whisper Small</td><td class="n">66.3%</td><td class="n">77.1%</td><td class="n">10.4%</td><td class="n">56</td></tr>
+    <tr><td>Whisper Small + Mixat</td><td class="n">27.6%</td><td class="n">29.2%</td><td class="n">72.4%</td><td class="n">1</td></tr>
+    <tr class="base"><td>Whisper Large-v3 Turbo</td><td class="n">27.9%</td><td class="n">33.5%</td><td class="n">24.6%</td><td class="n">7</td></tr>
+    <tr><td>Turbo + Mixat</td><td class="n">20.2%</td><td class="n">22.5%</td><td class="n">73.5%</td><td class="n">2</td></tr>
+    <tr class="base"><td>Cohere Transcribe Arabic</td><td class="n">21.6%</td><td class="n">24.9%</td><td class="n">42.1%</td><td class="n">2</td></tr>
+    <tr class="win"><td>Cohere + Mixat <span class="tag acc">default</span></td><td class="n">15.3%</td><td class="n">17.3%</td><td class="n">68.7%</td><td class="n">1</td></tr>
+  </table></div></details>
+  <aside class="notes">About 70 seconds. This is the main result. Turbo went from 27.9 to 20.2 percent WER, minus 7.7 points with a confidence interval of 4.8 to 10.1 from an episode-level bootstrap, and the biggest gains were on code-switched speech (click that tab). English terms kept in Latin script went from a quarter to almost three quarters (English kept tab). Cohere Transcribe Arabic started level with adapted Turbo; the same fine-tune took it to 15.3, five points below adapted Turbo, so it is the default. Trade-off: Turbo keeps slightly more English terms and has word timings that Cohere lacks. Whisper Small mostly improved by no longer looping: 56 looping clips down to 1 (Looping tab).</aside>
+</section>
+
+<section class="chap" id="downstream" data-nav="Downstream">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">7</span>Does it matter downstream? <span class="time">· 45 s</span></div><h2>Better transcripts give translations closer to the human reference</h2><p class="lead">chrF of each system's output translated by Gemma 4 26B, against the translation of the human transcript.</p></div>
+  <div class="card reveal"><div class="bars" id="chrfBars"></div>
+    <div class="legend"><span><i class="dot" style="background:var(--line2)"></i>Base model</span><span><i class="dot" style="background:var(--accent)"></i>Fine-tuned on Mixat</span><span style="margin-left:auto;color:var(--fg3)">Gains vs base Turbo · 95% CIs +2.7 to +4.9 and +6.4 to +8.4</span></div>
+  </div>
+  <aside class="notes">About 45 seconds. WER alone doesn't show whether users benefit, and my three recorded meetings don't have verified references yet, so I measured downstream impact through translation, which reaches every participant's captions. I translate each system's output with Full Sight's own caption translation and compare it, using chrF, with the translation of the human transcript. Against base Turbo, adapted Turbo gains 3.9 points and adapted Cohere 7.4, both with confidence intervals well above zero.</aside>
+</section>
+
+<section class="chap" id="errors" data-nav="Errors">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">8</span>Error analysis <span class="time">· 45 s</span></div><h2>Loops are gone; what remains is mostly dialect spelling</h2></div>
+  <div class="grid3 reveal">
+    <div class="card"><div class="big ok">112 → 1</div><h4>Errors on one 18-word clip</h4><p>Base Turbo looped on this code-switched clip. The adapted model keeps <b>"regulate your nervous system"</b> exactly.</p></div>
+    <div class="card"><div class="big acc">11.5%</div><h4>Substitutions, of 15.3% WER</h4><p>Mostly dialect words spelled differently from the reference, such as <span class="ar">يالسة</span> and <span class="ar">يستسوي</span>. Deletions 2.5%, insertions 1.3%.</p></div>
+    <div class="card"><div class="big vio">20.2 → 17.0</div><h4>English still fine (AMI WER)</h4><p>The adapted Large-v3 decoder stays close to or better than the original on AMI, EdAcc and LibriSpeech.</p></div>
+  </div>
+  <div class="note reveal"><b>Examples chosen by a fixed rule: largest change first.</b> Remaining failures include a few clips that stop early or loop, the cases the acceptance rule screens for.</div>
+  <aside class="notes">About 45 seconds. I picked examples by a fixed rule, largest change first, to avoid cherry-picking. Turbo's biggest wins are clips where the base model looped: one code-switched clip went from 112 errors in 18 words to one. Most remaining errors are substitutions, often dialect words with more than one accepted spelling. And adaptation didn't hurt English: on AMI, EdAcc and LibriSpeech the adapted Large-v3 decoder stays close to or better than the original; LibriSpeech moves 1.7 to 2.0, which is within noise at that level.</aside>
+</section>
+
+<section class="chap" id="components" data-nav="Components">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">9</span>Other components <span class="time">· 45 s</span></div><h2>Gemma 4 26B replaced Qwen3-4B after a development screen</h2></div>
+  <div class="grid2 reveal">
+    <div>
+      <div class="tw"><table>
+        <tr><th>Development set</th><th class="n">Qwen3-4B</th><th class="n">Gemma 4 26B</th></tr>
+        <tr><td>Translation chrF, EN / MSA</td><td class="n">65.0 / 60.6</td><td class="n better">74.3 / 71.0</td></tr>
+        <tr><td>Action owners right</td><td class="n">83%</td><td class="n better">100%</td></tr>
+        <tr><td>Actions found</td><td class="n better">97%</td><td class="n">82%</td></tr>
+        <tr><td>Agenda items valid</td><td class="n">80%</td><td class="n better">100%</td></tr>
+        <tr><td>Peak memory</td><td class="n better">3.4 GB</td><td class="n">15.5 GB</td></tr>
+      </table></div>
+      <p style="font-size:14px;color:var(--fg3);margin-top:10px">Highlighted: the better model per row. Small developer-written set; both answer document questions 100% correctly and decline correctly.</p>
+    </div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="card"><h4><span class="ic">📄</span>OCR on scans</h4><p>Word F1 of <b>94%</b> for English pages and <b>72%</b> for Arabic pages (Tesseract, clean scans).</p></div>
+      <div class="card"><h4><span class="ic">🔊</span>Spoken summary</h4><p>OmniVoice audio transcribed back: <b>7–10% WER</b>, mostly numbers read as words.</p></div>
+    </div>
+  </div>
+  <aside class="notes">About 45 seconds. The language model drafts the agenda, translates captions and writes the summary. On small development sets Gemma 4 26B translated about ten chrF points better than Qwen3-4B, named every owner and drafted only valid agenda items, but found fewer actions: 82 versus 97 percent. At 15.5 GB it still fits on the Mac beside the speech model, and Qwen stays as a lighter option. OCR is strong for English, weaker for Arabic. Spoken summaries round-trip at 7 to 10 percent WER, mostly numbers transcribed back as words. Running these screens also exposed two bugs, a citation parser and a timestamp misread by the number checker, both fixed.</aside>
+</section>
+
+<section class="chap" id="demo" data-nav="Demo">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">10</span>Live demo <span class="time">· 2 min</span></div><h2>One meeting, end to end, on this laptop</h2></div>
+  <div class="demo reveal">
+    <div class="dstep"><div class="k">1</div><h4>Agenda</h4><p>Upload the meeting documents; approve the bilingual agenda with its sources.</p></div>
+    <div class="dstep"><div class="k">2</div><h4>Captions</h4><p>Speak a code-switched sentence; captions appear in Arabic and English.</p><div class="say ar">الـ <b class="en-term">deadline</b> يوم الأحد، فلازم نخلص الـ <b class="en-term">presentation</b> قبلها.</div></div>
+    <div class="dstep"><div class="k">3</div><h4>Question</h4><p>Ask the agent privately; the answer cites the document passage.</p></div>
+    <div class="dstep"><div class="k">4</div><h4>Summary</h4><p>End the meeting; review, approve, and export the PDF and MP3.</p></div>
+  </div>
+  <aside class="notes">Keep this under two minutes so the whole talk stays inside ten. Have the app already running with documents uploaded and the agenda drafted, so step 1 is just showing it. For step 2, say the sentence in the card: the deadline is Sunday, so we need to finish the presentation before it. Step 3: ask one question whose answer is in the documents. Step 4: end the meeting and show the approval gate before export. Have a screen recording ready in case the live demo fails.</aside>
+</section>
+
+<section class="chap" id="close" data-nav="Conclusion">
+  <div class="chap-head reveal"><div class="eyebrow"><span class="n">11</span>Conclusion <span class="time">· 40 s</span></div><h2>A complete meeting assistant can run on one local machine</h2></div>
+  <div class="grid3 reveal">
+    <div class="card" style="border-top:4px solid var(--ok)"><h4><span class="ic">✅</span>What it shows</h4><p>Fine-tuning only the decoder on 9 hours of Emirati–English speech cut word errors by over a quarter and improved translation. Cohere + Mixat, at 15.3% WER, is the default.</p></div>
+    <div class="card" style="border-top:4px solid var(--warn)"><h4><span class="ic">⚠️</span>What it can't show yet</h4><p>Podcasts are not meetings. Summaries, action items, diarization and caption latency still need real meetings and annotators.</p></div>
+    <div class="card" style="border-top:4px solid var(--violet)"><h4><span class="ic">🚀</span>Next</h4><p>Score summaries and action items on real meetings, then add legal, financial and operational review agents on the same local models.</p></div>
+  </div>
+  <div class="final reveal">
+    <h3>Questions?</h3>
+    <div class="links"><a href="https://github.com/khaledalmarri/FullSight">github.com/khaledalmarri/FullSight</a><a href="https://huggingface.co/KhaledAlMarri">huggingface.co/KhaledAlMarri</a></div>
+  </div>
+  <aside class="notes">About 40 seconds. Three takeaways: it runs end to end on one machine; a small decoder-only fine-tune gave over a quarter fewer word errors for both models and better translations; fine-tuned Cohere is the default. Be honest about limits: the evaluation is on podcasts, and summaries, action items, diarization and latency need real meetings with annotators. Likely questions: why the selection rule changed after seeing Cohere's test score (it also wins on dev, 38.2 vs 46.6, and the held-out copy scores 15.7); why not LoRA (it truncated more); why Cohere over Turbo given Turbo's word timings.</aside>
+</section>
+</main>
+<footer><span>Full Sight · Applied NLP · MBZUAI · December 2026</span><span><kbd>→</kbd> <kbd>←</kbd> next / previous section · <kbd>N</kbd> notes · <kbd>F</kbd> full screen · <kbd>T</kbd> light / dark</span></footer>
+<div class="keys" id="keys"></div>
+
+<script>
+(function(){
+var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* theme */
+var tbtns=document.querySelectorAll('.theme button');
+function setTheme(t){ if(t==='auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+  tbtns.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.t===t) }); try{ localStorage.setItem('fs-theme',t) }catch(e){} }
+tbtns.forEach(function(b){ b.onclick=function(){ setTheme(b.dataset.t) } });
+var saved='auto'; try{ saved=localStorage.getItem('fs-theme')||'auto' }catch(e){} setTheme(saved);
+
+/* chapter nav + progress */
+var secs=[].slice.call(document.querySelectorAll('[data-nav]')), nav=document.getElementById('chapnav');
+secs.forEach(function(s,i){ if(!s.id) s.id=i?'s'+i:'intro'; var a=document.createElement('a'); a.href='#'+s.id; a.textContent=s.dataset.nav; nav.appendChild(a); s._a=a; });
+var prog=document.getElementById('progress');
+function curIdx(){ var c=0; secs.forEach(function(s,i){ if(s.getBoundingClientRect().top<innerHeight*0.35) c=i; }); return c; }
+var lastCur=-1;
+function onScroll(){ var h=document.documentElement; prog.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
+  var c=curIdx(); if(c!==lastCur){ lastCur=c; secs.forEach(function(s,i){ s._a.classList.toggle('on',i===c) });
+    var a=secs[c]._a; nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:'smooth'}); } }
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* reveal + counters */
+function count(el){ var to=parseFloat(el.dataset.to), d=+el.dataset.dec||0; if(reduce){ el.textContent=to.toFixed(d); return }
+  var t0=performance.now(); (function f(t){ var p=Math.min(1,(t-t0)/1400); p=1-Math.pow(1-p,3); el.textContent=(to*p).toFixed(d); if(p<1) requestAnimationFrame(f); })(t0); }
+var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; e.target.classList.add('in');
+  e.target.querySelectorAll('.cnt').forEach(count); e.target.querySelectorAll('.bars').forEach(function(b){ b._go&&b._go(); }); io.unobserve(e.target); }); },{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el) });
+
+/* hero: waveform */
+var cv=document.getElementById('wave'), cx=cv.getContext('2d'), W,H;
+function size(){ var dpr=devicePixelRatio||1; W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+size(); addEventListener('resize',size);
+var tt=0, speaking=true, amp=1;
+function cssv(v){ return getComputedStyle(root).getPropertyValue(v).trim(); }
+function draw(){ tt+=0.016; amp+=((speaking?1:0.12)-amp)*0.06; cx.clearRect(0,0,W,H);
+  var n=Math.floor(W/7), g=cx.createLinearGradient(0,0,W,0); g.addColorStop(0,cssv('--accent')); g.addColorStop(1,cssv('--violet')); cx.fillStyle=g;
+  for(var i=0;i<n;i++){ var x=i*7+3, ph=i*0.35-tt*4;
+    var env=0.3+0.7*Math.abs(Math.sin(i*0.07-tt*1.3))*Math.abs(Math.sin(i*0.021+tt*0.6));
+    var h=Math.max(3,(H*0.82)*env*amp*(0.45+0.55*Math.abs(Math.sin(ph)*Math.cos(ph*0.37))));
+    cx.globalAlpha=0.3+0.7*(i/n); cx.beginPath(); if(cx.roundRect) cx.roundRect(x,(H-h)/2,4,h,2); else cx.rect(x,(H-h)/2,4,h); cx.fill(); }
+  cx.globalAlpha=1; if(!reduce) requestAnimationFrame(draw); }
+draw();
+
+/* hero: typed captions */
+var T=function(w){ return '<b class="en-term">'+w+'</b>' };
+var lines=[
+  {ar:'الـ '+T('deadline')+' يوم الأحد، فلازم نخلص الـ '+T('presentation')+' قبلها.', en:'The deadline is Sunday, so we need to finish the presentation before it.'},
+  {ar:'خلونا نراجع الـ '+T('budget')+' قبل الـ '+T('meeting')+' الياي.', en:"Let's review the budget before the next meeting."},
+  {ar:'منو بيتابع الـ '+T('action items')+' مع الفريق؟', en:'Who will follow up on the action items with the team?'}
+];
+var capAr=document.getElementById('capAr'), capEn=document.getElementById('capEn'), li=0;
+function play(){ var L=lines[li%lines.length], tk=L.ar.split(/ (?![^<]*>)/), k=0; capEn.innerHTML=''; speaking=true;
+  if(reduce){ capAr.innerHTML=L.ar; capEn.textContent=L.en; return; }
+  (function step(){ k++; capAr.innerHTML=tk.slice(0,k).join(' ')+'<span class="caret"></span>';
+    if(k<tk.length) setTimeout(step,260); else { capAr.innerHTML=L.ar; speaking=false; setTimeout(function(){ typeEn(L.en) },300); } })(); }
+function typeEn(s){ var w=s.split(' '), k=0; (function st(){ k++; capEn.innerHTML=w.slice(0,k).join(' ')+'<span class="caret"></span>';
+  if(k<w.length) setTimeout(st,90); else { capEn.textContent=s; li++; setTimeout(play,2800); } })(); }
+play();
+var start=Date.now(), clock=document.getElementById('clock');
+setInterval(function(){ var s=Math.floor((Date.now()-start)/1000); clock.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); },1000);
+
+/* system stepper */
+var steps=[
+  {k:'1',t:'Before',s:'Documents → agenda',pipe:[0,1,2],items:['<b>Word, PDF and PowerPoint</b> text, with Tesseract OCR for scans','<b>Multilingual-E5</b> index, so an Arabic question finds an English passage','<b>Gemma 4 26B</b> drafts a bilingual agenda linked to its sources']},
+  {k:'2',t:'During',s:'Speech → captions',core:1,pipe:[3,4,5],items:['<b>Streaming speech recognition</b> commits text only once it is stable','Each line is <b>translated</b> into every participant\'s language','Private questions answered <b>only from cited evidence</b>, otherwise it says it doesn\'t know']},
+  {k:'3',t:'After',s:'Transcript → approved record',pipe:[6,7,8],items:['<b>MSA and English summaries</b> with decisions and action items','Every <b>number checked</b> against the transcript','A <b>person approves</b>, then OmniVoice reads it aloud locally']}
+];
+var pnames=['Documents','OCR + index','Agenda','Audio','Transcript','Captions','Summary','Number check','Approve'];
+var sl=document.getElementById('steplist'), pipe=document.getElementById('pipe'), sb=document.getElementById('stepbody');
+pipe.innerHTML=pnames.map(function(p,i){ return (i?'<i>→</i>':'')+'<span>'+p+'</span>' }).join('');
+var pspans=pipe.querySelectorAll('span');
+steps.forEach(function(st,i){ var b=document.createElement('button'); b.innerHTML='<span class="k">'+st.k+'</span><span>'+st.t+'<small>'+st.s+'</small></span>'; b.onclick=function(){ showStep(i) }; sl.appendChild(b); st.b=b; });
+function showStep(i){ var st=steps[i]; steps.forEach(function(x,j){ x.b.setAttribute('aria-current',i===j?'step':'false') });
+  pspans.forEach(function(p,j){ p.classList.toggle('on',st.pipe.indexOf(j)>=0) });
+  sb.innerHTML='<h4>'+st.t+': '+st.s+(st.core?'<span class="core">core NLP work</span>':'')+'</h4><div class="tagline">Phase '+st.k+' of 3</div><ul class="ticks">'+st.items.map(function(x){ return '<li><span>'+x+'</span></li>' }).join('')+'</ul>'; }
+showStep(0);
+
+/* bar charts */
+function bars(el,rows,max,fmt){ el.innerHTML=rows.map(function(r){ return '<div class="brow '+(r.ft?'ft ':'')+(r.sel?'sel':'')+'"><div class="lb">'+(r.ft?'<b>'+r.n+'</b>':r.n)+'</div><div class="tr"><i></i></div><div class="v">'+fmt(r.v)+(r.d?'<small>'+r.d+'</small>':'')+'</div></div>' }).join('');
+  el._go=function(){ [].forEach.call(el.querySelectorAll('.tr i'),function(i,k){ i.style.width=(rows[k].v/max*100)+'%' }) };
+  if(el.closest('.reveal.in')) requestAnimationFrame(function(){ requestAnimationFrame(el._go) }); }
+var sys=[{n:'Whisper Small'},{n:'Whisper Small + Mixat',ft:1},{n:'Whisper Large-v3 Turbo'},{n:'Turbo + Mixat',ft:1},{n:'Cohere Transcribe Arabic'},{n:'Cohere + Mixat',ft:1,sel:1}];
+var M=[[66.3,27.6,27.9,20.2,21.6,15.3],[77.1,29.2,33.5,22.5,24.9,17.3],[10.4,72.4,24.6,73.5,42.1,68.7],[56,1,7,2,2,1]];
+var hint=['lower is better','lower is better','higher is better · English words kept in Latin script','lower is better · clips where the model repeats itself'];
+var rb=document.getElementById('resultBars'), segb=document.querySelectorAll('#metricSeg button');
+function showMetric(m){ segb.forEach(function(b){ b.setAttribute('aria-pressed',+b.dataset.m===m) }); document.getElementById('metricHint').textContent=hint[m];
+  bars(rb,sys.map(function(s,i){ return {n:s.n,ft:s.ft,sel:s.sel,v:M[m][i]} }),m===3?60:80,function(v){ return m===3?String(v):v.toFixed(1)+'%' }); }
+segb.forEach(function(b){ b.onclick=function(){ showMetric(+b.dataset.m) } }); showMetric(0);
+bars(document.getElementById('chrfBars'),[{n:'Whisper Small',v:51.7},{n:'Whisper Small + Mixat',v:62.9,ft:1},{n:'Whisper Large-v3 Turbo',v:65.6},{n:'Turbo + Mixat',v:69.5,ft:1,d:'+3.9'},{n:'Cohere Transcribe Arabic',v:70.2},{n:'Cohere + Mixat',v:72.9,ft:1,sel:1,d:'+7.4'}],80,function(v){ return v.toFixed(1) });
+
+/* presenter keys */
+var keys=document.getElementById('keys'), kt;
+function flash(msg){ keys.innerHTML=msg; keys.classList.add('on'); clearTimeout(kt); kt=setTimeout(function(){ keys.classList.remove('on') },1600); }
+var nb=document.getElementById('notesBtn');
+function toggleNotes(){ var on=document.body.classList.toggle('show-notes'); nb.setAttribute('aria-pressed',on); flash('Speaker notes '+(on?'on':'off')); }
+nb.onclick=toggleNotes;
+function go(d){ var i=Math.max(0,Math.min(secs.length-1,curIdx()+d)); var y=i===0?0:secs[i].getBoundingClientRect().top+scrollY-60; scrollTo({top:y,behavior:reduce?'auto':'smooth'}); }
+addEventListener('keydown',function(e){ if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  var k=e.key;
+  if(k==='ArrowRight'||k==='ArrowDown'&&e.shiftKey||k==='PageDown'||(k===' '&&!e.shiftKey)){ e.preventDefault(); go(1); }
+  else if(k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey)){ e.preventDefault(); go(-1); }
+  else if(k==='Home'){ e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); }
+  else if(k==='End'){ e.preventDefault(); go(99); }
+  else if(k==='n'||k==='N') toggleNotes();
+  else if(k==='f'||k==='F'){ if(document.fullscreenElement) document.exitFullscreen(); else if(root.requestFullscreen) root.requestFullscreen(); }
+  else if(k==='t'||k==='T'){ var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    setTheme(dark?'light':'dark'); flash((dark?'Light':'Dark')+' theme'); }
+});
+setTimeout(function(){ flash('<kbd>→</kbd> next section · <kbd>N</kbd> notes · <kbd>F</kbd> full screen'); },900);
+})();
+</script>
+</body>
+</html>

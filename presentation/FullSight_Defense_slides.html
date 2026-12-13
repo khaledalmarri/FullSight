@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Sight — Defense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+html, body { margin:0; height:100%; background:#0A1220; overflow:hidden; }
+#stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:center center; }
+#stage > section { position:absolute; inset:0; width:1920px; height:1080px; box-sizing:border-box; overflow:hidden; }
+#stage > section:not(.active) { display:none !important; }
+section aside { display:none; }
+/* ---- deck styles ---- */
+section { padding:128px; background:#F6F4EE; color:#0F1B2D; font-family:'Inter', Arial, sans-serif; display:flex; flex-direction:column; }
+section.dark { background:#0F1B2D; color:#F6F4EE; }
+section.sand { background:#ECE7DB; }
+
+.eyebrow { font-family:'Inter', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#0E6B63; margin:0 0 24px 0; }
+section.dark .eyebrow { color:#E0B25A; }
+
+h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; font-weight:700; line-height:1.0; margin:0; }
+h2 { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; line-height:1.08; margin:0 0 56px 0; max-width:1560px; }
+h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight:600; line-height:1.2; margin:0 0 14px 0; }
+
+p { font-size:30px; line-height:1.4; color:#3E4A5C; margin:0; }
+section.dark p { color:#BFC9D6; }
+.lede { font-size:40px; line-height:1.3; }
+.ar { font-family:'IBM Plex Sans Arabic', Tahoma, sans-serif; }
+.source { font-size:24px; color:#5F6A7C; margin-top:auto; }
+section.dark .source { color:#93A1B5; }
+.spacer { flex:1; }
+
+.cards { display:flex; gap:32px; }
+.card { flex:1; background:#ECE7DB; border-radius:20px; padding:40px; }
+section.sand .card { background:#F6F4EE; }
+section.dark .card { background:#1B2A40; }
+.card p { font-size:26px; }
+
+.big { font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; font-weight:700; line-height:1.0; color:#0E6B63; margin:0 0 16px 0; }
+section.dark .big { color:#E0B25A; }
+.mid { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; line-height:1.0; color:#0E6B63; margin:0 0 12px 0; }
+section.dark .mid { color:#E0B25A; }
+.card .mid { font-size:64px; line-height:1.0; }
+table.tbig { font-size:34px; }
+table.tbig td { padding:26px 18px; }
+
+table { border-collapse:collapse; width:100%; font-size:28px; }
+th { text-align:left; font-weight:600; font-size:24px; color:#0E6B63; border-bottom:3px solid #0F1B2D; padding:14px 18px; }
+td { padding:14px 18px; border-bottom:1px solid #D5CFC0; color:#0F1B2D; }
+tr.win td { background:#DCEDE8; font-weight:600; }
+tr.base td { color:#5F6A7C; }
+
+.rise { animation:rise 0.6s ease-out both; }
+.d1 { animation-delay:0.15s; }
+.d2 { animation-delay:0.3s; }
+.d3 { animation-delay:0.45s; }
+.d4 { animation-delay:0.6s; }
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+
+.capband { position:absolute; left:0; bottom:0; width:1664px; background:#16253B; padding:36px 128px; }
+.capband p { font-size:30px; color:#F6F4EE; line-height:1.4; }
+.capband .tr { color:#E0B25A; font-size:26px; }
+
+/* ---- presenter chrome ---- */
+#hud { position:fixed; right:16px; bottom:12px; font:13px/1 Inter, Arial, sans-serif; color:#93A1B5; opacity:.0; transition:opacity .3s; user-select:none; }
+body:hover #hud { opacity:.85; }
+#notes { position:fixed; left:0; right:0; bottom:0; max-height:38vh; overflow:auto; background:rgba(10,18,32,.94); color:#E6ECF3; font:18px/1.5 Inter, Arial, sans-serif; padding:18px 24px 40px; box-sizing:border-box; display:none; border-top:2px solid #E0B25A; }
+#notes.on { display:block; }
+#notes b { color:#E0B25A; }
+#help { position:fixed; left:16px; bottom:12px; font:13px/1.4 Inter, Arial, sans-serif; color:#93A1B5; opacity:0; transition:opacity .3s; }
+body:hover #help { opacity:.85; }
+@media print {
+  @page { size:1920px 1080px; margin:0; }
+  html, body { overflow:visible; height:auto; background:none; }
+  #stage { position:static; transform:none !important; width:auto; height:auto; }
+  #stage > section { position:relative; display:flex !important; page-break-after:always; break-after:page; }
+  #stage > section * { animation:none !important; }
+  #hud, #notes, #help { display:none !important; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow rise">Applied NLP · Final project defense</p>
+<h1 class="rise d1">Full Sight</h1>
+<p class="lede rise d2" style="margin-top:32px; max-width:1300px;">An on-premise meeting assistant for Emirati Arabic and English</p>
+<p class="rise d3" style="margin-top:40px;">Khaled AlMarri · 15 December 2026</p>
+<div class="capband rise d4">
+<p class="ar" dir="rtl" lang="ar">الـ deadline يوم الأحد، فلازم نخلص الـ presentation قبلها.</p>
+<p class="tr">The deadline is Sunday, so we need to finish the presentation before it.</p>
+</div>
+<aside>About 30 seconds. Introduce yourself and the one-line pitch: Full Sight is a meeting assistant that runs entirely on local hardware, for meetings that mix Emirati dialect, MSA and English. The band at the bottom is the kind of sentence it has to handle: Emirati Arabic with English terms in the middle, captioned live and translated.</aside>
+</section>
+
+<section id="problem">
+<p class="eyebrow">The problem</p>
+<h2>Government meetings mix three languages, and their data can’t leave the building</h2>
+<div class="cards">
+<div class="card rise">
+<p class="mid">Trust</p>
+<h3>Data stays on-premise</h3>
+<p>Many UAE entities won’t send meeting recordings or internal documents to online AI services.</p>
+</div>
+<div class="card rise d1">
+<p class="mid">3 in 1</p>
+<h3>Emirati, MSA and English</h3>
+<p>Speakers switch language mid-sentence. Off-the-shelf speech recognition translates the English terms or loops.</p>
+</div>
+<div class="card rise d2">
+<p class="mid">5+</p>
+<h3>Departments asked for it</h3>
+<p>Organisers get approved minutes and action items. Participants follow captions in their own language.</p>
+</div>
+</div>
+<aside>About 60 seconds. This came from my own work: colleagues kept asking for an assistant that writes the minutes and pulls out who agreed to do what. The blocker is trust: entities are not ready to send internal discussions to cloud AI. When I described an on-premise version, more than five departments said they would use it. Language makes it harder: a typical meeting switches between Emirati dialect, MSA and English technical terms, sometimes inside one sentence. Who benefits: the organiser, who gets an approved record with owners and deadlines, and every participant, who gets captions in their own language.</aside>
+</section>
+
+<section id="pipeline" class="sand">
+<p class="eyebrow">The system</p>
+<h2>One local pipeline covers the whole meeting</h2>
+<div class="cards" style="flex:1;">
+<div class="card rise">
+<p class="eyebrow">Before</p>
+<h3>Documents → agenda</h3>
+<p>Word, PDF and PowerPoint text, with Tesseract OCR for scans</p>
+<p style="margin-top:16px;">Multilingual-E5 index, so an Arabic question finds an English passage</p>
+<p style="margin-top:16px;">Gemma 4 26B drafts a bilingual agenda linked to its sources</p>
+</div>
+<div class="card rise d1" style="background:#0F1B2D;">
+<p class="eyebrow" style="color:#E0B25A;">During · core NLP work</p>
+<h3 style="color:#F6F4EE;">Speech → captions</h3>
+<p style="color:#BFC9D6;">Streaming speech recognition commits text only once it is stable</p>
+<p style="margin-top:16px; color:#BFC9D6;">Each line is translated into every participant’s language</p>
+<p style="margin-top:16px; color:#BFC9D6;">Private questions answered only from cited evidence</p>
+</div>
+<div class="card rise d2">
+<p class="eyebrow">After</p>
+<h3>Transcript → approved record</h3>
+<p>MSA and English summaries with decisions and action items</p>
+<p style="margin-top:16px;">Every number checked against the transcript</p>
+<p style="margin-top:16px;">A person approves, then OmniVoice reads it aloud locally</p>
+</div>
+</div>
+<p class="source" style="margin-top:40px;">Runs on one Apple M4 Max laptop: audio, documents and models never leave the machine.</p>
+<aside>About 60 seconds. Walk left to right. Before the meeting: documents are extracted, with OCR for scans, and indexed with multilingual E5 so questions work across languages; Gemma 4 26B drafts a bilingual agenda with sources. During: speech is transcribed in a streaming loop that commits text only when stable, and each line is translated for every participant. Questions are answered only from retrieved evidence, otherwise it says it doesn't know. After: bilingual summary with decisions and actions, numbers checked against the transcript, a human approves, then local text-to-speech. The middle column is highlighted because everything downstream depends on the transcript, and that's where the core NLP work went.</aside>
+</section>
+
+<section id="transcript">
+<p class="eyebrow">Why speech recognition</p>
+<h2>Every output depends on the transcript, so transcript errors spread</h2>
+<table class="rise tbig">
+<tr><th>Speech recognition error</th><th>What it breaks downstream</th></tr>
+<tr><td>An English product name is translated or transliterated</td><td>Search and citations no longer find it</td></tr>
+<tr><td>A number is misheard</td><td>A wrong figure lands in the approved summary</td></tr>
+<tr><td>A name is misheard</td><td>An action item is assigned to the wrong person</td></tr>
+<tr><td>The model loops or stops early</td><td>Captions stall, or an action item is cut off</td></tr>
+</table>
+<p class="source">Base Whisper Large-v3 Turbo keeps only 24.6% of English words in Latin script on the Mixat test set.</p>
+<aside>About 40 seconds. This is why I focused the NLP effort on speech recognition. Every component reads the transcript, so its errors spread: a lost product name breaks search, a wrong number ends up in the summary, a misheard name gives an action to the wrong person. Base Whisper Turbo keeps only about a quarter of English words in Latin script; the rest are translated or transliterated. Objectives: adapt speech recognition to Emirati-English speech, keep test data out of training and model choice, and check that the gain carries through to outputs people use.</aside>
+</section>
+
+<section id="data" class="sand">
+<p class="eyebrow">Data</p>
+<h2>Mixat: Emirati–English podcasts, trained and tested on different shows</h2>
+<div class="cards">
+<div class="card rise">
+<p class="eyebrow">Train · The Direction</p>
+<p class="mid">9.0 h</p>
+<p>3,722 clips from 14 episodes. Two episodes held out as the development set for every model choice.</p>
+</div>
+<div class="card rise d1">
+<p class="eyebrow">Test · Think With Hessa</p>
+<p class="mid">5.9 h</p>
+<p>All 1,584 clips: 768 Emirati-only, 816 code-switched, 2,418 English words, 633 clips with numbers.</p>
+</div>
+<div class="card rise d2">
+<p class="eyebrow">Leakage checks</p>
+<p class="mid">0 / 0 / 0</p>
+<p>Shared episodes, identical audio clips and identical transcripts across the split.</p>
+</div>
+</div>
+<p class="source" style="margin-top:40px;">Human transcripts keep English in Latin script. Limits: podcasts are not meetings, and Mixat publishes no speaker IDs.</p>
+<aside>About 50 seconds. Mixat is, to my knowledge, the only public corpus of natural Emirati speech with English code-switching and verbatim mixed-script transcripts. I kept the official split: training from one podcast, testing on a different podcast with different hosts. I use the whole test set, not a sample. I held out two training episodes as a development set and made every model choice there. A script checks there are no shared episodes, no identical audio and no identical transcripts. Limits: podcasts are not meetings, and there are no speaker IDs, so I can't prove speaker separation beyond the podcast boundary. Before scoring, both sides are lower-cased, punctuation removed and Arabic spelling variants folded.</aside>
+</section>
+
+<section id="method">
+<p class="eyebrow">Method</p>
+<h2>Freeze the encoder, fine-tune only the decoder</h2>
+<div style="display:flex; gap:64px; flex:1;">
+<div style="flex:1; display:flex; flex-direction:column; gap:36px;" class="rise">
+<div>
+<h3>Recipe</h3>
+<p>Whisper Large-v3 Turbo: train 172 M of 809 M parameters, 2 epochs, learning rate 1e-5. Consecutive utterances joined into clips of up to 20 s, like long meetings.</p>
+</div>
+<div>
+<h3>Acceptance rule, fixed before training</h3>
+<p>Cut development WER by at least 25%, and cut short at most 4% of transcripts, because a dropped sentence end can drop an action item.</p>
+</div>
+<div>
+<h3>Then Cohere Transcribe Arabic, same recipe</h3>
+<p>Its base was already far ahead, so it gained only 13%. After seeing its test score I revised the rule: lowest development WER among models that truncate at most 4%.</p>
+</div>
+</div>
+<div style="flex:1;" class="rise d1">
+<table>
+<tr><th>Development set</th><th>WER</th><th>Truncated</th></tr>
+<tr class="base"><td>Turbo</td><td>72.0%</td><td>2.7%</td></tr>
+<tr><td>Turbo + Mixat</td><td>46.6%</td><td>3.3%</td></tr>
+<tr class="base"><td>Cohere Arabic</td><td>43.9%</td><td>4.0%</td></tr>
+<tr class="win"><td>Cohere + Mixat · selected</td><td>38.2%</td><td>0.0%</td></tr>
+</table>
+<p class="source" style="margin-top:28px;">150 development clips, The Direction episodes 6 and 7. Variants with lower WER but more truncation were rejected.</p>
+</div>
+</div>
+<aside>About 70 seconds. With under nine hours of audio I froze the acoustic encoder and trained only the decoder, so the model keeps its acoustic knowledge while learning Emirati vocabulary and English spellings. Joined clips of up to 20 seconds match long-form meetings. Before training I fixed an acceptance rule on the dev set: at least 25% relative WER improvement and at most 4% truncated transcripts. The joined-clip Turbo passed; single-clip and LoRA variants had lower WER but truncated more, so they were rejected. Be upfront here: I then trained Cohere Transcribe Arabic with the same recipe. It only gained 13% because its base was already ahead, so after seeing its test score I changed the rule to lowest dev WER among models with at most 4% truncation. Cohere wins on dev too, 38.2 vs 46.6, so the choice holds on both.</aside>
+</section>
+
+<section id="results" class="sand">
+<p class="eyebrow">Results · full Mixat test set</p>
+<h2>Decoder fine-tuning cut word errors by over a quarter for both models</h2>
+<table class="rise">
+<tr><th>System</th><th>WER</th><th>WER code-switched</th><th>English kept</th><th>Looping clips</th></tr>
+<tr class="base"><td>Whisper Small</td><td>66.3%</td><td>77.1%</td><td>10.4%</td><td>56</td></tr>
+<tr><td>Whisper Small + Mixat</td><td>27.6%</td><td>29.2%</td><td>72.4%</td><td>1</td></tr>
+<tr class="base"><td>Whisper Large-v3 Turbo</td><td>27.9%</td><td>33.5%</td><td>24.6%</td><td>7</td></tr>
+<tr><td>Turbo + Mixat</td><td>20.2%</td><td>22.5%</td><td>73.5%</td><td>2</td></tr>
+<tr class="base"><td>Cohere Transcribe Arabic</td><td>21.6%</td><td>24.9%</td><td>42.1%</td><td>2</td></tr>
+<tr class="win"><td>Cohere + Mixat · default</td><td>15.3%</td><td>17.3%</td><td>68.7%</td><td>1</td></tr>
+</table>
+<p class="source">1,584 clips. Turbo −7.7 WER points (95% CI 4.8 to 10.1); Cohere −6.4 (5.5 to 7.1). Episode bootstrap.</p>
+<aside>About 70 seconds. This is the main result. Turbo went from 27.9 to 20.2 percent WER, minus 7.7 points with a confidence interval of 4.8 to 10.1 from an episode-level bootstrap, and the biggest gains were on code-switched speech. English terms kept in Latin script went from a quarter to almost three quarters. Cohere Transcribe Arabic started level with adapted Turbo; the same fine-tune took it to 15.3, five points below adapted Turbo, so it is the default. Trade-off: Turbo keeps slightly more English terms and has word timings that Cohere lacks. Whisper Small mostly improved by no longer looping: 56 looping clips down to 1.</aside>
+</section>
+
+<section id="downstream">
+<p class="eyebrow">Does it matter downstream?</p>
+<h2>Better transcripts give translations closer to the human reference</h2>
+<div style="display:flex; flex-direction:column; gap:20px;" class="rise">
+<div style="display:flex; align-items:center; gap:24px;"><p style="width:420px; font-size:26px;">Whisper Small</p><div style="width:646px; height:52px; background:#C9CFD6; border-radius:6px;"></div><p style="font-size:26px; color:#0F1B2D;">51.7</p></div>
+<div style="display:flex; align-items:center; gap:24px;"><p style="width:420px; font-size:26px;">Whisper Small + Mixat</p><div style="width:786px; height:52px; background:#8FB8B2; border-radius:6px;"></div><p style="font-size:26px; color:#0F1B2D;">62.9</p></div>
+<div style="display:flex; align-items:center; gap:24px;"><p style="width:420px; font-size:26px;">Whisper Large-v3 Turbo</p><div style="width:820px; height:52px; background:#C9CFD6; border-radius:6px;"></div><p style="font-size:26px; color:#0F1B2D;">65.6</p></div>
+<div style="display:flex; align-items:center; gap:24px;"><p style="width:420px; font-size:26px;">Turbo + Mixat</p><div style="width:869px; height:52px; background:#8FB8B2; border-radius:6px;"></div><p style="font-size:26px; color:#0F1B2D;">69.5 (+3.9)</p></div>
+<div style="display:flex; align-items:center; gap:24px;"><p style="width:420px; font-size:26px;">Cohere Transcribe Arabic</p><div style="width:878px; height:52px; background:#C9CFD6; border-radius:6px;"></div><p style="font-size:26px; color:#0F1B2D;">70.2</p></div>
+<div style="display:flex; align-items:center; gap:24px;"><p style="width:420px; font-size:26px; font-weight:600; color:#0F1B2D;">Cohere + Mixat · default</p><div style="width:911px; height:52px; background:#0E6B63; border-radius:6px;"></div><p style="font-size:26px; font-weight:600; color:#0F1B2D;">72.9 (+7.4)</p></div>
+</div>
+<p class="source">chrF of each system’s output translated by Gemma 4 26B, against the translation of the human transcript. Gains vs base Turbo; 95% CIs +2.7 to +4.9 and +6.4 to +8.4. Grey: base models; teal: fine-tuned.</p>
+<aside>About 45 seconds. WER alone doesn't show whether users benefit, and my three recorded meetings don't have verified references yet, so I measured downstream impact through translation, which reaches every participant's captions. I translate each system's output with Full Sight's own caption translation and compare it, using chrF, with the translation of the human transcript. Against base Turbo, adapted Turbo gains 3.9 points and adapted Cohere 7.4, both with confidence intervals well above zero.</aside>
+</section>
+
+<section id="errors" class="sand">
+<p class="eyebrow">Error analysis</p>
+<h2>Loops are gone; what remains is mostly dialect spelling</h2>
+<div class="cards">
+<div class="card rise">
+<p class="mid">112 → 1</p>
+<h3>Errors on one 18-word clip</h3>
+<p>Base Turbo looped on this code-switched clip. The adapted model keeps “regulate your nervous system” exactly.</p>
+</div>
+<div class="card rise d1">
+<p class="mid">11.5%</p>
+<h3>Substitutions, of 15.3% WER</h3>
+<p>Mostly dialect words spelled differently from the reference, such as <span class="ar" lang="ar">يالسة</span> and <span class="ar" lang="ar">يستسوي</span>. Deletions 2.5%, insertions 1.3%.</p>
+</div>
+<div class="card rise d2">
+<p class="mid">20.2 → 17.0</p>
+<h3>English still fine (AMI WER)</h3>
+<p>The adapted Large-v3 decoder stays close to or better than the original on AMI, EdAcc and LibriSpeech.</p>
+</div>
+</div>
+<p class="source" style="margin-top:40px;">Examples chosen by a fixed rule: largest change first. Remaining failures include a few clips that stop early or loop, the cases the acceptance rule screens for.</p>
+<aside>About 45 seconds. I picked examples by a fixed rule, largest change first, to avoid cherry-picking. Turbo's biggest wins are clips where the base model looped: one code-switched clip went from 112 errors in 18 words to one. Most remaining errors are substitutions, often dialect words with more than one accepted spelling. And adaptation didn't hurt English: on AMI, EdAcc and LibriSpeech the adapted Large-v3 decoder stays close to or better than the original; LibriSpeech moves 1.7 to 2.0, which is within noise at that level.</aside>
+</section>
+
+<section id="components">
+<p class="eyebrow">Other components</p>
+<h2>Gemma 4 26B replaced Qwen3-4B after a development screen</h2>
+<div style="display:flex; gap:56px;">
+<div style="flex:1.4;" class="rise">
+<table>
+<tr><th>Development set</th><th>Qwen3-4B</th><th>Gemma 4 26B</th></tr>
+<tr><td>Translation chrF, EN / MSA</td><td>65.0 / 60.6</td><td><b>74.3 / 71.0</b></td></tr>
+<tr><td>Action owners right</td><td>83%</td><td><b>100%</b></td></tr>
+<tr><td>Actions found</td><td><b>97%</b></td><td>82%</td></tr>
+<tr><td>Agenda items valid</td><td>80%</td><td><b>100%</b></td></tr>
+<tr><td>Peak memory</td><td><b>3.4 GB</b></td><td>15.5 GB</td></tr>
+</table>
+<p class="source" style="margin-top:24px;">Bold marks the better model per row. Small developer-written set; both answer document questions 100% correctly and decline correctly.</p>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:32px;" class="rise d1">
+<div class="card">
+<h3>OCR on scans</h3>
+<p>Word F1 of 94% for English pages and 72% for Arabic pages (Tesseract, clean scans).</p>
+</div>
+<div class="card">
+<h3>Spoken summary</h3>
+<p>OmniVoice audio transcribed back: 7–10% WER, mostly numbers read as words.</p>
+</div>
+</div>
+</div>
+<aside>About 45 seconds. The language model drafts the agenda, translates captions and writes the summary. On small development sets Gemma 4 26B translated about ten chrF points better than Qwen3-4B, named every owner and drafted only valid agenda items, but found fewer actions: 82 versus 97 percent. At 15.5 GB it still fits on the Mac beside the speech model, and Qwen stays as a lighter option. OCR is strong for English, weaker for Arabic. Spoken summaries round-trip at 7 to 10 percent WER, mostly numbers transcribed back as words, so the true synthesis error is lower. Running these screens also exposed two bugs, a citation parser and a timestamp misread by the number checker, both fixed.</aside>
+</section>
+
+<section id="demo" class="dark" data-transition="fade">
+<p class="eyebrow">Live demo · about 2 minutes</p>
+<h2>One meeting, end to end, on this laptop</h2>
+<div class="cards" style="margin-top:16px;">
+<div class="card rise">
+<p class="mid">1</p>
+<h3 style="color:#F6F4EE;">Agenda</h3>
+<p>Upload the meeting documents; approve the bilingual agenda with its sources.</p>
+</div>
+<div class="card rise d1">
+<p class="mid">2</p>
+<h3 style="color:#F6F4EE;">Captions</h3>
+<p>Speak a code-switched sentence; captions appear in Arabic and English.</p>
+</div>
+<div class="card rise d2">
+<p class="mid">3</p>
+<h3 style="color:#F6F4EE;">Question</h3>
+<p>Ask the agent privately; the answer cites the document passage.</p>
+</div>
+<div class="card rise d3">
+<p class="mid">4</p>
+<h3 style="color:#F6F4EE;">Summary</h3>
+<p>End the meeting; review, approve, and export the PDF and MP3.</p>
+</div>
+</div>
+<aside>Keep this under two minutes so the whole talk stays inside ten. Have the app already running with documents uploaded and the agenda drafted, so step 1 is just showing it. For step 2, say the cover-slide sentence: the deadline is Sunday, so we need to finish the presentation before it, in Emirati Arabic with the English words. Step 3: ask one question whose answer is in the documents. Step 4: end the meeting and show the approval gate before export. Have a screen recording ready in case the live demo fails.</aside>
+</section>
+
+<section id="close">
+<p class="eyebrow">Conclusion</p>
+<h2>A complete meeting assistant can run on one local machine</h2>
+<div class="cards">
+<div class="card rise">
+<h3>What it shows</h3>
+<p>Fine-tuning only the decoder on 9 hours of Emirati–English speech cut word errors by over a quarter and improved translation. Cohere + Mixat, at 15.3% WER, is the default.</p>
+</div>
+<div class="card rise d1">
+<h3>What it can’t show yet</h3>
+<p>Podcasts are not meetings. Summaries, action items, diarization and caption latency still need real meetings and annotators.</p>
+</div>
+<div class="card rise d2">
+<h3>Next</h3>
+<p>Score summaries and action items on real meetings, then add legal, financial and operational review agents on the same local models.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div style="display:flex; justify-content:space-between; align-items:flex-end;">
+<p style="font-size:24px;">github.com/khaledalmarri/FullSight<br>huggingface.co/KhaledAlMarri</p>
+<p class="mid" style="margin:0;">Questions?</p>
+</div>
+<aside>About 40 seconds. Three takeaways: it runs end to end on one machine; a small decoder-only fine-tune gave over a quarter fewer word errors for both models and better translations; fine-tuned Cohere is the default. Be honest about limits: the evaluation is on podcasts, and summaries, action items, diarization and latency need real meetings with annotators, which is the next study. After that, review agents that read the same transcript and documents and cite their evidence. Then open for questions. Likely questions: why the selection rule changed after seeing Cohere's test score (answer: it also wins on dev, 38.2 vs 46.6, and the held-out copy scores 15.7); why not LoRA (it truncated more); why Cohere over Turbo given Turbo's word timings.</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="hud"></div>
+<div id="help">← → / Space: move · N: speaker notes · F: full screen · Home/End</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('#stage > section'));
+  var stage=document.getElementById('stage'), hud=document.getElementById('hud'), notes=document.getElementById('notes');
+  var i=0;
+  function fit(){
+    var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  function show(n){
+    i=Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(s,k){ s.classList.toggle('active', k===i); });
+    hud.textContent=(i+1)+' / '+slides.length;
+    var a=slides[i].querySelector('aside');
+    notes.innerHTML='<b>Slide '+(i+1)+' notes</b><br>'+(a?a.innerHTML:'(no notes)');
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+  }
+  document.addEventListener('keydown', function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){ e.preventDefault(); show(i+1); }
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); show(i-1); }
+    else if(k==='Home'){ show(0); }
+    else if(k==='End'){ show(slides.length-1); }
+    else if(k==='n'||k==='N'){ notes.classList.toggle('on'); }
+    else if(k==='f'||k==='F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.closest('#notes')) return;
+    show(e.clientX < window.innerWidth/3 ? i-1 : i+1);
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function(){ var n=parseInt(location.hash.slice(1),10); if(!isNaN(n)&&n-1!==i) show(n-1); });
+  fit();
+  var h=parseInt(location.hash.slice(1),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
