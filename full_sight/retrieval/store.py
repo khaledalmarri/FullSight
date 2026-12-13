@@ -23,6 +23,7 @@ from ..device import torch_device
 from ..model_cache import local_model_path
 from ..types import Passage, RetrievedPassage
 from .chunking import chunk_units
+from ..utils import detect_language
 from .keyword import KeywordIndex
 
 RRF_K = 60
@@ -54,6 +55,8 @@ class PassageStore:
         self._by_id: dict[str, Passage] = {}
         self._keywords: KeywordIndex | None = None
         """Built lazily on the first hybrid search, rebuilt after any change."""
+        self._groups: np.ndarray | None = None
+        """Language group code per passage, for centring; rebuilt after any change."""
         self._lock = threading.RLock()
 
     # -- e5 requires these prefixes; omitting them measurably degrades recall --
@@ -95,6 +98,7 @@ class PassageStore:
             for c in new:
                 self._by_id[c.id] = c
             self._keywords = None
+            self._groups = None
             return len(new)
 
     def add_transcript_segment(self, segment) -> int:  # noqa: ANN001
@@ -119,6 +123,7 @@ class PassageStore:
         hybrid: bool | None = None,
     ) -> list[RetrievedPassage]:
         top_k = top_k or settings.retrieval_top_k
+        centre = settings.retrieval_language_centering
         min_score = settings.retrieval_min_score if min_score is None else min_score
         hybrid = settings.retrieval_hybrid if hybrid is None else hybrid
 
@@ -129,16 +134,23 @@ class PassageStore:
             if hybrid and self._keywords is None:
                 self._keywords = KeywordIndex([p.text for p in passages])
             keywords = self._keywords
+            if centre and self._groups is None:
+                self._groups = self._language_groups(passages)
+            groups = self._groups
 
         qv = self._encode([self._query_text(query)])[0]
         scores = matrix @ qv
+        rank_by = (
+            self._centre(scores, groups)
+            if centre and groups is not None and len(groups) == len(passages)
+            else scores
+        )
 
         if hybrid and keywords is not None and keywords.size == len(passages):
-            return self._fuse(query, scores, passages, keywords, top_k, min_score, kinds)
+            return self._fuse(query, scores, rank_by, passages, keywords, top_k, min_score, kinds)
 
-        idx = np.argsort(-scores)
         out: list[RetrievedPassage] = []
-        for i in idx:
+        for i in np.argsort(-rank_by, kind="stable"):
             if len(out) >= top_k:
                 break
             p = passages[i]
@@ -146,14 +158,43 @@ class PassageStore:
                 continue
             s = float(scores[i])
             if s < min_score:
-                break
+                # Admission is by raw cosine; the ranking order is not.
+                continue
             out.append(RetrievedPassage(passage=p, score=s))
+        return out
+
+    @staticmethod
+    def _language_groups(passages: list[Passage]) -> np.ndarray:
+        """0 = Arabic, 1 = English, 2 = code-switched (mixed), by script."""
+        codes = {"ar": 0, "en": 1, "mixed": 2}
+        out = np.empty(len(passages), dtype=np.int8)
+        for i, p in enumerate(passages):
+            lang = p.language if p.language in codes else detect_language(p.text)
+            out[i] = codes.get(lang, 1)
+        return out
+
+    @staticmethod
+    def _centre(scores: np.ndarray, groups: np.ndarray) -> np.ndarray:
+        """Subtract each language group's mean score from its passages.
+
+        The encoder adds a same-language bonus that is larger than the gap
+        between a relevant and an irrelevant passage, so an Arabic question
+        ranks every Arabic passage above the English one that answers it.
+        Centring compares each passage with its own language's baseline
+        instead. With one language present it changes nothing (a constant
+        shift keeps the order).
+        """
+        out = scores.copy()
+        for g in np.unique(groups):
+            mask = groups == g
+            out[mask] -= scores[mask].mean()
         return out
 
     @staticmethod
     def _fuse(
         query: str,
         scores: np.ndarray,
+        rank_by: np.ndarray,
         passages: list[Passage],
         keywords: KeywordIndex,
         top_k: int,
@@ -170,7 +211,7 @@ class PassageStore:
         retrieves nothing. The reported score stays the cosine similarity.
         """
         allowed = [i for i, p in enumerate(passages) if not kinds or p.kind in kinds]
-        dense = [i for i in sorted(allowed, key=lambda i: -scores[i]) if scores[i] >= min_score]
+        dense = [i for i in sorted(allowed, key=lambda i: -rank_by[i]) if scores[i] >= min_score]
         bm25 = keywords.scores(query)
         lexical = [
             i for i in sorted(allowed, key=lambda i: -bm25[i])
@@ -239,6 +280,7 @@ class PassageStore:
         store._matrix = matrix.astype(np.float32)
         store._by_id = {p.id: p for p in passages}
         store._keywords = None
+        store._groups = None
         return store
 
     def clear(self) -> None:
@@ -247,3 +289,4 @@ class PassageStore:
             self._by_id.clear()
             self._matrix = None
             self._keywords = None
+            self._groups = None

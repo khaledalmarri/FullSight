@@ -151,6 +151,11 @@ class Settings(BaseSettings):
     retrieval_keyword_coverage: float = 0.6
     """Share of the query's IDF weight a passage must match to be admitted on
     keywords alone. Guards the "not in the sources" decline."""
+    retrieval_language_centering: bool = True
+    """Rank passages by cosine minus their language group's mean score.
+    multilingual-e5-small scores same-language passages ~0.03-0.05 higher, which
+    pushed the answer to an Arabic question out of the top k when it sat in an
+    English document (and the reverse). Admission still uses the raw score."""
 
     # ---------------- OCR ----------------
     ocr_enabled: bool = True
