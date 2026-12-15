@@ -27,6 +27,7 @@ import asyncio
 import logging
 import shutil
 import subprocess
+import threading
 from pathlib import Path
 
 from ..config import settings
@@ -42,6 +43,12 @@ class TTSError(RuntimeError):
 
 # macOS ships Arabic voices under these names; the first present one is used.
 _SAY_VOICES = {"ar": ("Majed", "Maged", "Tarik"), "en": ("Samantha", "Alex", "Daniel")}
+
+
+_GPU_LOCK = threading.Lock()
+"""One local synthesis at a time. Two threads encoding to the Metal device at
+once abort the whole process ("A command encoder is already encoding to this
+command buffer"), taking the server down with it."""
 
 
 def synthesise(
@@ -73,7 +80,7 @@ def synthesise(
     import tempfile
     if not shutil.which("ffmpeg"):
         raise TTSError("ffmpeg is required to export local speech as MP3")
-    with tempfile.TemporaryDirectory(prefix="fullsight-tts-") as temp:
+    with _GPU_LOCK, tempfile.TemporaryDirectory(prefix="fullsight-tts-") as temp:
         if backend == "chatterbox":
             source = _synth_chatterbox(text, language, Path(temp) / "speech.wav")
         elif backend == "omnivoice":
@@ -145,6 +152,14 @@ def _synth_say(text: str, language: str, out_path: Path) -> Path:
 _CHUNK_CHARS = 250
 """Chatterbox degrades (skips or loops) on long inputs; summaries are read in
 sentence-sized pieces and joined."""
+
+
+_OMNIVOICE_LANG = {"en": "en"}
+"""Language hint per summary language. Arabic gets none: OmniVoice's Standard
+Arabic hint ("arb") took about 20x longer to synthesise on MPS (27 min vs 75 s)."""
+
+_OMNIVOICE_CHUNK_CHARS = 420
+"""About 25-30 s of speech: below OmniVoice's own 30 s split threshold."""
 
 
 def _speech_chunks(text: str, limit: int = _CHUNK_CHARS) -> list[str]:
@@ -286,9 +301,13 @@ def _synth_omnivoice(text: str, language: str, out_path: Path) -> Path:
         prompt = model.create_voice_clone_prompt(ref_audio=reference, ref_text=ref_text)
         gap = np.zeros(int(0.25 * sr), dtype=np.float32)
         parts: list[np.ndarray] = []
-        for chunk in _speech_chunks(text):
+        # Long chunks: OmniVoice keeps intonation across up to ~30 s of speech
+        # and splits longer text itself. Sentence-sized pieces restarted the
+        # prosody every sentence and sounded robotic. Naming the language
+        # improves pronunciation (OmniVoice docs).
+        for chunk in _speech_chunks(text, limit=_OMNIVOICE_CHUNK_CHARS):
             torch.manual_seed(settings.tts_seed)
-            audio = model.generate(text=chunk, voice_clone_prompt=prompt)
+            audio = model.generate(text=chunk, voice_clone_prompt=prompt, language=_OMNIVOICE_LANG.get(language))
             parts += [np.asarray(audio[0], dtype=np.float32), gap]
         if not parts:
             raise TTSError("nothing to synthesise")
@@ -299,49 +318,87 @@ def _synth_omnivoice(text: str, language: str, out_path: Path) -> Path:
     return out_path
 
 
-def summary_to_speech_text(summary: MeetingSummary, language: str) -> str:
-    """Flatten a summary into prose worth listening to.
+_ORDINALS = {
+    "en": ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth"],
+    "ar": ["أولاً", "ثانياً", "ثالثاً", "رابعاً", "خامساً", "سادساً", "سابعاً", "ثامناً", "تاسعاً", "عاشراً"],
+}
 
-    Spoken output needs headings and full sentences, not the bullet lists the UI
-    shows; an unowned action is read as such rather than silently dropped.
+
+def _ordinal(i: int, ar: bool) -> str:
+    words = _ORDINALS["ar" if ar else "en"]
+    return words[i] if i < len(words) else ("وبعد ذلك" if ar else "Next")
+
+
+def _sentence(text: str) -> str:
+    text = text.strip()
+    return text if text.endswith((".", "؟", "!", "?")) else f"{text.rstrip('.،,;:')}."
+
+
+def summary_to_speech_text(summary: MeetingSummary, language: str) -> str:
+    """Turn an approved summary into something a person would say aloud.
+
+    Read as connected sentences, one paragraph per section: a numbered list
+    ("Topics discussed: 1. Budget. 2. Timeline.") sounds mechanical however good
+    the voice. The overview paragraph is read when there is one; otherwise the
+    topics are joined into one sentence. An unowned action is read as such
+    rather than silently dropped, and each language reads its own deadline.
     """
     ar = language == "ar"
     topics = summary.topics_ar if ar else summary.topics_en
-    decisions = summary.decisions_ar if ar else summary.decisions_en
+    decisions = [d for d in (summary.decisions_ar if ar else summary.decisions_en) if d.strip()]
+    overview = (summary.overview_ar if ar else summary.overview_en).strip()
 
-    L = {
-        "intro": "ملخص الاجتماع." if ar else "Meeting summary.",
-        "topics": "الموضوعات التي نوقشت:" if ar else "Topics discussed:",
-        "decisions": "القرارات:" if ar else "Decisions:",
-        "actions": "بنود العمل:" if ar else "Action items:",
-        "no_decisions": "لم تُتخذ قرارات صريحة." if ar else "No explicit decisions were recorded.",
-        "no_actions": "لم تُسجَّل بنود عمل." if ar else "No action items were recorded.",
-        "owner": "المسؤول:" if ar else "Owner:",
-        "no_owner": "بدون مسؤول محدد." if ar else "No owner was named.",
-        "due": "الموعد:" if ar else "Due:",
-        "end": "نهاية الملخص." if ar else "End of summary.",
-    }
+    paragraphs: list[str] = ["ملخص الاجتماع." if ar else "Meeting summary."]
 
-    parts: list[str] = [L["intro"]]
+    if overview:
+        paragraphs.append(_sentence(overview))
+    elif topics:
+        joined = "، و".join([", ".join(topics[:-1]), topics[-1]]) if ar and len(topics) > 1 else (
+            ", and ".join([", ".join(topics[:-1]), topics[-1]]) if len(topics) > 1 else topics[0])
+        paragraphs.append(_sentence(("ناقش الاجتماع: " if ar else "The meeting covered ") + joined))
 
-    if topics:
-        parts.append(L["topics"])
-        parts += [f"{i}. {t}" for i, t in enumerate(topics, 1)]
-
-    parts.append(L["decisions"] if decisions else L["no_decisions"])
-    parts += [f"{i}. {d}" for i, d in enumerate(decisions, 1)]
+    if not decisions:
+        paragraphs.append("لم تُتخذ قرارات صريحة." if ar else "No explicit decisions were recorded.")
+    elif len(decisions) == 1:
+        paragraphs.append(_sentence(("تقرّر ما يلي: " if ar else "One decision was made: ") + decisions[0]))
+    else:
+        intro = "تقرّر ما يلي." if ar else f"The meeting made {len(decisions)} decisions."
+        paragraphs.append(" ".join([intro] + [_sentence(f"{_ordinal(i, ar)}، {d}" if ar else f"{_ordinal(i, ar)}, {d}")
+                                              for i, d in enumerate(decisions)]))
 
     if summary.actions:
-        parts.append(L["actions"])
-        for i, a in enumerate(summary.actions, 1):
-            desc = a.description_ar if ar else a.description_en
-            line = f"{i}. {desc}"
-            line += f" {L['owner']} {a.owner}." if a.owner else f" {L['no_owner']}"
-            line += f" {L['due']} {a.due or ('غير محدد' if ar else 'Not specified')}."
-            parts.append(line)
+        n = len(summary.actions)
+        intro = ("بنود العمل." if ar else
+                 ("There is one action item." if n == 1 else f"There are {n} action items."))
+        lines = [intro]
+        for i, a in enumerate(summary.actions):
+            desc = (a.description_ar if ar else a.description_en).strip().rstrip(".")
+            due = (a.due_ar if ar else a.due_en) or a.due
+            if ar:
+                line = f"{_ordinal(i, ar)}، {desc}" if n > 1 else desc
+                line += f"، والمسؤول عنه {a.owner}" if a.owner else "، ولم يُحدَّد مسؤول بعد"
+                line += f"، بحلول {due}" if due else ""
+            else:
+                line = f"{_ordinal(i, ar)}, {desc}" if n > 1 else desc
+                line += f", assigned to {a.owner}" if a.owner else ""
+                line += f", by {due}" if due else ""
+                line += "" if a.owner else ". No owner has been named yet"
+            lines.append(_sentence(line))
+        paragraphs.append(" ".join(lines))
     else:
-        parts.append(L["no_actions"])
+        paragraphs.append("لم تُسجَّل بنود عمل." if ar else "No action items were recorded.")
 
-    parts.append(L["end"])
-    return "\n".join(p.rstrip(".") + "." if not p.endswith((".", "؟", "!", ":")) else p
-                     for p in parts)
+    paragraphs.append("انتهى الملخص." if ar else "That is the end of the summary.")
+    text = "\n".join(paragraphs)
+    if ar:
+        from .numbers_ar import spell_numbers_ar
+
+        text = spell_numbers_ar(text)
+    else:
+        # "AED" is otherwise spelled out letter by letter.
+        import re
+
+        amount = r"(\d(?:[\d,]*\d)?(?:\.\d+)?)"
+        text = re.sub(rf"\bAED\s*{amount}", r"\1 dirhams", text)
+        text = re.sub(rf"{amount}\s*AED\b", r"\1 dirhams", text)
+    return text

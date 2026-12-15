@@ -91,7 +91,7 @@ class TestSummarySpeechText:
         out = summary_to_speech_text(self._summary(), "en")
         assert "Meeting summary" in out
         assert "Prepare the document" in out
-        assert "Owner: Fatima" in out
+        assert "assigned to Fatima" in out
 
     def test_arabic_prose_uses_arabic_headings(self):
         out = summary_to_speech_text(self._summary(), "ar")
@@ -102,7 +102,7 @@ class TestSummarySpeechText:
         s = MeetingSummary(actions=[ActionItem("مهمة", "A task", owner=None)])
         out = summary_to_speech_text(s, "en")
         assert "A task" in out
-        assert "No owner was named" in out
+        assert "No owner has been named" in out
 
     def test_empty_summary_says_nothing_was_recorded(self):
         out = summary_to_speech_text(MeetingSummary(), "en")
@@ -182,3 +182,54 @@ class TestDiarizerDegradation:
         session = MeetingSession(title="t")
         session._recording_path = None      # nothing recorded
         assert session.diarize() == 0
+
+
+def test_second_audio_request_is_refused_while_one_runs():
+    """A repeated click must not start a parallel synthesis: concurrent Metal
+    use aborts the whole server."""
+    import pytest
+
+    from full_sight.session.meeting import MeetingSession
+    from full_sight.types import MeetingSummary
+
+    session = MeetingSession(title="t")
+    session.summary = MeetingSummary(topics_en=["Budget"], approved=True)
+    session._audio_lock.acquire()  # first request still running
+    try:
+        with pytest.raises(RuntimeError, match="already being generated"):
+            session.synthesise_summary()
+    finally:
+        session._audio_lock.release()
+
+
+def test_local_synthesis_is_serialised():
+    from full_sight.tts import synth
+
+    assert synth._GPU_LOCK.acquire(blocking=False)
+    synth._GPU_LOCK.release()
+
+
+def test_speech_reads_overview_and_per_language_deadlines():
+    s = MeetingSummary(
+        overview_en="The committee reviewed the pilot.", overview_ar="راجعت اللجنة التجربة.",
+        topics_en=["Budget"], topics_ar=["الميزانية"],
+        decisions_en=["Approve the budget of 96,500 AED"], decisions_ar=["اعتماد الميزانية البالغة 96,500 درهم"],
+        actions=[ActionItem("تأكيد الاعتماد", "Confirm the sign-off", owner="Mariam",
+                            due="20 ديسمبر", due_en="20 December", due_ar="20 ديسمبر")],
+    )
+    en = summary_to_speech_text(s, "en")
+    assert "The committee reviewed the pilot." in en and "1. Budget" not in en
+    assert "by 20 December" in en and "ديسمبر" not in en
+    assert "96,500 dirhams" in en
+    ar = summary_to_speech_text(s, "ar")
+    assert "ستة وتسعون ألفًا وخمسمائة" in ar and "96,500" not in ar
+
+
+def test_arabic_amounts_are_spelled_out():
+    from full_sight.tts.numbers_ar import number_to_arabic_words, spell_numbers_ar
+
+    assert number_to_arabic_words(96500) == "ستة وتسعون ألفًا وخمسمائة"
+    assert number_to_arabic_words(3000) == "ثلاثة آلاف"
+    assert number_to_arabic_words(2000) == "ألفان"
+    assert spell_numbers_ar("بحلول 20 ديسمبر 2026") == "بحلول 20 ديسمبر 2026"  # dates stay digits
+    assert spell_numbers_ar("نسبة 18%") == "نسبة 18 بالمئة"

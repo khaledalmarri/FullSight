@@ -95,12 +95,14 @@ export function Summary({
   meeting,
   host,
   run,
+  busy = "",
   language,
   jumpTo,
 }: {
   meeting: MeetingDetail;
   host: boolean;
   run: Run;
+  busy?: string;
   language: string;
   jumpTo: (timestamp: string) => void;
 }) {
@@ -155,6 +157,16 @@ export function Summary({
                   <h3 className="font-medium">
                     {l === "ar" ? "العربية" : "English"}
                   </h3>
+                  <Field label={t("Summary paragraph", "فقرة الملخص")}>
+                    <textarea
+                      rows={4}
+                      className={inputClass}
+                      value={draft[`overview_${l}`] ?? ""}
+                      onChange={(e) =>
+                        setDraft({ ...draft, [`overview_${l}`]: e.target.value })
+                      }
+                    />
+                  </Field>
                   {(["topics", "decisions"] as const).map((k) => (
                     <Field
                       key={k}
@@ -183,6 +195,24 @@ export function Summary({
                       />
                     </Field>
                   ))}
+                  <Field
+                    label={t(
+                      "Detail for each discussion point (one per line, same order)",
+                      "تفاصيل كل نقطة نقاش (سطر لكل نقطة، بالترتيب نفسه)",
+                    )}
+                  >
+                    <textarea
+                      rows={6}
+                      className={inputClass}
+                      value={(draft[`topic_details_${l}`] ?? []).join("\n")}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          [`topic_details_${l}`]: e.target.value.split("\n"),
+                        })
+                      }
+                    />
+                  </Field>
                 </div>
               ))}
               <div className="md:col-span-2">
@@ -196,7 +226,8 @@ export function Summary({
                         "description_en",
                         "description_ar",
                         "owner",
-                        "due",
+                        "due_en",
+                        "due_ar",
                       ] as const
                     ).map((k) => (
                       <Field
@@ -206,14 +237,19 @@ export function Summary({
                             description_en: "English action",
                             description_ar: "الإجراء بالعربية",
                             owner: t("Owner", "المسؤول"),
-                            due: t("Deadline", "الموعد"),
+                            due_en: t("Deadline (English)", "الموعد بالإنجليزية"),
+                            due_ar: t("Deadline (Arabic)", "الموعد بالعربية"),
                           }[k]
                         }
                       >
                         <input
                           dir="auto"
                           className={inputClass}
-                          value={a[k] ?? ""}
+                          value={
+                            (k === "due_en" || k === "due_ar"
+                              ? (a[k] ?? a.due)
+                              : a[k]) ?? ""
+                          }
                           placeholder={t("Not specified", "غير محدد")}
                           onChange={(e) =>
                             setDraft({
@@ -253,6 +289,8 @@ export function Summary({
                           description_ar: "",
                           owner: null,
                           due: null,
+                          due_en: null,
+                          due_ar: null,
                           citations: [],
                         },
                       ],
@@ -276,13 +314,26 @@ export function Summary({
             </div>
           ) : (
             <>
+              {summary[`overview_${lang}`] && (
+                <>
+                  <h3 className="font-medium">{t("Summary", "الملخص")}</h3>
+                  <p dir="auto" className="mb-3 text-sm leading-relaxed">
+                    {summary[`overview_${lang}`]}
+                  </p>
+                </>
+              )}
               <h3 className="font-medium">
                 {t("Discussion points", "نقاط النقاش")}
               </h3>
               <ul className="mb-3 list-disc ps-5 text-sm">
                 {summary[`topics_${lang}`].map((v, i) => (
-                  <li key={i} dir="auto">
-                    {v}
+                  <li key={i} dir="auto" className="mb-1">
+                    <span className="font-medium">{v}</span>
+                    {summary[`topic_details_${lang}`]?.[i] && (
+                      <p className="text-muted">
+                        {summary[`topic_details_${lang}`]?.[i]}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -323,7 +374,7 @@ export function Summary({
                     {t("Owner", "المسؤول")}:{" "}
                     {a.owner || t("Not specified", "غير محدد")} ·{" "}
                     {t("Deadline", "الموعد")}:{" "}
-                    {a.due || t("Not specified", "غير محدد")}
+                    {a[`due_${lang}`] || a.due || t("Not specified", "غير محدد")}
                   </p>
                   <Flags flags={flags} item="action" index={i} lang={lang} />
                   </div>
@@ -337,7 +388,7 @@ export function Summary({
                       summary.actions
                         .map(
                           (a) =>
-                            `${a[`description_${lang}`]} | ${a.owner || t("Not specified", "غير محدد")} | ${a.due || t("Not specified", "غير محدد")}`,
+                            `${a[`description_${lang}`]} | ${a.owner || t("Not specified", "غير محدد")} | ${a[`due_${lang}`] || a.due || t("Not specified", "غير محدد")}`,
                         )
                         .join("\n"),
                     ),
@@ -360,7 +411,7 @@ export function Summary({
                     : t("Edit both summaries", "تحرير الملخصين")}
                 </Button>
                 <Button
-                  disabled={summary.approved || editing}
+                  disabled={summary.approved || editing || !!busy}
                   onClick={() =>
                     run("approve", () => api.approveSummary(meeting.id, ""))
                   }
@@ -369,12 +420,17 @@ export function Summary({
                 </Button>
                 <Button
                   variant="secondary"
-                  disabled={!summary.approved}
+                  disabled={!summary.approved || !!busy}
                   onClick={() =>
                     run("audio", () => api.synthesiseSummary(meeting.id))
                   }
                 >
-                  {t("Generate approved audio", "إنشاء الصوت المعتمد")}
+                  {busy === "audio"
+                    ? t(
+                        "Generating audio… this takes a few minutes",
+                        "جارٍ إنشاء الصوت… يستغرق بضع دقائق",
+                      )
+                    : t("Generate approved audio", "إنشاء الصوت المعتمد")}
                 </Button>
               </>
             )}

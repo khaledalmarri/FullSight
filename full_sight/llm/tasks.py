@@ -406,21 +406,25 @@ def _norm_key(text: str) -> str:
     return " ".join(text.lower().split())
 
 
-def _summarise_chunk(segments: list[TranscriptSegment], part: int, parts: int) -> dict:
+def _summarise_chunk(segments: list[TranscriptSegment], part: int, parts: int,
+                     reference: str = "") -> dict:
     transcript = _render_transcript(segments, max_chars=SUMMARY_CHUNK_CHARS + 2_000)
     if parts > 1:
         transcript = (f"[Part {part} of {parts} of the meeting. Record only what is "
                       f"in this part.]\n{transcript}")
     messages = [
         {"role": "system", "content": SUMMARY_SYSTEM},
-        {"role": "user", "content": SUMMARY_USER.format(transcript=transcript)},
+        {"role": "user", "content": SUMMARY_USER.format(
+            transcript=transcript, reference=reference or "(none)")},
     ]
     # The quantised model occasionally emits a stray token that breaks the JSON;
     # without a retry the whole part would vanish from the summary with no
     # visible error. Each retry decodes differently (greedy, then warmer), since
     # repeating the same settings can reproduce the same broken output.
     for attempt, temperature in enumerate((None, 0.0, 0.5), 1):
-        raw = load_llm().chat(messages, max_tokens=2000, temperature=temperature)
+        # Overview and per-topic detail in two languages need more room than
+        # the old headings-only reply.
+        raw = load_llm().chat(messages, max_tokens=3500, temperature=temperature)
         try:
             data = extract_json(raw)
         except ValueError:
@@ -434,6 +438,7 @@ def _summarise_chunk(segments: list[TranscriptSegment], part: int, parts: int) -
 def summarise_meeting(
     segments: list[TranscriptSegment],
     chunk_chars: int = SUMMARY_CHUNK_CHARS,
+    reference: str = "",
 ) -> MeetingSummary:
     """Draft bilingual topics, decisions and action items for human review.
 
@@ -453,22 +458,27 @@ def summarise_meeting(
         return [str(x).strip() for x in as_list(data.get(key)) if str(x).strip()]
 
     for part, chunk in enumerate(chunks, 1):
-        data = _summarise_chunk(chunk, part, len(chunks))
+        data = _summarise_chunk(chunk, part, len(chunks), reference)
         if not data:
             continue
 
-        topics_en, topics_ar = strings(data, "topics_en"), strings(data, "topics_ar")
-        for i in range(max(len(topics_en), len(topics_ar))):
-            en = topics_en[i] if i < len(topics_en) else ""
-            ar = topics_ar[i] if i < len(topics_ar) else ""
+        overview_en, overview_ar = _bilingual(
+            str(data.get("overview_en") or "").strip(), str(data.get("overview_ar") or "").strip())
+        if overview_en:
+            summary.overview_en = f"{summary.overview_en} {overview_en}".strip()
+            summary.overview_ar = f"{summary.overview_ar} {overview_ar}".strip()
+
+        for en, ar, det_en, det_ar in _topics(data, strings):
             key = _norm_key(en or ar)
             if key in seen["topic"]:
                 continue
             seen["topic"].add(key)
-            if en:
-                summary.topics_en.append(en)
-            if ar:
-                summary.topics_ar.append(ar)
+            en, ar = _bilingual(en, ar)
+            det_en, det_ar = _bilingual(det_en, det_ar) if (det_en or det_ar) else ("", "")
+            summary.topics_en.append(en)
+            summary.topics_ar.append(ar)
+            summary.topic_details_en.append(det_en)
+            summary.topic_details_ar.append(det_ar)
 
         for en, ar, cites in _decisions(data):
             en, ar = _bilingual(en, ar)
@@ -494,17 +504,44 @@ def summarise_meeting(
             seen["action"].add(key)
             owner = a.get("owner")
             owner = str(owner).strip() if owner not in (None, "", "null", "unknown") else None
-            due = a.get("due")
+
+            def due_of(key: str) -> str | None:
+                v = a.get(key)
+                return _clean_due(str(v), spoken) if v not in (None, "", "null") else None
+
+            due_en, due_ar, due = due_of("due_en"), due_of("due_ar"), due_of("due")
             summary.actions.append(ActionItem(
                 description_ar=desc_ar,
                 description_en=desc_en,
                 owner=owner,
-                due=_clean_due(str(due), spoken) if due not in (None, "", "null") else None,
+                due=due or due_en or due_ar,
+                due_en=due_en or (due if due and detect_language(due) != "ar" else None),
+                due_ar=due_ar or (due if due and detect_language(due) == "ar" else None),
                 citations=[str(c) for c in as_list(a.get("citations"))],
             ))
 
     summary.flags = verify_summary(summary, segments)
     return summary
+
+
+def _topics(data: dict, strings) -> list[tuple[str, str, str, str]]:  # noqa: ANN001
+    """Topics as (title_en, title_ar, details_en, details_ar), from the object
+    form or the older parallel title lists a model may still fall back to."""
+    out: list[tuple[str, str, str, str]] = []
+    for t in as_list(data.get("topics")):
+        if isinstance(t, dict):
+            en = str(t.get("title_en") or "").strip()
+            ar = str(t.get("title_ar") or "").strip()
+            if en or ar:
+                out.append((en, ar, str(t.get("details_en") or "").strip(),
+                            str(t.get("details_ar") or "").strip()))
+        elif str(t).strip():
+            out.append((str(t).strip(), "", "", ""))
+    if out:
+        return out
+    en, ar = strings(data, "topics_en"), strings(data, "topics_ar")
+    return [(en[i] if i < len(en) else "", ar[i] if i < len(ar) else "", "", "")
+            for i in range(max(len(en), len(ar)))]
 
 
 def _bilingual(en: str, ar: str) -> tuple[str, str]:

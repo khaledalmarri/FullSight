@@ -127,6 +127,7 @@ class MeetingSession:
         self.main_document: str | None = None
         self.presentation = {"filename": None, "page": 1}
         self.highlights: list[dict] = []
+        self._audio_lock = threading.Lock()
         """Lines the organizer pinned during the meeting as decisions or key
         points, so the room shows a running list before any summary exists."""
         self._index_ready = True
@@ -718,18 +719,42 @@ class MeetingSession:
     def build_summary(self) -> MeetingSummary:
         with self._lock:
             segments = list(self.segments)
-        self.summary = llm_tasks.summarise_meeting(segments)
+        self.summary = llm_tasks.summarise_meeting(segments, reference=self.reference_terms())
         self._emit({"type": "summary", "summary": self.summary_dict()})
         return self.summary
+
+    def people(self) -> list[dict]:
+        """Organizer and invitees with display names from the directory."""
+        accounts = list(dict.fromkeys(a for a in [self.organizer, *self.invitees] if a))
+        try:
+            from ..directory.users import UserDirectory
+
+            directory = UserDirectory()
+            users = {a: directory.get(a) for a in accounts}
+        except Exception:  # noqa: BLE001 - names are a nicety, never a failure
+            users = {}
+        return [{"account": a, "name": (users.get(a).name if users.get(a) else a),
+                 "organizer": a == self.organizer} for a in accounts]
+
+    def reference_terms(self) -> str:
+        """Spellings the summary may use to fix misheard names and terms."""
+        names = [n for n in [self.title, *(p["name"] for p in self.people())] if n]
+        terms = meeting_terms([u for doc in self.documents for u in doc.units],
+                              self.agenda, read_glossary(settings.asr_glossary_path), max_chars=600)
+        return ", ".join(filter(None, [", ".join(dict.fromkeys(names)), terms]))
 
     def edit_summary(self, payload: dict) -> MeetingSummary:
         """Apply the reviewer's edits. Any edit resets approval."""
         if self.summary is None:
             self.summary = MeetingSummary()
         s = self.summary
-        for key in ("topics_ar", "topics_en", "decisions_ar", "decisions_en"):
+        for key in ("topics_ar", "topics_en", "decisions_ar", "decisions_en",
+                    "topic_details_ar", "topic_details_en"):
             if key in payload and isinstance(payload[key], list):
                 setattr(s, key, [str(x) for x in payload[key]])
+        for key in ("overview_ar", "overview_en"):
+            if key in payload and isinstance(payload[key], str):
+                setattr(s, key, payload[key].strip())
         if "actions" in payload and isinstance(payload["actions"], list):
             from ..types import ActionItem
 
@@ -738,7 +763,9 @@ class MeetingSession:
                     description_ar=str(a.get("description_ar", "")),
                     description_en=str(a.get("description_en", "")),
                     owner=(str(a["owner"]) if a.get("owner") else None),
-                    due=(str(a["due"]) if a.get("due") else None),
+                    due=(str(a.get("due") or a.get("due_en") or a.get("due_ar") or "") or None),
+                    due_en=(str(a["due_en"]) if a.get("due_en") else None),
+                    due_ar=(str(a["due_ar"]) if a.get("due_ar") else None),
                     citations=[str(c) for c in a.get("citations", [])],
                     done=bool(a.get("done", False)),
                 )
@@ -770,10 +797,18 @@ class MeetingSession:
         return self.summary
 
     def synthesise_summary(self, languages: tuple[str, ...] = ("ar", "en")) -> dict[str, str]:
-        from ..tts.synth import summary_to_speech_text, synthesise
-
         if self.summary is None or not self.summary.approved:
             raise RuntimeError("summary must be reviewed and approved before synthesis")
+        # A second click while audio is being made must not start a parallel run.
+        if not self._audio_lock.acquire(blocking=False):
+            raise RuntimeError("audio is already being generated for this meeting; wait for it to finish")
+        try:
+            return self._synthesise_summary(languages)
+        finally:
+            self._audio_lock.release()
+
+    def _synthesise_summary(self, languages: tuple[str, ...]) -> dict[str, str]:
+        from ..tts.synth import summary_to_speech_text, synthesise
 
         snapshot = copy.deepcopy(self.summary)
         out: dict[str, str] = {}
@@ -798,7 +833,9 @@ class MeetingSession:
         if s is None:
             return None
         return {
+            "overview_ar": s.overview_ar, "overview_en": s.overview_en,
             "topics_ar": s.topics_ar, "topics_en": s.topics_en,
+            "topic_details_ar": s.topic_details_ar, "topic_details_en": s.topic_details_en,
             "decisions_ar": s.decisions_ar, "decisions_en": s.decisions_en,
             "decision_citations": s.decision_citations,
             "flags": s.flags,
@@ -806,7 +843,8 @@ class MeetingSession:
                 {
                     "description_ar": a.description_ar,
                     "description_en": a.description_en,
-                    "owner": a.owner, "due": a.due, "citations": a.citations,
+                    "owner": a.owner, "due": a.due, "due_en": a.due_en, "due_ar": a.due_ar,
+                    "citations": a.citations,
                     "done": a.done,
                 }
                 for a in s.actions

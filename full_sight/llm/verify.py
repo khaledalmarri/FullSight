@@ -323,7 +323,7 @@ def verify_summary(summary: MeetingSummary, segments: list[TranscriptSegment]) -
             flags.append({"item": "action", "index": i, "language": "both",
                           "code": "citation_not_found", "values": dropped,
                           "detail": "cited time does not match any transcript segment"})
-        en = " ".join(filter(None, [action.description_en, action.due]))
-        ar = " ".join(filter(None, [action.description_ar, action.due]))
+        en = " ".join(filter(None, [action.description_en, action.due_en or action.due]))
+        ar = " ".join(filter(None, [action.description_ar, action.due_ar or action.due]))
         flags += _check_item("action", i, ar, en, kept, segments, full_values)
     return flags

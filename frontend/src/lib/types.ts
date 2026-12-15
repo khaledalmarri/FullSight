@@ -46,6 +46,8 @@ export interface ActionItem {
   description_en: string;
   owner: string | null;
   due: string | null;
+  due_en?: string | null;
+  due_ar?: string | null;
   citations: string[];
   done?: boolean;
 }
@@ -64,8 +66,12 @@ export interface SummaryFlag {
 }
 
 export interface MeetingSummary {
+  overview_ar?: string;
+  overview_en?: string;
   topics_ar: string[];
   topics_en: string[];
+  topic_details_ar?: string[];
+  topic_details_en?: string[];
   decisions_ar: string[];
   decisions_en: string[];
   decision_citations?: string[][];

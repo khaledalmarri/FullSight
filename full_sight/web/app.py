@@ -681,13 +681,27 @@ def create_app() -> FastAPI:
                     return FileResponse(path, filename=filename, headers={"Cache-Control": "no-store"})
         raise HTTPException(404, "approved audio not found")
 
+    def _minutes_meta(s) -> dict:  # noqa: ANN001
+        """Header details for exported minutes: when, where, who."""
+        spoken = [seg for seg in s.segments if seg.text.strip()]
+        people = s.people()
+        return {
+            "start": s.scheduled_start or (spoken[0].created_at if spoken else s.created_at),
+            "end": s.scheduled_end if s.scheduled_start else None,
+            "recorded_seconds": (spoken[-1].end - spoken[0].start) if spoken else None,
+            "place": s.place,
+            "organizer": next((p["name"] for p in people if p["organizer"]), None),
+            "attendees": [p["name"] for p in people if not p["organizer"]],
+        }
+
     @app.get("/api/sessions/{session_id}/summary/pdf")
     async def summary_pdf(language: str = Query("en", pattern="^(en|ar)$"),
                           s=Depends(accessible)) -> Response:
         if not s.summary or not s.summary.approved:
             raise HTTPException(409, "summary must be approved before download")
         from ..web.outputs import render_summary_pdf
-        data = await run_blocking(render_summary_pdf, s.title, s.summary, language)
+        data = await run_blocking(render_summary_pdf, s.title, s.summary, language,
+                                  await run_blocking(_minutes_meta, s), s.highlights)
         return Response(data, media_type="application/pdf", headers={
             "Content-Disposition": f'attachment; filename="summary-{language}.pdf"',
             "Cache-Control": "no-store",
@@ -907,11 +921,9 @@ def create_app() -> FastAPI:
                            s=Depends(accessible)) -> Response:
         if not s.summary or not s.summary.approved:
             raise HTTPException(409, "summary must be approved before download")
-        from datetime import datetime
-
         from ..web.outputs import render_summary_docx
-        when = datetime.fromtimestamp(s.scheduled_start).strftime("%Y-%m-%d %H:%M") if s.scheduled_start else None
-        data = await run_blocking(render_summary_docx, s.title, s.summary, language, when, s.highlights)
+        data = await run_blocking(render_summary_docx, s.title, s.summary, language,
+                                  await run_blocking(_minutes_meta, s), s.highlights)
         return Response(data, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         headers={
                             "Content-Disposition": f'attachment; filename="minutes-{language}.docx"',

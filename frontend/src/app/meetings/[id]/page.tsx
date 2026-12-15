@@ -376,6 +376,7 @@ function Meeting() {
             meeting={meeting}
             host={host}
             run={run}
+            busy={busy}
             language={language}
             jumpTo={(timestamp) => scrollToSegment(segments.find((s) => s.timestamp === timestamp))}
           />

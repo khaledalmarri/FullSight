@@ -173,3 +173,17 @@ def test_login_hint_disappears_after_the_default_password_changes(api_client, an
                                                       "new_password": "a-much-better-passphrase-42"})
     assert res.status_code == 200, res.text
     assert anon_client.get("/api/health").json()["default_admin_account"] is None
+
+
+def test_pdf_minutes_carry_the_meeting_header(member_client):
+    import pymupdf
+
+    mid = _meeting(member_client, "Falcon review")
+    _with_summary(mid)
+    # Arabic comes back from PDF text extraction as shaped presentation forms,
+    # so the Arabic copy is checked by its Latin-script parts only.
+    for lang, label in (("en", "Organizer"), ("ar", "2026")):
+        res = member_client.get(f"/api/sessions/{mid}/summary/pdf", params={"language": lang})
+        assert res.status_code == 200, res.text
+        text = pymupdf.open("pdf", res.content)[0].get_text()
+        assert "Falcon review" in text and label in text

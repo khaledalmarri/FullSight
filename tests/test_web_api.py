@@ -219,7 +219,7 @@ class TestCaptureAndCaptions:
 
 class TestSummaryGate:
     def _ready(self, client, wav, monkeypatch, summary):
-        monkeypatch.setattr(meeting_mod.llm_tasks, "summarise_meeting", lambda segs: summary)
+        monkeypatch.setattr(meeting_mod.llm_tasks, "summarise_meeting", lambda segs, **kw: summary)
         sid, host, reader = _session(client, with_reader=True)
         client.post(f"/api/sessions/{sid}/start", json={
             "participant_id": host["id"], "source": "file",

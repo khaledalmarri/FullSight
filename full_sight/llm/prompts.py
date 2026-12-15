@@ -106,7 +106,12 @@ SUMMARY_SYSTEM = """\
 You write the record of a meeting from its transcript.
 
 Rules:
-- Topics: what was actually discussed.
+- Overview: three to five sentences on what the meeting was for, what it \
+covered and what it concluded.
+- Topics: what was actually discussed, in the order discussed. Give each a \
+short title and two to four sentences of detail: the points made, the \
+figures, dates and names mentioned, concerns raised, and who raised them when \
+the transcript names them.
 - Decisions: only settled outcomes. A discussion without a conclusion is a \
 topic, never a decision.
 - Action items: only tasks stated in the transcript. Set "owner" only if the \
@@ -119,22 +124,32 @@ due null; an unassigned task is still an action item.
 copied exactly from the [mm:ss] marks.
 - Copy every number, amount, date and name exactly as it was said. Never \
 round, convert or recompute a figure.
-- "due" is the deadline in the words used ("12 December", "within two weeks"). \
-Never add a year, weekday or date format that was not said.
+- "due_en" and "due_ar" give the deadline in the words used ("12 December", \
+"within two weeks"), in English and in Arabic. Never add a year, weekday or \
+date format that was not said.
+- The transcript comes from speech recognition, so names and terms can be \
+misheard. When a word in the transcript is clearly a misheard form of a name \
+or term in the reference list, use the reference spelling. Never take facts, \
+figures or tasks from the reference list.
 - Write everything in both Modern Standard Arabic and English, saying the same \
 thing in each, with the same numbers.
+- Ignore noise markers such as "@@@" tags and filler sounds.
 - Omit what was not said. A short accurate record beats a full invented one.
 - Output JSON only, with no commentary and no code fence."""
 
 SUMMARY_USER = """\
+Reference spellings (meeting title, attendees, terms from the documents):
+{reference}
+
 Transcript:
 {transcript}
 
 Respond as JSON:
-{{"topics_ar": ["..."], "topics_en": ["..."],
+{{"overview_ar": "...", "overview_en": "...",
+  "topics": [{{"title_ar": "...", "title_en": "...", "details_ar": "...", "details_en": "..."}}],
   "decisions": [{{"text_ar": "...", "text_en": "...", "citations": ["mm:ss"]}}],
   "actions": [{{"description_ar": "...", "description_en": "...",
-               "owner": null, "due": null, "citations": ["mm:ss"]}}]}}"""
+               "owner": null, "due_en": null, "due_ar": null, "citations": ["mm:ss"]}}]}}"""
 
 
 LANGUAGE_NAMES = {

@@ -202,8 +202,12 @@ def _summary_from_dict(data: dict):  # noqa: ANN001
     from ..types import ActionItem, MeetingSummary
 
     return MeetingSummary(
+        overview_ar=str(data.get("overview_ar") or ""),
+        overview_en=str(data.get("overview_en") or ""),
         topics_ar=list(data.get("topics_ar", [])),
         topics_en=list(data.get("topics_en", [])),
+        topic_details_ar=list(data.get("topic_details_ar", [])),
+        topic_details_en=list(data.get("topic_details_en", [])),
         decisions_ar=list(data.get("decisions_ar", [])),
         decisions_en=list(data.get("decisions_en", [])),
         decision_citations=[list(c) for c in data.get("decision_citations", [])],
@@ -213,6 +217,7 @@ def _summary_from_dict(data: dict):  # noqa: ANN001
                 description_ar=a.get("description_ar", ""),
                 description_en=a.get("description_en", ""),
                 owner=a.get("owner"), due=a.get("due"),
+                due_en=a.get("due_en"), due_ar=a.get("due_ar"),
                 citations=list(a.get("citations", [])),
                 done=bool(a.get("done", False)),
             )

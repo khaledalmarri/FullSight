@@ -172,12 +172,23 @@ class ActionItem:
     done: bool = False
     """Follow-up tracking after approval. Changing it does not reset approval:
     the agreed text is unchanged, only whether it has been carried out."""
+    due_en: str | None = None
+    due_ar: str | None = None
+    """The deadline in each export language, so an English summary does not
+    show "20 ديسمبر". `due` (the words as said) is the fallback. Kept last so
+    positional construction of the older fields still works."""
 
 
 @dataclass
 class MeetingSummary:
+    overview_ar: str = ""
+    overview_en: str = ""
+    """A short paragraph: what the meeting was for, what was covered, the outcome."""
     topics_ar: list[str] = field(default_factory=list)
     topics_en: list[str] = field(default_factory=list)
+    topic_details_ar: list[str] = field(default_factory=list)
+    topic_details_en: list[str] = field(default_factory=list)
+    """What was said under each topic, parallel to topics_ar/_en ("" when none)."""
     decisions_ar: list[str] = field(default_factory=list)
     decisions_en: list[str] = field(default_factory=list)
     decision_citations: list[list[str]] = field(default_factory=list)

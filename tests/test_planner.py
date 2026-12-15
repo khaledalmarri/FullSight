@@ -21,7 +21,7 @@ def no_models(monkeypatch):
     from full_sight.retrieval.store import PassageStore
     monkeypatch.setattr(PassageStore, "_encode", lambda self, texts: np.ones((len(texts), 8), dtype=np.float32))
     monkeypatch.setattr(meeting.llm_tasks, "answer_question", lambda q, store: Answer(q, False, "Not in meeting sources"))
-    monkeypatch.setattr(meeting.llm_tasks, "summarise_meeting", lambda segments: MeetingSummary(
+    monkeypatch.setattr(meeting.llm_tasks, "summarise_meeting", lambda segments, **kw: MeetingSummary(
         topics_en=["Budget"], topics_ar=["الميزانية"],
         actions=[ActionItem("مراجعة", "Review")]))
     monkeypatch.setattr(meeting.llm_tasks, "generate_agenda", lambda *a, **kw: [

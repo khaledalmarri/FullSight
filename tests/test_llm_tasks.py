@@ -366,3 +366,35 @@ def test_citation_by_source_and_locator_resolves_to_retrieved_passage(stub):
                       "citations": ["brief.docx, § 2", "other.pdf, p. 9"]})])
     answer = tasks.answer_question("What budget?", FakeStore([_passage()]))
     assert answer.available and answer.citations == ["brief.docx (§ 2)"]
+
+
+class TestDetailedSummary:
+    def _segments(self):
+        return [TranscriptSegment(id="s1", start=0, end=5, text="Mariamilkatby signs off by 20 ديسمبر.",
+                                  speaker="S1", is_final=True)]
+
+    def test_overview_topic_details_and_per_language_deadlines(self, stub):
+        llm = stub([json.dumps({
+            "overview_en": "The committee reviewed the pilot.", "overview_ar": "راجعت اللجنة التجربة.",
+            "topics": [{"title_en": "Security", "title_ar": "الأمن",
+                        "details_en": "Mariam Al Ketbi signs off by 20 December.",
+                        "details_ar": "توقّع مريم الكتبي قبل 20 ديسمبر."}],
+            "actions": [{"description_en": "Confirm the sign-off", "description_ar": "تأكيد الاعتماد",
+                         "owner": "Mariam Al Ketbi", "due_en": "20 December", "due_ar": "20 ديسمبر",
+                         "citations": ["00:00"]}],
+        })])
+        s = tasks.summarise_meeting(self._segments(), reference="fullsight, Mariam Al Ketbi")
+        assert s.overview_en == "The committee reviewed the pilot."
+        assert s.topics_en == ["Security"] and s.topic_details_ar == ["توقّع مريم الكتبي قبل 20 ديسمبر."]
+        a = s.actions[0]
+        assert (a.due_en, a.due_ar) == ("20 December", "20 ديسمبر")
+        assert "Mariam Al Ketbi" in str(llm.seen[-1])  # reference spellings reach the prompt
+
+    def test_old_single_due_is_routed_by_script(self, stub):
+        stub([json.dumps({"topics_en": ["Budget"], "topics_ar": ["الميزانية"],
+                          "actions": [{"description_en": "Sign off", "description_ar": "اعتماد",
+                                       "due": "20 ديسمبر"}]})])
+        s = tasks.summarise_meeting(self._segments())
+        assert s.topic_details_en == [""]  # older reply shape still parses
+        a = s.actions[0]
+        assert a.due == "20 ديسمبر" and a.due_ar == "20 ديسمبر" and a.due_en is None
