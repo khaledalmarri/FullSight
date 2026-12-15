@@ -119,6 +119,8 @@ main{max-width:1200px;margin:0 auto;padding:0 20px 80px}
 .big.ok{color:var(--ok)} .big.acc{color:var(--accent)} .big.vio{color:var(--violet)} .big.gold{color:var(--gold)}
 .note{border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.55;background:var(--surface2);border:1px solid var(--line);color:var(--fg2);margin:16px 0}
 .note b:first-child{color:var(--fg)}
+.refs{margin-top:22px;font-size:12.5px;line-height:1.6;color:var(--fg3)}
+.refs b{color:var(--fg2);font-weight:600}
 .note.ok{background:var(--okbg);border-color:transparent}
 .note.warn{background:var(--warnbg);border-color:transparent}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface2);color:var(--fg2);border:1px solid var(--line);white-space:nowrap}
@@ -366,6 +368,7 @@ footer{max-width:1200px;margin:0 auto;padding:30px 20px 60px;color:var(--fg3);fo
     <div class="card"><div class="big ok">21.6 → 15.3</div><p>Cohere WER, <b>−6.4 points</b> (95% CI 5.5 to 7.1)</p></div>
     <div class="card"><div class="big acc">24.6 → 73.5%</div><p>English words kept in Latin script by Turbo</p></div>
   </div>
+  <div class="note reveal"><b>Fast enough for live use.</b> On this Mac, Cohere + Mixat transcribes about <b>25× faster than real time</b> (real-time factor 0.039, median 0.52 s per clip). Live captions refresh every 0.5 s and a line is committed after a 0.45 s pause.</div>
   <details class="more reveal"><summary>Full results table · 1,584 clips, episode bootstrap</summary><div class="tw"><table>
     <tr><th>System</th><th class="n">WER</th><th class="n">WER code-switched</th><th class="n">English kept</th><th class="n">Looping clips</th></tr>
     <tr class="base"><td>Whisper Small</td><td class="n">66.3%</td><td class="n">77.1%</td><td class="n">10.4%</td><td class="n">56</td></tr>
@@ -375,7 +378,7 @@ footer{max-width:1200px;margin:0 auto;padding:30px 20px 60px;color:var(--fg3);fo
     <tr class="base"><td>Cohere Transcribe Arabic</td><td class="n">21.6%</td><td class="n">24.9%</td><td class="n">42.1%</td><td class="n">2</td></tr>
     <tr class="win"><td>Cohere + Mixat <span class="tag acc">default</span></td><td class="n">15.3%</td><td class="n">17.3%</td><td class="n">68.7%</td><td class="n">1</td></tr>
   </table></div></details>
-  <aside class="notes">About 70 seconds. This is the main result. Turbo went from 27.9 to 20.2 percent WER, minus 7.7 points with a confidence interval of 4.8 to 10.1 from an episode-level bootstrap, and the biggest gains were on code-switched speech (click that tab). English terms kept in Latin script went from a quarter to almost three quarters (English kept tab). Cohere Transcribe Arabic started level with adapted Turbo; the same fine-tune took it to 15.3, five points below adapted Turbo, so it is the default. Trade-off: Turbo keeps slightly more English terms and has word timings that Cohere lacks. Whisper Small mostly improved by no longer looping: 56 looping clips down to 1 (Looping tab).</aside>
+  <aside class="notes">About 70 seconds. This is the main result. Turbo went from 27.9 to 20.2 percent WER, minus 7.7 points with a confidence interval of 4.8 to 10.1 from an episode-level bootstrap, and the biggest gains were on code-switched speech (click that tab). English terms kept in Latin script went from a quarter to almost three quarters (English kept tab). Cohere Transcribe Arabic started level with adapted Turbo; the same fine-tune took it to 15.3, five points below adapted Turbo, so it is the default. Trade-off: Turbo keeps slightly more English terms and has word timings that Cohere lacks. Whisper Small mostly improved by no longer looping: 56 looping clips down to 1 (Looping tab). Speed: the default model runs about 25 times faster than real time on this Mac, so it keeps up with live speech; end-to-end caption latency in real meetings is still to be measured.</aside>
 </section>
 
 <section class="chap" id="downstream" data-nav="Downstream">
@@ -413,10 +416,11 @@ footer{max-width:1200px;margin:0 auto;padding:30px 20px 60px;color:var(--fg3);fo
     </div>
     <div style="display:grid;gap:14px;align-content:start">
       <div class="card"><h4><span class="ic">📄</span>OCR on scans</h4><p>Word F1 of <b>94%</b> for English pages and <b>72%</b> for Arabic pages (Tesseract, clean scans).</p></div>
+      <div class="card"><h4><span class="ic">🔎</span>Cross-language search</h4><p>E5 favoured same-language passages, so an Arabic question missed English answers. Ranking each language against its own average: answer in the top 6 for <b>9 of 10</b> questions, up from 6 (MRR 37.8% → 63.3%).</p></div>
       <div class="card"><h4><span class="ic">🔊</span>Spoken summary</h4><p>OmniVoice audio transcribed back: <b>7–10% WER</b>, mostly numbers read as words.</p></div>
     </div>
   </div>
-  <aside class="notes">About 45 seconds. The language model drafts the agenda, translates captions and writes the summary. On small development sets Gemma 4 26B translated about ten chrF points better than Qwen3-4B, named every owner and drafted only valid agenda items, but found fewer actions: 82 versus 97 percent. At 15.5 GB it still fits on the Mac beside the speech model, and Qwen stays as a lighter option. OCR is strong for English, weaker for Arabic. Spoken summaries round-trip at 7 to 10 percent WER, mostly numbers transcribed back as words. Running these screens also exposed two bugs, a citation parser and a timestamp misread by the number checker, both fixed.</aside>
+  <aside class="notes">About 45 seconds. The language model drafts the agenda, translates captions and writes the summary. On small development sets Gemma 4 26B translated about ten chrF points better than Qwen3-4B, named every owner and drafted only valid agenda items, but found fewer actions: 82 versus 97 percent. At 15.5 GB it still fits on the Mac beside the speech model, and Qwen stays as a lighter option. OCR is strong for English, weaker for Arabic. Spoken summaries round-trip at 7 to 10 percent WER, mostly numbers transcribed back as words. Search: multilingual E5 scores same-language passages a little higher, so an Arabic question missed an answer sitting in an English document. Ranking passages against their own language's average put the answer in the top six for 9 of 10 questions instead of 6; it is a small developer-written set, so treat it as a sanity check. Running these screens also exposed two bugs, a citation parser and a timestamp misread by the number checker, both fixed.</aside>
 </section>
 
 <section class="chap" id="demo" data-nav="Demo">
@@ -441,6 +445,7 @@ footer{max-width:1200px;margin:0 auto;padding:30px 20px 60px;color:var(--fg3);fo
     <h3>Questions?</h3>
     <div class="links"><a href="https://github.com/khaledalmarri/FullSight">github.com/khaledalmarri/FullSight</a><a href="https://huggingface.co/KhaledAlMarri">huggingface.co/KhaledAlMarri</a></div>
   </div>
+  <p class="refs reveal"><b>References.</b> Al Ali &amp; Aldarmaki, Mixat: a data set of bilingual Emirati–English speech (2024) · Radford et al., Robust speech recognition via large-scale weak supervision (Whisper, 2023) · Cohere, Cohere Transcribe Arabic (model card) · Gemma Team, Google DeepMind, Gemma 4 (model card) · Wang et al., Multilingual E5 text embeddings (2024) · Bredin, pyannote.audio speaker diarization (2023) · k2-fsa, OmniVoice (model card) · Popović, chrF: character n-gram F-score for automatic MT evaluation (2015) · Smith, Tesseract OCR (2007).</p>
   <aside class="notes">About 40 seconds. Three takeaways: it runs end to end on one machine; a small decoder-only fine-tune gave over a quarter fewer word errors for both models and better translations; fine-tuned Cohere is the default. Be honest about limits: the evaluation is on podcasts, and summaries, action items, diarization and latency need real meetings with annotators. Likely questions: why the selection rule changed after seeing Cohere's test score (it also wins on dev, 38.2 vs 46.6, and the held-out copy scores 15.7); why not LoRA (it truncated more); why Cohere over Turbo given Turbo's word timings.</aside>
 </section>
 </main>
@@ -512,7 +517,7 @@ setInterval(function(){ var s=Math.floor((Date.now()-start)/1000); clock.textCon
 /* system stepper */
 var steps=[
   {k:'1',t:'Before',s:'Documents → agenda',pipe:[0,1,2],items:['<b>Word, PDF and PowerPoint</b> text, with Tesseract OCR for scans','<b>Multilingual-E5</b> index, so an Arabic question finds an English passage','<b>Gemma 4 26B</b> drafts a bilingual agenda linked to its sources']},
-  {k:'2',t:'During',s:'Speech → captions',core:1,pipe:[3,4,5],items:['<b>Streaming speech recognition</b> commits text only once it is stable','Each line is <b>translated</b> into every participant\'s language','Private questions answered <b>only from cited evidence</b>, otherwise it says it doesn\'t know']},
+  {k:'2',t:'During',s:'Speech → captions',core:1,pipe:[3,4,5],items:['<b>Streaming speech recognition</b> commits text only once it is stable','Each line is <b>translated</b> into every participant\'s language','<b>pyannote</b> labels who is speaking in the transcript','Private questions answered <b>only from cited evidence</b>, otherwise it says it doesn\'t know']},
   {k:'3',t:'After',s:'Transcript → approved record',pipe:[6,7,8],items:['<b>MSA and English summaries</b> with decisions and action items','Every <b>number checked</b> against the transcript','A <b>person approves</b>, then OmniVoice reads it aloud locally']}
 ];
 var pnames=['Documents','OCR + index','Agenda','Audio','Transcript','Captions','Summary','Number check','Approve'];
