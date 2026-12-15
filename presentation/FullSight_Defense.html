@@ -180,6 +180,9 @@ details.more .tw{border:0;border-top:1px solid var(--line);border-radius:0 0 14p
 .ticks li{display:flex;gap:12px;font-size:17px;color:var(--fg2);align-items:flex-start}
 .ticks li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:11px;flex:none}
 .ticks li b{color:var(--fg)}
+.ticks.sm{gap:9px}
+.ticks.sm li{font-size:15px;line-height:1.5}
+.ticks.sm li::before{margin-top:8px}
 .core{display:inline-block;margin-left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--goldbg);color:var(--gold);vertical-align:4px}
 
 /* data split */
@@ -436,17 +439,26 @@ footer{max-width:1200px;margin:0 auto;padding:30px 20px 60px;color:var(--fg3);fo
 
 <section class="chap" id="close" data-nav="Conclusion">
   <div class="chap-head reveal"><div class="eyebrow"><span class="n">11</span>Conclusion <span class="time">· 40 s</span></div><h2>A complete meeting assistant can run on one local machine</h2></div>
-  <div class="grid3 reveal">
-    <div class="card" style="border-top:4px solid var(--ok)"><h4><span class="ic">✅</span>What it shows</h4><p>Fine-tuning only the decoder on 9 hours of Emirati–English speech cut word errors by over a quarter and improved translation. Cohere + Mixat, at 15.3% WER, is the default.</p></div>
-    <div class="card" style="border-top:4px solid var(--warn)"><h4><span class="ic">⚠️</span>What it can't show yet</h4><p>Podcasts are not meetings. Summaries, action items, diarization and caption latency still need real meetings and annotators.</p></div>
-    <div class="card" style="border-top:4px solid var(--violet)"><h4><span class="ic">🚀</span>Next</h4><p>Score summaries and action items on real meetings, then add legal, financial and operational review agents on the same local models.</p></div>
+  <div class="grid2 reveal">
+    <div class="card"><h4><span class="ic">🚫</span>Out of scope for this project</h4><ul class="ticks sm">
+      <li><span><b>Retraining the other models.</b> Gemma, E5, pyannote and OmniVoice are used as released; only speech recognition was fine-tuned.</span></li>
+      <li><span><b>Fine-tuning the encoder.</b> Nine hours of audio is too little to retrain how the model hears.</span></li>
+      <li><span><b>Naming speakers.</b> Diarization separates voices but does not know who they are; Mixat has no speaker IDs.</span></li>
+      <li><span><b>Server deployment.</b> One laptop, one meeting at a time; no multi-room or concurrent load.</span></li>
+    </ul></div>
+    <div class="card"><h4><span class="ic">🔭</span>Future work</h4><ul class="ticks sm">
+      <li><span><b>Bigger models:</b> multilingual-e5-large for search, a larger language model where memory allows, and unfreezing the encoder once more Emirati audio exists.</span></li>
+      <li><span><b>Word-by-word captions:</b> word timings for the Cohere model.</span></li>
+      <li><span><b>Better Arabic:</b> stronger Arabic OCR (72% today) and diacritised, more natural Emirati speech output.</span></li>
+      <li><span><b>New features:</b> calendar and email integration, speaker enrolment, and legal, financial and operational review agents on the same local models.</span></li>
+    </ul></div>
   </div>
   <div class="final reveal">
     <h3>Questions?</h3>
     <div class="links"><a href="https://github.com/khaledalmarri/FullSight">github.com/khaledalmarri/FullSight</a><a href="https://huggingface.co/KhaledAlMarri">huggingface.co/KhaledAlMarri</a></div>
   </div>
   <p class="refs reveal"><b>References.</b> Al Ali &amp; Aldarmaki, Mixat: a data set of bilingual Emirati–English speech (2024) · Radford et al., Robust speech recognition via large-scale weak supervision (Whisper, 2023) · Cohere, Cohere Transcribe Arabic (model card) · Gemma Team, Google DeepMind, Gemma 4 (model card) · Wang et al., Multilingual E5 text embeddings (2024) · Bredin, pyannote.audio speaker diarization (2023) · k2-fsa, OmniVoice (model card) · Popović, chrF: character n-gram F-score for automatic MT evaluation (2015) · Smith, Tesseract OCR (2007).</p>
-  <aside class="notes">About 40 seconds. Three takeaways: it runs end to end on one machine; a small decoder-only fine-tune gave over a quarter fewer word errors for both models and better translations; fine-tuned Cohere is the default. Be honest about limits: the evaluation is on podcasts, and summaries, action items, diarization and latency need real meetings with annotators. Likely questions: why the selection rule changed after seeing Cohere's test score (it also wins on dev, 38.2 vs 46.6, and the held-out copy scores 15.7); why not LoRA (it truncated more); why Cohere over Turbo given Turbo's word timings.</aside>
+  <aside class="notes">About 40 seconds. Three takeaways: it runs end to end on one machine; a small decoder-only fine-tune gave over a quarter fewer word errors for both models and better translations; fine-tuned Cohere is the default. Say the limits aloud even though the cards are gone: the evaluation is on podcasts, and summaries, action items, diarization and latency need real meetings with annotators; that is the first priority. Point briefly at the two cards: out of scope were retraining the non-speech models, the encoder, naming speakers and server deployment; future work is bigger models such as e5-large, word timings, better Arabic OCR and speech, and features like calendar integration and review agents. Don't read them out. Likely questions: why the selection rule changed after seeing Cohere's test score (it also wins on dev, 38.2 vs 46.6, and the held-out copy scores 15.7); why not LoRA (it truncated more); why Cohere over Turbo given Turbo's word timings.</aside>
 </section>
 </main>
 <footer><span>Full Sight · Applied NLP · MBZUAI · December 2026</span><span><kbd>→</kbd> <kbd>←</kbd> next / previous section · <kbd>N</kbd> notes · <kbd>F</kbd> full screen · <kbd>T</kbd> light / dark</span></footer>
