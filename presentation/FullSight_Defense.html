@@ -105,7 +105,12 @@ main{max-width:1200px;margin:0 auto;padding:0 20px 80px}
 /* generic */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid2>*,.grid3>*,.hero>*,.split>*,.stepper>*,.demo>*,.stats>*{min-width:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.model .role{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.model h4{font-size:16.5px;line-height:1.3}
+.model p{font-size:14.5px}
+.model .tag{margin-top:10px}
+.grid2>*,.grid3>*,.grid4>*,.hero>*,.split>*,.stepper>*,.demo>*,.stats>*{min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
 .card h4{font-size:17.5px;margin-bottom:6px;display:flex;align-items:center;gap:9px}
 .card p{margin:0;color:var(--fg2);font-size:15.5px;line-height:1.55}
@@ -215,12 +220,12 @@ footer{max-width:1200px;margin:0 auto;padding:30px 20px 60px;color:var(--fg3);fo
 
 @media (max-width:900px){
   .hero{grid-template-columns:1fr}
-  .grid3,.stats,.demo{grid-template-columns:1fr 1fr}
+  .grid3,.grid4,.stats,.demo{grid-template-columns:1fr 1fr}
   .grid2,.stepper{grid-template-columns:1fr}
   .brow{grid-template-columns:150px 1fr 70px}
 }
 @media (max-width:600px){
-  .grid3,.stats,.demo{grid-template-columns:1fr}
+  .grid3,.grid4,.stats,.demo{grid-template-columns:1fr}
   .pill.theme{display:none}
 }
 @media print{
@@ -281,8 +286,14 @@ footer{max-width:1200px;margin:0 auto;padding:30px 20px 60px;color:var(--fg3);fo
     <div class="steplist" id="steplist"></div>
     <div class="card stepview"><div class="pipe" id="pipe"></div><div id="stepbody"></div></div>
   </div>
+  <div class="grid4 reveal" style="margin-top:16px">
+    <div class="card model"><div class="role">Speech recognition</div><h4>Cohere Transcribe Arabic + Mixat</h4><p>Live captions in Emirati Arabic and English. Decoder fine-tuned in this project.</p><span class="tag acc">15.3% WER</span></div>
+    <div class="card model"><div class="role">Language model</div><h4>Gemma 4 26B</h4><p>Agenda, caption translation, answers from documents, summary and action items.</p><span class="tag">4-bit · MLX</span></div>
+    <div class="card model"><div class="role">Embeddings</div><h4>multilingual-e5-small</h4><p>Finds the right document passages, across Arabic and English.</p><span class="tag">Document search</span></div>
+    <div class="card model"><div class="role">Text-to-speech</div><h4>OmniVoice</h4><p>Reads the approved summary aloud in a cloned voice, in both languages.</p><span class="tag">After approval only</span></div>
+  </div>
   <div class="note ok reveal"><b>Runs on one Apple M4 Max laptop.</b> Audio, documents and models never leave the machine.</div>
-  <aside class="notes">About 60 seconds. Click through Before, During, After. Before the meeting: documents are extracted, with OCR for scans, and indexed with multilingual E5 so questions work across languages; Gemma 4 26B drafts a bilingual agenda with sources. During: speech is transcribed in a streaming loop that commits text only when stable, and each line is translated for every participant. Questions are answered only from retrieved evidence, otherwise it says it doesn't know. After: bilingual summary with decisions and actions, numbers checked against the transcript, a human approves, then local text-to-speech. The During phase is where the core NLP work went, because everything downstream depends on the transcript.</aside>
+  <aside class="notes">About 60 seconds. Click through Before, During, After. Before the meeting: documents are extracted, with OCR for scans, and indexed with multilingual E5 so questions work across languages; Gemma 4 26B drafts a bilingual agenda with sources. During: speech is transcribed in a streaming loop that commits text only when stable, and each line is translated for every participant. Questions are answered only from retrieved evidence, otherwise it says it doesn't know. After: bilingual summary with decisions and actions, numbers checked against the transcript, a human approves, then local text-to-speech. The During phase is where the core NLP work went, because everything downstream depends on the transcript. Point at the four model cards: Cohere Transcribe Arabic fine-tuned on Mixat for speech, Gemma 4 26B for language, multilingual E5 small for search, OmniVoice for speech output, all local.</aside>
 </section>
 
 <section class="chap" id="why" data-nav="Why ASR">
