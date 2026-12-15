@@ -7,7 +7,7 @@ import type { MeetingDetail, MeetingSummary, SummaryFlag } from "@/lib/types";
 import { Button, Field, Panel, inputClass } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { AudioPlayer } from "./AudioPlayer";
-import { download } from "./download";
+import { download, openPdf } from "./download";
 import type { Run } from "./run";
 
 const FLAG_TEXT: Record<SummaryFlag["code"], [string, string]> = {
@@ -466,7 +466,7 @@ export function Summary({
                       variant="secondary"
                       onClick={() =>
                         run(kind, () =>
-                          download(
+                          (kind === "pdf" ? openPdf : download)(
                             `/api/sessions/${meeting.id}/summary/${kind}?language=${l}`,
                             kind === "pdf" ? `summary-${l}.pdf` : `minutes-${l}.docx`,
                           ),
